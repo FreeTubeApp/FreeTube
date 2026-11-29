@@ -72,9 +72,11 @@ Height adjust for profile list so it won't cover navbar.  */
 }
 
 .profileName {
-  display: flex;
-  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   block-size: 50px;
+  line-height: 50px;
   padding-inline-end: 10px;
 }
 
