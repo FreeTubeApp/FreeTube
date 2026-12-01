@@ -14,7 +14,8 @@ export default {
           { ignoreAtRules: ['mixin'] }
         ],
         'max-nesting-depth': null,
-        'selector-max-compound-selectors': null
+        'selector-max-compound-selectors': null,
+        'selector-no-unmatchable': null,
       }
     },
     {
