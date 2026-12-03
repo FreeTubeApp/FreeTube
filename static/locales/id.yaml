@@ -40,7 +40,7 @@ Global:
   Live: Siaran Langsung
   Shorts: Video Singkat
   Sort By: Urut Menurut
-Version {versionNumber} is now available!  Click for more details: 'Versi {versionNumber} sekarang tersedia!  Klik untuk detail lebih lanjut'
+Version {versionNumber} is now available!  Click for more details: 'Versi {versionNumber} sekarang tersedia! Klik untuk detail lebih lanjut'
 Download From Site: 'Unduh dari Situs'
 
 # Search Bar
@@ -90,6 +90,7 @@ Search Filters:
     VR180: VR180
     Creative Commons: Hak Cipta Creative Commons
   Clear Filters: Bersihkan Filter
+  No results found: Tidak ditemukan hasil. Coba kata kunci berbeda atau atur filter pencarian
 Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Langganan'
@@ -197,6 +198,7 @@ User Playlists:
   Export list of URLs: Ekspor daftar URL
   Move Video to the Top: Pindahkan Video ke Paling Atas
   Move Video to the Bottom: Pindahkan Video ke Paling Bawah
+  This playlist is private or does not exist.: Daftar putar ini pribadi atau tidak tersedia.
 History:
   # On History Page
   History: 'Riwayat'
@@ -387,6 +389,7 @@ Settings:
       Dash Formats: 'Format DASH'
       Legacy Formats: 'Format Lama'
       Audio Formats: 'Format Audio'
+      Default Media Format: Format Media Default
     Default Quality:
       Default Quality: 'Kualitas Bawaan'
       Auto: 'Otomatis'
@@ -517,6 +520,7 @@ Settings:
     Setting object has insufficient data, skipping item: Objek pengaturan tidak memiliki data yang cukup, item dilewati
     Unknown setting key: 'Kunci pengaturan tidak dikenal: {key}'
     Non-transferable setting key: 'Kunci pengaturan yang tidak dapat ditransfer: {key}'
+    Playlists have been successfully imported: 1/{total} daftar putar telah berhasil diimpor | {angka} {total} daftar putar telah berhasil diimpor
   Distraction Free Settings:
     Hide Comment Likes: Sembunyikan Jumlah Suka pada Komentar
     Hide Channel Subscribers: Sembunyikan Jumlah Pelanggan Kanal
@@ -567,13 +571,14 @@ Settings:
     Hide Subscriptions Posts: Sembunyikan Postingan dalam Langganan
     Add: Tambah
     Remove: Hapus
+    More Items Count: +{angka} lainnya…
   The app needs to restart for changes to take effect. Restart and apply change?: Aplikasi butuh dimulai ulang agar perbubahan diterapkan. Mulai ulang dan terapkan perubahan?
   Proxy Settings:
     Error getting network information. Is your proxy configured properly?: Galat mendapatkan informasi jaringan. Apakah proksi Anda dikonfigurasi dengan benar?
     City: Kota
     Region: Wilayah
     Country: Negara
-    Ip: IP
+    Ip: Alamat protokol
     Your Info: Info Anda
     Test Proxy: Tes Proksi
     Clicking on Test Proxy will send a request to: Klik pada Tes Proksi akan mengirim permintaan ke
@@ -600,6 +605,10 @@ Settings:
     UseDeArrowThumbnails: Gunakan Keluku dari DeArrow
     'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': URL API DeArrow Thumbnail Generator
     Category Color: Warna Kategori
+    Excluded Channels:
+      Disabled Message: Beberapa kanal dilangkahi menggunakan ID dan tidak bisa diproses. Fitur diblokir sementara ID-nya diperbarui
+      Excluded Channels: Kanal yang Dilangkahi
+      Tooltip: Masukkan ID kanal yang mempunyai SponsorBlock yang dimatikan. Segmen sponsor di video dari kanal ini tidak bisa dilewati. ID kanal yang dimasukkan harus sesuai dan berperkara sensitif.
   External Player Settings:
     Custom External Player Arguments: Argumen Pemutar Eksternal
     Custom External Player Executable: Aplikasi Pemutar Eksternal
@@ -632,6 +641,9 @@ Settings:
     Disable Channel Links: Nonaktifkan Tautan Saluran
   Return to Settings Menu: Kembali ke Menu Pengaturan
   Sort Settings Sections (A-Z): Urutkan Bagian Pengaturan (A-Z)
+  Search Settings: Pengaturan Pencarian
+  Settings found: 1 pengaturan ditemukan | {angka} pengaturan ditemukan
+  No Matching Settings: Tidak ada pengaturan yang sesuai dengan pencarianmu.
 About:
   #On About page
   About: 'Tentang'
@@ -716,6 +728,7 @@ Channel:
       Newest: 'Terbaru'
       Oldest: 'Terlawas'
       Most Popular: 'Paling Populer'
+    This channel has videos but none could be displayed, try fetching more: Kanal ini mempunyai video tetapi tidak ditampilkan semua, coba gali lebih dalam
   Playlists:
     Playlists: 'Daftar Putar'
     This channel does not currently have any playlists: 'Kanal ini belum memiliki daftar putar apa pun'
@@ -763,6 +776,9 @@ Channel:
     This channel does not currently have any courses: Saluran ini saat ini tidak memiliki kursus apa pun
     Courses: kursus
   View All: Lihat Semua
+  Shows:
+    Shows: Memperlihatkan
+    This channel does not currently have any shows: Kanal ini belum memiliki pertunjukkan apa pun
 Video:
   Mark As Watched: 'Tandai Sudah Ditonton'
   Remove From History: 'Hapus dari Riwayat'
@@ -886,6 +902,12 @@ Video:
   Premiere: Penayangan Perdana
   Playlist:
     Unavailable videos are hidden: 1 video tidak tersedia disembunyikan | {count} video tidak tersedia disembunyikan
+  Enable SponsorBlock on Channel: Aktifkan SponsorBlock di Kanal
+  Disable SponsorBlock on Channel: Nonaktifkan SponsorBlock di Kanal
+  AI: KA
+  'AI: Content was made with AI': 'KA: Konten ini dibuat oleh mesin'
+  How this was made: Bagaimana/berapa ini bisa dibuat/ini dibuat
+  Reload Page: Muat ulang laman
 Playlist:
   #& About
   View Full Playlist: 'Tampilkan Daftar Putar Penuh'
@@ -957,6 +979,7 @@ Comments:
   Hide Replies: Sembunyikan balasan | Sembunyikan balasan
   Loading replies: Memuat balasan...
   Comments are turned off: Komentar dinonaktifkan
+  Show Replies: Tampilkan balasan
 Up Next: 'Akan Datang'
 
 # Toast Messages
@@ -972,7 +995,7 @@ The playlist has been reversed: 'Daftar Putar telah dibalik'
 Playing Next Video: 'Memutar Video Berikutnya'
 Playing Previous Video: 'Memutar Video Sebelumnya'
 Canceled next video autoplay: 'Putar-otomatis video berikutnya dibatalkan'
-'The playlist has ended. Enable loop to continue playing': 'Daftar putar telah berakhir. Aktifkan Putar-Ulang untuk melanjutkan pemutaran'
+'The playlist has ended. Enable loop to continue playing': 'Daftar putar telah berakhir. Ulangi untuk melanjutkan pemutaran'
 
 Yes: 'Ya'
 No: 'Tidak'
@@ -1015,7 +1038,7 @@ Tooltips:
     Disable Hardware Acceleration: Menonaktifkan akselerasi perangkat keras GPU. Dapat memperbaiki masalah grafis, tetapi kemungkinan kinerjanya akan lebih buruk.
 Playing Next Video Interval: Langsung putar video berikutnya. Klik untuk membatalkan. | Putar video berikutnya dalam {nextVideoInterval} detik. Klik untuk membatalkan. | Putar video berikutnya dalam {nextVideoInterval} detik. Klik untuk membatalkan.
 More: Lebih banyak
-Unknown YouTube url type, cannot be opened in app: Tipe URL YouTube tidak dikenal, tidak bisa dibuka di aplikasi
+Unknown YouTube url type, cannot be opened in app: Tipe url YouTube tidak dikenal, tidak bisa dibuka di aplikasi
 Open New Window: Buka Jendela Baru
 Search Bar:
   Clear Input: Hapus Masukan
@@ -1150,3 +1173,5 @@ Compact side navigation: Navigasi samping ringkas
 Expand side navigation: Perluas navigasi samping
 Screenshot Clipboard Success: Tangkapan layar telah disimpan ke papan klip
 Screenshot Clipboard Error: Gagal menyalin tangkapan layar ke papan klip
+SponsorBlock Disabled on Channel: SponsorBlock dimatikan di {kanal}
+SponsorBlock Enabled on Channel: SponsorBlock diaktifkan di {kanal}
