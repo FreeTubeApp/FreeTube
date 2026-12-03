@@ -90,6 +90,7 @@ Search Filters:
     3D: 3D
     Creative Commons: Творчі Спільноти
   Clear Filters: Очистити фільтри
+  No results found: Результатів не знайдено. Спробуйте використати інші ключові слова або змінити фільтри пошуку
 Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Підписки'
@@ -98,11 +99,13 @@ Subscriptions:
   Load More Videos: 'Завантажити більше відео'
   Error Channels: Канали з помилками
   Disabled Automatic Fetching: Ви вимкнули автоматичне отримання підписок. Оновіть підписки, щоб вони з'явились тут.
-  Empty Channels: Канали, на які ви підписалися, наразі не містять відео.
+  Empty Channels: На каналах, на які ви підписані, наразі немає відео.
   Subscriptions Tabs: Вкладки підписок
   All Subscription Tabs Hidden: Усі вкладки підписки сховані. Щоб побачити вміст, будь ласка, відкрийте деякі вкладки в розділі "{subsection}" в "{settingsSection}".
   Load More Posts: Завантажити ще дописи
   Empty Posts: На каналах, на які ви підписані, наразі немає дописів.
+  Posts:
+    RSS Message: YouTube не надає RSS-стрічок для дописів. Вимкніть налаштування «{rssSetting}», щоб переглядати дописи, або увімкніть налаштування «{hideSetting}», щоб приховати цю вкладку.
 Trending:
   Trending: 'Популярне'
   Trending Tabs: Популярні вкладки
@@ -193,6 +196,9 @@ User Playlists:
     New Playlist Name: Нова назва добірки
   TotalTimePlaylist: 'Загальний час: {duration}'
   Export list of URLs: Експорт списку URL-адрес
+  This playlist is private or does not exist.: Цей плейлист приватний або не існує.
+  Move Video to the Top: Перемістити відео на початок
+  Move Video to the Bottom: Перемістити відео в кінець
 History:
   # On History Page
   History: 'Історія'
@@ -384,6 +390,7 @@ Settings:
       Dash Formats: 'Формати DASH'
       Legacy Formats: 'Застарілі формати'
       Audio Formats: 'Аудіо формати'
+      Default Media Format: Формат медіа за замовчуванням
     Default Quality:
       Default Quality: 'Типова якість'
       Auto: 'Автоматично'
@@ -428,6 +435,9 @@ Settings:
       External Player: Зовнішній програвач ({externalPlayerName})
       Default Viewing Mode: Режим перегляду за замовчуванням
       Full Screen: Повноекранний режим
+      Full Window (Always On): На все вікно (завжди увімкнено)
+      Full Screen (Always On): На весь екран (завжди увімкнено)
+      Tooltip: Більшість стандартних режимів перегляду застосовуються лише на початку кожного сеансу перегляду. Зміни, внесені під час сеансу, зберігаються до його завершення. Режими перегляду, які завжди увімкнені, застосовуються щоразу під час переходу до нового відео, незалежно від змін режиму перегляду, внесених під час перегляду попереднього відео.
   Privacy Settings:
     Privacy Settings: 'Конфіденційність'
     Remember History: 'Зберігати історію переглядів'
@@ -509,6 +519,10 @@ Settings:
     Hide Channel Courses: Приховати вкладку «Курси» каналу
     Hide Channel Posts: Приховати вкладку "Пости" каналу
     Hide Subscriptions Posts: Приховати пости підписок
+    Hide Channel Shows: Приховати вкладку «Шоу» на каналі
+    Add: Додати
+    Remove: Прибрати
+    More Items Count: +{count} ще…
   Data Settings:
     Data Settings: 'Дані'
     Select Export Type: 'Оберіть тип експорту'
@@ -549,6 +563,16 @@ Settings:
     Export search history: Експортувати історію пошуку
     All search history has been successfully imported: Всю історію пошуку успішно імпортовано
     All search history has been successfully exported: Всю історію пошуку успішно експортовано
+    Settings File: Файл налаштувань
+    Import Settings: Імпортувати налаштування
+    Export Settings: Експортувати налаштування
+    Settings Tooltip: Налаштування, які залежать від операційної системи або користувача, а також експериментальні налаштування не можна експортувати чи імпортувати (наприклад, проксі, зовнішній програвач, папка для знімків екрана...)
+    Playlists have been successfully imported: 1/{total} плейлист успішно імпортовано | {count}/{total} плейлистів успішно імпортовано
+    All settings have been successfully imported: Усі налаштування успішно імпортовано
+    All settings have been successfully exported: Усі налаштування успішно експортовано
+    Setting object has insufficient data, skipping item: Об’єкт налаштування містить недостатньо даних, елемент пропущено
+    Unknown setting key: 'Невідомий ключ налаштування: {key}'
+    Non-transferable setting key: 'Ключ налаштування, який не можна перенести: {key}'
   Proxy Settings:
     Error getting network information. Is your proxy configured properly?: Помилка отримання відомостей про мережу. Чи правильно налаштовано ваш проксі?
     City: Місто
@@ -581,6 +605,10 @@ Settings:
     UseDeArrowTitles: Використовувати назви для відео DeArrow
     UseDeArrowThumbnails: Використовувати DeArrow для ескізів
     'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': 'URL API генератора ескізів DeArrow (за замовчуванням: https://dearrow-thumb.ajay.app)'
+    Excluded Channels:
+      Disabled Message: Деякі канали було виключено за ID і не оброблено. Функція заблокована, поки ці ID оновлюються
+      Excluded Channels: Виключені канали
+      Tooltip: Введіть ID каналу, щоб вимкнути SponsorBlock. Рекламні сегменти у відео з цього каналу не пропускатимуться. Введений ID каналу має повністю збігатися з оригінальним і враховує регістр символів.
   External Player Settings:
     Custom External Player Arguments: Власні аргументи зовнішнього програвача
     Custom External Player Executable: Власний виконуваний файл зовнішнього програвача
@@ -597,10 +625,12 @@ Settings:
     Show Family Friendly Only: Показувати лише для сімейного перегляду
     Hide Search Bar: Приховати панель пошуку
     Hide Uploader on Watch page: Приховати канал на сторінці перегляду
+    Disable Channel Links: Вимкнути посилання на канали
   Experimental Settings:
     Replace HTTP Cache: Заміна кешу HTTP
     Experimental Settings: Експериментальні
     Warning: Ці налаштування експериментальні, вони можуть спричиняти збої, якщо їх увімкнути. Наполегливо рекомендується створювати резервні копії. Використовуйте їх на свій страх і ризик!
+    Disable Hardware Acceleration: Вимкнути апаратне прискорення
   Password Dialog:
     Enter Password To Unlock: Введіть пароль, щоб розблокувати налаштування
     Password: Пароль
@@ -611,6 +641,9 @@ Settings:
     Set Password To Prevent Access: Встановіть пароль, щоб запобігти доступу до налаштувань
   Return to Settings Menu: Повернутися до налаштувань
   Sort Settings Sections (A-Z): Сортувати розділи налаштувань (А-Я)
+  Search Settings: Налаштування пошуку
+  Settings found: 1 налаштування знайдено | {count} налаштувань знайдено
+  No Matching Settings: За вашим пошуковим запитом налаштувань не знайдено.
 About:
   #On About page
   About: 'Про програму'
@@ -680,6 +713,7 @@ Profile:
   Create Profile Name: Створити назву профілю
   Open Profile Dropdown: Відкрити спадне меню профілю
   Close Profile Dropdown: Закрити спадне меню профілю
+  Go To Profile Manager: Перейти до менеджера профілів
 Channel:
   Subscribe: 'Підписатися'
   Unsubscribe: 'Відписатися'
@@ -694,6 +728,7 @@ Channel:
       Newest: 'Найновіші'
       Oldest: 'Найдавніші'
       Most Popular: 'Найпопулярніші'
+    This channel has videos but none could be displayed, try fetching more: На цьому каналі є відео, але жодне з них не вдалося відобразити, cпробуйте завантажити ще
   Playlists:
     Playlists: 'Добірки'
     This channel does not currently have any playlists: 'Цей канал наразі не має добірок'
@@ -711,6 +746,7 @@ Channel:
     Details: Подробиці
     Joined: Дата приєднання
     Location: Розташування
+    Links: Посилання
   This channel does not exist: Цей канал не існує
   This channel does not allow searching: Цей канал не дозволяє здійснювати пошук
   This channel is age-restricted and currently cannot be viewed in FreeTube.: Цей канал має вікові обмеження і наразі не може бути переглянутий на FreeTube.
@@ -740,6 +776,10 @@ Channel:
   Courses:
     Courses: курси
     This channel does not currently have any courses: На цьому каналі наразі немає курсів
+  View All: Переглянути всі
+  Shows:
+    Shows: Шоу
+    This channel does not currently have any shows: На цьому каналі наразі немає жодного шоу
 Video:
   Mark As Watched: 'Позначити переглянутим'
   Remove From History: 'Прибрати з історії'
@@ -856,6 +896,19 @@ Video:
   Watch:
     'Remaining preroll-ad time: {remindingTimeSeconds}s': 'Залишок часу до початку реклами: {remindingTimeSeconds}с'
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'Залишок часу відкладення SABR: {remindingTimeSeconds}с'
+  Private: Приватні відео не можна переглядати у FreeTube, оскільки для цього потрібен вхід в обліковий запис Google і права власника відео.
+  Enable SponsorBlock on Channel: Увімкнути SponsorBlock для каналу
+  Disable SponsorBlock on Channel: Вимкнути SponsorBlock для каналу
+  Collapse Playlist: Згорнути плейлист
+  Expand Playlist: Розгорнути плейлист
+  AI: ШІ
+  'AI: Content was made with AI': 'ШІ: Контент створено за допомогою ШІ'
+  How this was made: Як це було створено
+  Station: Радіостанція
+  Premiere: Прем’єра
+  Reload Page: Перезавантажити сторінку
+  Playlist:
+    Unavailable videos are hidden: 1 недоступне відео приховано | {count} недоступних відео приховано
 Playlist:
   #& About
   View Full Playlist: 'Переглянути весь список відтворення'
@@ -877,6 +930,7 @@ Playlist:
     DateAddedNewest: Дата додавання (найновіша)
     PublishedNewest: Дата публікації (найновіша)
     PublishedOldest: Дата публікації (найстаріша)
+  Unavailable videos are hidden: Недоступні відео приховано
 Change Format:
   Change Media Formats: 'Зміна форматів відео'
   Use Dash Formats: 'Використовувати формати DASH'
@@ -924,6 +978,9 @@ Comments:
   Hide Replies: Приховати відповідь | Приховати відповіді
   View 1 reply from {channelName}: Переглянути 1 відповідь від {channelName}
   View {replyCount} replies from {channelName} and others: Переглянути {replyCount} відповідей від {channelName} та інших
+  Show Replies: Показати відповіді
+  Loading replies: Завантаження відповідей...
+  Comments are turned off: Коментарі вимкнено
 Up Next: 'Далі'
 
 #Tooltips
@@ -955,6 +1012,7 @@ Tooltips:
     Ignore Default Arguments: Не надсилати жодних стандартних аргументів зовнішньому програвачу, окрім URL-адреси відео (наприклад, швидкість відтворення, URL-адреса добірки тощо). Користувацькі аргументи все одно будуть передаватися.
   Experimental Settings:
     Replace HTTP Cache: Вимикає дисковий HTTP-кеш Electron і вмикає власний кеш зображень у пам'яті. Призведе до збільшення використання оперативної пам'яті.
+    Disable Hardware Acceleration: Вимикає апаратне прискорення графічного процесора (GPU). Може усунути проблеми з графікою, але, ймовірно, погіршить продуктивність.
   Distraction Free Settings:
     Hide Channels: Введіть ідентифікатор каналу, щоб приховати всі відео, списки відтворення та сам канал від відображення в пошуку, трендах, найпопулярніших та рекомендованих. Введений ідентифікатор каналу має бути повним збігом і враховувати регістр.
     Hide Subscriptions Live: Цей параметр перевизначається загальнодоступним налаштуванням "{appWideSetting}" у розділі "{subsection}" "{settingsSection}"
@@ -989,6 +1047,8 @@ Default Invidious instance has been set to {instance}: 'Типовим екзе�
 Search Bar:
   Clear Input: Очистити поле
   Remove: Видалити
+  Open Search Container: Відкрити контейнер пошуку
+  Search: Пошук
 External link opening has been disabled in the general settings: Відкриття зовнішнього посилання вимкнено в загальних налаштуваннях
 Are you sure you want to open this link?: Ви впевнені, що хочете відкрити це посилання?
 Screenshot Success: Збережений знімок екрана
@@ -1115,3 +1175,5 @@ Compact side navigation: Згорнути бічну панель
 Expand side navigation: Розгорнути бічну панель
 Screenshot Clipboard Success: Знімок екрану збережено до буферу обміну
 Screenshot Clipboard Error: Не вдалося скопіювати знімок екрана в буфер обміну
+SponsorBlock Disabled on Channel: SponsorBlock вимкнено для {channel}
+SponsorBlock Enabled on Channel: SponsorBlock увімкнено для {channel}
