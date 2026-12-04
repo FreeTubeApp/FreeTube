@@ -61,10 +61,17 @@ export function logShakaError(error, context, videoId, details) {
   const args = [message]
 
   if (error.data && error.data.length > 0) {
-    args.push(
-      '\n\nshaka-player Data:',
-      JSON.stringify(error.data)
-    )
+    const dataText = JSON.stringify(error.data, (_, value) => {
+      if (value instanceof Error) {
+        return {
+          name: value.name,
+          message: value.message,
+          stack: value.stack
+        }
+      }
+      return value
+    }, 2)
+    args.push('\n\nshaka-player Data:', dataText)
   }
 
   if (details) {
