@@ -90,6 +90,7 @@ Search Filters:
     3D: 3D
     Location: Location
   Clear Filters: Clear Filters
+  No results found: No results found. Try different keywords or adjust the search filters
 Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Subscriptions'
@@ -530,6 +531,7 @@ Settings:
     Setting object has insufficient data, skipping item: Setting object has insufficient data, skipping item
     Unknown setting key: 'Unknown setting key: {key}'
     Non-transferable setting key: 'Non-transferable setting key: {key}'
+    Playlists have been successfully imported: 1/{total} playlist has been successfully imported | {count}/{total} playlists have been successfully imported
   Distraction Free Settings:
     Hide Live Chat: Hide Live Chat
     Hide Popular Videos: Hide Popular Videos
@@ -578,6 +580,10 @@ Settings:
     Hide Channel Home: Hide Channel "Home" Tab
     Show Added Items: Show Added Items
     Hide Channel Courses: Hide Channel "Courses" Tab
+    Hide Channel Shows: Hide Channel "Shows" Tab
+    Add: Add
+    Remove: Remove
+    More Items Count: +{count} more…
   The app needs to restart for changes to take effect. Restart and apply change?: The app needs to restart for changes to take effect. Do you want to restart and apply the changes?
   Proxy Settings:
     Error getting network information. Is your proxy configured properly?: Error getting network information. Is your proxy configured properly?
@@ -611,6 +617,10 @@ Settings:
     UseDeArrowTitles: Use DeArrow video titles
     'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': DeArrow Thumbnail Generator API URL (Default is https://dearrow-thumb.ajay.app)
     UseDeArrowThumbnails: Use DeArrow for thumbnails
+    Excluded Channels:
+      Disabled Message: Some channels were excluded using ID and weren't processed. Feature is blocked while those IDs are updating
+      Excluded Channels: Excluded Channels
+      Tooltip: Enter a channel ID to have SponsorBlock disabled. Sponsor segments in videos from this channel won't be skipped. The channel ID entered must be a complete match and is case sensitive.
   Parental Control Settings:
     Hide Unsubscribe Button: Hide Unsubscribe button
     Parental Control Settings: Parental Control
@@ -622,6 +632,7 @@ Settings:
     Replace HTTP Cache: Replace HTTP cache
     Experimental Settings: Experimental
     Warning: These settings are experimental, they may cause crashes while enabled. Making backups is highly recommended. Use at your own risk!
+    Disable Hardware Acceleration: Disable Hardware Acceleration
   Password Dialog:
     Password: Password
     Enter Password To Unlock: Enter password to unlock settings
@@ -634,6 +645,7 @@ Settings:
   Return to Settings Menu: Return to Settings Menu
   Search Settings: Search Settings
   Settings found: 1 setting found | {count} settings found
+  No Matching Settings: No settings match your search.
 About:
   #On About page
   About: About
@@ -703,6 +715,7 @@ Profile:
   Edit Profile Name: Edit profile name
   Open Profile Dropdown: Open profile dropdown
   Close Profile Dropdown: Close profile dropdown
+  Go To Profile Manager: Go to Profile Manager
 Channel:
   Subscribe: 'Subscribe'
   Unsubscribe: 'Unsubscribe'
@@ -717,6 +730,7 @@ Channel:
       Newest: 'Newest'
       Oldest: 'Oldest'
       Most Popular: 'Most Popular'
+    This channel has videos but none could be displayed, try fetching more: This channel has videos but none could be displayed, try fetching more
   Playlists:
     Playlists: 'Playlists'
     This channel does not currently have any playlists: 'This channel does not currently have any playlists'
@@ -734,6 +748,7 @@ Channel:
     Details: Details
     Joined: Joined
     Location: Location
+    Links: Links
   This channel does not exist: This channel does not exist
   Channel Tabs: Channel tabs
   This channel does not allow searching: This channel does not allow searching
@@ -764,6 +779,9 @@ Channel:
     Courses: Courses
     This channel does not currently have any courses: This channel does not currently have any courses
   View All: View All
+  Shows:
+    Shows: Shows
+    This channel does not currently have any shows: This channel does not currently have any shows
 Video:
   Mark As Watched: 'Mark As Watched'
   Remove From History: 'Remove From History'
@@ -865,7 +883,7 @@ Video:
     Skipped segment: 'Skipped {segmentCategory} segment'
     Autoplay is off: Autoplay is off
     Autoplay is on: Autoplay is on
-  IP block: YouTube has blocked your IP address from watching videos. Please try switching to a different VPN or proxy.
+  IP block: YouTube has blocked your IP address from watching videos, or this video may contain content featuring minors that YouTube restricts access to for signed-out users. If this is an IP block, try switching to a different VPN or proxy.
   Unlisted: Unlisted
   MembersOnly: Members-only videos cannot be watched with FreeTube as they require Google login and paid membership to the uploader's channel.
   AgeRestricted: Age-restricted videos cannot be watched with FreeTube as they require Google login and using an age-verified YouTube account.
@@ -881,6 +899,18 @@ Video:
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'Remaining SABR backoff time: {remindingTimeSeconds}s'
   Popout Live Chat: Popout Chat
   Private: Private videos cannot be watched in FreeTube as they require Google login and ownership of the video.
+  Enable SponsorBlock on Channel: Enable SponsorBlock on Channel
+  Disable SponsorBlock on Channel: Disable SponsorBlock on Channel
+  Collapse Playlist: Collapse Playlist
+  Expand Playlist: Expand Playlist
+  AI: AI
+  'AI: Content was made with AI': 'AI: Content was made with AI'
+  How this was made: How this was made
+  Station: Station
+  Premiere: Premiere
+  Reload Page: Reload Page
+  Playlist:
+    Unavailable videos are hidden: 1 unavailable video is hidden | {count} unavailable videos are hidden
 Playlist:
   #& About
   Playlist: Playlist
