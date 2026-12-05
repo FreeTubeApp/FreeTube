@@ -43,8 +43,8 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0
       googlevideo:
-        specifier: ^5.0.1
-        version: 5.0.1
+        specifier: ^5.1.0
+        version: 5.1.0
       marked:
         specifier: ^18.4.0
         version: 18.4.0
@@ -2404,8 +2404,8 @@ packages:
   globrex@0.1.2:
     resolution: {integrity: sha512-uHJgbwAMwNFf5mLst7IWLNg14x1CkeqglJb/K3doi4dw6q2IvAAmM/Y81kevy83wP+Sst+nutFTYOGg3d1lsxg==}
 
-  googlevideo@5.0.1:
-    resolution: {integrity: sha512-jbQtretPuwNXUJzjUUaIap6z8cFGMu1tnUi02bhCgcENPoAUQvi4KRRVKFvseZSiDVJ0ocU7gCY2cAfWrwDS9g==}
+  googlevideo@5.1.0:
+    resolution: {integrity: sha512-6PmBl/qpSozytAIVdfsFagoE7B1Nn6bwEM52nKpYZhLag9WGlXbQi15QKSOet/l2pD1eSqyqzRaGM/lMTzt17Q==}
 
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
@@ -6847,7 +6847,7 @@ snapshots:
 
   globrex@0.1.2: {}
 
-  googlevideo@5.0.1:
+  googlevideo@5.1.0:
     dependencies:
       '@bufbuild/protobuf': 2.16.0
 
