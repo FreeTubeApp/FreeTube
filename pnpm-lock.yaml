@@ -55,8 +55,8 @@ importers:
         specifier: ^5.3.6
         version: 5.3.6
       swiper:
-        specifier: ^14.4.0
-        version: 14.4.0
+        specifier: ^14.5.0
+        version: 14.5.0
       vue:
         specifier: ^3.5.46
         version: 3.5.46(typescript@6.0.3)
@@ -3837,8 +3837,8 @@ packages:
     engines: {node: '>=16'}
     hasBin: true
 
-  swiper@14.4.0:
-    resolution: {integrity: sha512-6axnAuBsttFJe0gwsM5tT203/Bts0vcI+FwIX6dqFE4pUFVW6qrdRprNFQVxOYMW7V0S6A/KIqJ6JaPpNN2MCw==}
+  swiper@14.5.0:
+    resolution: {integrity: sha512-d4fR/Dj27KfLksSpz9/Ji2PdZJZZPTLBP83vZGHfJEDuWBt8EPXMpy9aM7KEEE+oSWR7T2i7lfrgJMdaox8WSg==}
     engines: {node: '>= 4.7.0'}
 
   synckit@0.11.13:
@@ -8193,7 +8193,7 @@ snapshots:
       sax: 1.6.1
     optional: true
 
-  swiper@14.4.0: {}
+  swiper@14.5.0: {}
 
   synckit@0.11.13:
     dependencies:
