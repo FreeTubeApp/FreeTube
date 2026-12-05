@@ -93,7 +93,7 @@ async function sharedInit() {
   theSession.setUserAgent(session.defaultSession.getUserAgent())
 
   theSession.webRequest.onBeforeSendHeaders({
-    urls: ['https://www.google.com/js/*', 'https://www.youtube.com/youtubei/*', 'https://www.youtube.com/api/*']
+    urls: ['https://www.google.com/js/*', 'https://www.youtube.com/youtubei/*']
   }, ({ requestHeaders, url }, callback) => {
     if (url.startsWith('https://www.youtube.com/youtubei/')) {
       // make InnerTube requests work with the fetch function
@@ -104,12 +104,10 @@ async function sharedInit() {
       requestHeaders['Sec-Fetch-Site'] = 'same-origin'
       requestHeaders['Sec-Fetch-Mode'] = 'same-origin'
       requestHeaders['X-Youtube-Bootstrap-Logged-In'] = 'false'
-    } else if (url.startsWith('https://www.google.com/js/')) {
+    } else {
       requestHeaders['Sec-Fetch-Dest'] = 'script'
       requestHeaders['Sec-Fetch-Site'] = 'cross-site'
       requestHeaders['Accept-Language'] = '*'
-    } else if (url.startsWith('https://www.youtube.com/api/')) {
-      delete requestHeaders['User-Agent']
     }
 
     // eslint-disable-next-line n/no-callback-literal
