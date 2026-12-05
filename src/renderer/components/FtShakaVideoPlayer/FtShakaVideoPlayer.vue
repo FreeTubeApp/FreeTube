@@ -736,14 +736,17 @@ function skipSponsorBlockSegments(currentTime) {
 /**
  * @param {'dash'|'audio'|'legacy'} format
  * @param {boolean} useAutoQuality
+ * @param {boolean} isSabr
  * @returns {shaka.extern.PlayerConfiguration}
  */
-function getPlayerConfig(format, useAutoQuality = false) {
+function getPlayerConfig(format, useAutoQuality = false, isSabr = false) {
   return {
     // YouTube uses these values and they seem to work well in FreeTube too,
     // so we might as well use them
     streaming: {
-      bufferingGoal: 180,
+      // Keep SABR bufferingGoal aligned with YouTube's target readahead (15s)
+      // so Shaka doesn't race far ahead and trigger backoff loops
+      bufferingGoal: isSabr && format !== 'legacy' ? 15 : 180,
       rebufferingGoal: 0.02,
       bufferBehind: 300
     },
@@ -1311,9 +1314,9 @@ if (process.env.SUPPORTS_LOCAL_API && props.sabrData) {
       sabrAbortController.signal,
     )
   }, 1000))
-  sabrStream.onReloadOnce(() => {
+  sabrStream.onReloadOnce((payload) => {
     sabrAbortController.abort()
-    emit('player-reload-requested')
+    emit('player-reload-requested', payload)
   })
 }
 
@@ -2740,7 +2743,7 @@ onMounted(async () => {
 
   player.addEventListener('error', event => handleError(event.detail, 'shaka error handler'))
 
-  player.configure(getPlayerConfig(props.format, defaultQuality.value === 'auto'))
+  player.configure(getPlayerConfig(props.format, defaultQuality.value === 'auto', Boolean(props.sabrData)))
 
   if (process.env.SUPPORTS_LOCAL_API) {
     player.getNetworkingEngine().registerRequestFilter(requestFilter)
@@ -3038,7 +3041,7 @@ watch(
 
       ignoreErrors = false
 
-      player.configure(getPlayerConfig(newFormat, defaultQuality.value === 'auto'))
+      player.configure(getPlayerConfig(newFormat, defaultQuality.value === 'auto', Boolean(props.sabrData)))
 
       await performFirstLoad()
       return
@@ -3106,7 +3109,7 @@ watch(
 
       ignoreErrors = false
 
-      player.configure(getPlayerConfig(newFormat, useAutoQuality))
+      player.configure(getPlayerConfig(newFormat, useAutoQuality, Boolean(props.sabrData)))
 
       try {
         await player.load(props.manifestSrc, playbackPosition, props.manifestMimeType)

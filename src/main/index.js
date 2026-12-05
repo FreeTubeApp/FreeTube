@@ -596,12 +596,26 @@ function runApp() {
       sameSite: 'no_restriction',
     })
 
+    const chromeMajor = process.versions.chrome.split('.')[0]
+    const cleanSecChUa = `"Chromium";v="${chromeMajor}", "Not:A-Brand";v="99"`
+    const cleanSecChUaFull = `"Chromium";v="${process.versions.chrome}", "Not:A-Brand";v="99.0.0.0"`
+
     const onBeforeSendHeadersRequestFilter = {
       urls: ['https://*/*', 'http://*/*'],
       types: ['xhr', 'media', 'image']
     }
-    session.defaultSession.webRequest.onBeforeSendHeaders(onBeforeSendHeadersRequestFilter, ({ requestHeaders, url, webContents }, callback) => {
+    session.defaultSession.webRequest.onBeforeSendHeaders(onBeforeSendHeadersRequestFilter, ({ requestHeaders, url, method, webContents }, callback) => {
       const urlObj = new URL(url)
+
+      for (const headerName of Object.keys(requestHeaders)) {
+        const lower = headerName.toLowerCase()
+        const value = String(requestHeaders[headerName] ?? '')
+        if (lower === 'sec-ch-ua' && /freetube|electron/i.test(value)) {
+          requestHeaders[headerName] = cleanSecChUa
+        } else if (lower === 'sec-ch-ua-full-version-list' && /freetube|electron/i.test(value)) {
+          requestHeaders[headerName] = cleanSecChUaFull
+        }
+      }
 
       if (url.startsWith('https://www.youtube.com/youtubei/')) {
         // make InnerTube requests work with the fetch function
@@ -645,8 +659,11 @@ function runApp() {
         requestHeaders.Referer = 'https://www.youtube.com/'
         requestHeaders.Origin = 'https://www.youtube.com'
 
-        // YouTube doesn't send the Content-Type header for the media requests, so we shouldn't either
-        delete requestHeaders['Content-Type']
+        // YouTube doesn't send the Content-Type header for GET media requests, so we shouldn't either,
+        // but SABR POST requests require Content-Type: application/x-protobuf
+        if (method !== 'POST') {
+          delete requestHeaders['Content-Type']
+        }
       } else if (urlObj.origin === 'https://ipwho.is') {
         // Fix the CORS error with the proxy test button
         requestHeaders = {}

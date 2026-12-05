@@ -92,9 +92,22 @@ async function sharedInit() {
 
   theSession.setUserAgent(session.defaultSession.getUserAgent())
 
+  const chromeMajor = process.versions.chrome.split('.')[0]
+  const cleanSecChUa = `"Chromium";v="${chromeMajor}", "Not:A-Brand";v="99"`
+  const cleanSecChUaFull = `"Chromium";v="${process.versions.chrome}", "Not:A-Brand";v="99.0.0.0"`
+
   theSession.webRequest.onBeforeSendHeaders({
-    urls: ['https://www.google.com/js/*', 'https://www.youtube.com/youtubei/*']
+    urls: ['https://*/*']
   }, ({ requestHeaders, url }, callback) => {
+    for (const headerName of Object.keys(requestHeaders)) {
+      const lower = headerName.toLowerCase()
+      const value = String(requestHeaders[headerName] ?? '')
+      if (lower === 'sec-ch-ua' && /freetube|electron/i.test(value)) {
+        requestHeaders[headerName] = cleanSecChUa
+      } else if (lower === 'sec-ch-ua-full-version-list' && /freetube|electron/i.test(value)) {
+        requestHeaders[headerName] = cleanSecChUaFull
+      }
+    }
     if (url.startsWith('https://www.youtube.com/youtubei/')) {
       // make InnerTube requests work with the fetch function
       // InnerTube rejects requests if the referer isn't YouTube or empty
@@ -104,7 +117,7 @@ async function sharedInit() {
       requestHeaders['Sec-Fetch-Site'] = 'same-origin'
       requestHeaders['Sec-Fetch-Mode'] = 'same-origin'
       requestHeaders['X-Youtube-Bootstrap-Logged-In'] = 'false'
-    } else {
+    } else if (url.startsWith('https://www.google.com/js/')) {
       requestHeaders['Sec-Fetch-Dest'] = 'script'
       requestHeaders['Sec-Fetch-Site'] = 'cross-site'
       requestHeaders['Accept-Language'] = '*'
@@ -207,7 +220,7 @@ async function internalGeneratePotoken(videoId, context, initialAttestationData,
       }
     })
 
-    const script = cachedScript.replace('FT_PARAMS', `"${videoId}",${context},${initialAttestationData},${ytConfig}`)
+    const script = cachedScript.replace('FT_PARAMS', () => `"${videoId}",${context},${initialAttestationData},${ytConfig}`)
 
     return await webContentsView.webContents.executeJavaScript(script)
   } finally {

@@ -185,6 +185,9 @@ export default defineComponent({
       currentPlaybackRate: null,
 
       isReloadingView: false,
+      /** @type {number[]} */
+      sabrAutoReloadTimestamps: [],
+      pendingReloadPlaybackContext: null,
     }
   },
   computed: {
@@ -358,8 +361,11 @@ export default defineComponent({
     this.onMountedDependOnLocalStateLoading()
   },
   methods: {
-    async reloadView() {
+    async reloadView(reloadPlaybackContext = null) {
       if (this.isReloadingView) { return }
+
+      const effectiveReloadContext = reloadPlaybackContext ?? this.pendingReloadPlaybackContext
+      this.pendingReloadPlaybackContext = null
 
       try {
         this.isReloadingView = true
@@ -371,6 +377,9 @@ export default defineComponent({
         }
 
         // react to route changes...
+        if (this.$route.params.id !== this.videoId) {
+          this.sabrAutoReloadTimestamps = []
+        }
         this.videoId = this.$route.params.id
         this.resetVideoState()
 
@@ -384,7 +393,7 @@ export default defineComponent({
 
         switch (this.backendPreference) {
           case 'local':
-            await this.getVideoInformationLocal()
+            await this.getVideoInformationLocal(effectiveReloadContext)
             break
           case 'invidious':
             this.getVideoInformationInvidious()
@@ -507,13 +516,13 @@ export default defineComponent({
       }
     },
 
-    getVideoInformationLocal: async function () {
+    getVideoInformationLocal: async function (reloadPlaybackContext = null) {
       if (this.firstLoad) {
         this.isLoading = true
       }
 
       try {
-        const videoInfo = await getLocalVideoInfo(this.videoId)
+        const videoInfo = await getLocalVideoInfo(this.videoId, reloadPlaybackContext)
         const { info: result, poToken, clientInfo, adEndTimeUnixMs, contentDisclosures } = videoInfo
 
         const playabilityStatus = result.playability_status
@@ -1575,6 +1584,7 @@ export default defineComponent({
      */
     handlePlayerError: function (error) {
       // the error is logged to the console inside the player so we don't have to do it here
+      if (this.isReloadingView) { return }
 
       const { Code } = shaka.util.Error
 
@@ -1582,6 +1592,14 @@ export default defineComponent({
         if (error.data[1]?.message === 'Failed to fetch' && !navigator.onLine) {
           // Internet connection was lost, do nothing on our side as
           // shaka-player will keep trying until the internet connection returns and resume playback automatically when it does
+          return
+        }
+        if (error.data[1]?.message === 'Invalid PO token' && this.backendPreference === 'local' && this.canAttemptAutoReload()) {
+          this.sabrAutoReloadTimestamps.push(Date.now())
+          showToast('PO token rejected, refreshing watch session...')
+          this.saveWatchProgressForReload().then(() => this.reloadView()).catch((err) => {
+            console.error('Failed to reload view after Invalid PO token', err)
+          })
           return
         }
       } else if (error.code === Code.BAD_HTTP_STATUS) {
@@ -1592,6 +1610,15 @@ export default defineComponent({
             this.errorMessage = '[BAD_HTTP_STATUS: 429] Ratelimited'
             return
           case 403:
+            if (this.backendPreference === 'local' && this.canAttemptAutoReload()) {
+              this.sabrAutoReloadTimestamps.push(Date.now())
+              showToast('YouTube returned 403, refreshing watch session...')
+              this.saveWatchProgressForReload().then(() => this.reloadView()).catch((err) => {
+                console.error('Failed to reload view after 403', err)
+              })
+              return
+            }
+
             this.handleWatchProgressAutoSaveWhenProgressEnabled()
 
             if (new Date() > this.streamingDataExpiryDate) {
@@ -1998,10 +2025,27 @@ export default defineComponent({
       await this.reloadView()
     }, 1000),
 
-    async onSabrReloadRequested() {
-      showToast('Reloading player according to SABR request')
+    canAttemptAutoReload() {
+      const now = Date.now()
+      this.sabrAutoReloadTimestamps = this.sabrAutoReloadTimestamps.filter((ts) => now - ts < 120000)
+      return this.sabrAutoReloadTimestamps.length < 3
+    },
+
+    async onSabrReloadRequested(payload) {
+      if (this.isReloadingView) { return }
+
+      const reasonSuffix = payload?.reason ? ` (${payload.reason})` : ''
+      if (!this.canAttemptAutoReload()) {
+        this.handleWatchProgressAutoSaveWhenProgressEnabled()
+        this.errorMessage = `SABR reload loop detected${reasonSuffix}. Please try reopening this video or switching formats.`
+        return
+      }
+
+      this.sabrAutoReloadTimestamps.push(Date.now())
+      this.pendingReloadPlaybackContext = payload?.reloadPlaybackContext ?? null
+      showToast(`Reloading player according to SABR request${reasonSuffix}`)
       await this.saveWatchProgressForReload()
-      await this.reloadView()
+      await this.reloadView(this.pendingReloadPlaybackContext)
     },
 
     ...mapActions([

@@ -570,8 +570,9 @@ function buildSessionFromYtConfig(ytConfig, fetchFunc) {
  * @param {number} signatureTimestamp
  * @param {string} poToken
  * @param {string | undefined} [clientOverride]
+ * @param {import('googlevideo/protos').ReloadPlaybackContext | null} [reloadPlaybackContext]
  */
-function createPlayerRequestBody(videoId, signatureTimestamp, poToken, clientOverride) {
+function createPlayerRequestBody(videoId, signatureTimestamp, poToken, clientOverride, reloadPlaybackContext) {
   return {
     videoId,
     racyCheckOk: true,
@@ -582,7 +583,14 @@ function createPlayerRequestBody(videoId, signatureTimestamp, poToken, clientOve
         splay: false,
         lactMilliseconds: '-1',
         signatureTimestamp
-      }
+      },
+      ...(reloadPlaybackContext?.reloadPlaybackParams
+        ? {
+            reloadPlaybackContext: {
+              reloadPlaybackParams: reloadPlaybackContext.reloadPlaybackParams
+            }
+          }
+        : {})
     },
     serviceIntegrityDimensions: {
       poToken
@@ -608,6 +616,7 @@ function createWatchNextRequestBody(videoId) {
 
 /**
  * @param {string} id
+ * @param {import('googlevideo/protos').ReloadPlaybackContext | null} [reloadPlaybackContext]
  * @returns {Promise<{
  *   info: import('youtubei.js').YT.VideoInfo,
  *   poToken: string | undefined,
@@ -620,7 +629,7 @@ function createWatchNextRequestBody(videoId) {
  *   adEndTimeUnixMs: number
  * }>}
  */
-export async function getLocalVideoInfo(id) {
+export async function getLocalVideoInfo(id, reloadPlaybackContext = null) {
   let responseTime
   let totalAdTimeMilliseconds = 0
 
@@ -680,9 +689,9 @@ export async function getLocalVideoInfo(id) {
   let nextResponse
   const context = htmlExtracts.session.context
 
-  if (!htmlExtracts.playerResponse && !htmlExtracts.nextResponse) {
+  if (!htmlExtracts.nextResponse) {
     const combinedResponse = await htmlExtracts.session.actions.execute('/get_watch', {
-      playerRequest: createPlayerRequestBody(id, player.signature_timestamp, contentPoToken),
+      playerRequest: createPlayerRequestBody(id, player.signature_timestamp, contentPoToken, undefined, reloadPlaybackContext),
       watchNextRequest: createWatchNextRequestBody(id)
     })
 
@@ -692,27 +701,20 @@ export async function getLocalVideoInfo(id) {
       }).playerResponse
     }
 
+    totalAdTimeMilliseconds = extractTotalAdTimeMilliseconds(playerResponse.data)
+
     nextResponse = {
       data: combinedResponse.data.find(response => {
         return response.responseType === 'STREAMING_WATCH_RESPONSE_TYPE_WATCH_NEXT_RESPONSE'
       }).watchNextResponse
     }
   } else {
-    if (htmlExtracts.playerResponse) {
-      totalAdTimeMilliseconds = extractTotalAdTimeMilliseconds(htmlExtracts.playerResponse)
+    // Always fetch playerResponse via /youtubei/v1/player (with signatureTimestamp & poToken)
+    // because ytInitialPlayerResponse embedded in the watch HTML yields 403 on SABR requests.
+    const requestBody = createPlayerRequestBody(id, player.signature_timestamp, contentPoToken, undefined, reloadPlaybackContext)
+    playerResponse = await htmlExtracts.session.actions.execute('/player', requestBody)
 
-      playerResponse = { data: htmlExtracts.playerResponse }
-    } else {
-      const requestBody = createPlayerRequestBody(id, player.signature_timestamp, contentPoToken)
-      playerResponse = await htmlExtracts.session.actions.execute('/player', requestBody)
-    }
-
-    if (htmlExtracts.nextResponse) {
-      nextResponse = { data: htmlExtracts.nextResponse }
-    } else {
-      const requestBody = createWatchNextRequestBody(id)
-      nextResponse = await htmlExtracts.session.actions.execute('/next', requestBody)
-    }
+    nextResponse = { data: htmlExtracts.nextResponse }
   }
 
   if (
@@ -803,6 +805,15 @@ export async function getLocalVideoInfo(id) {
     info.captions = trailerInfo.captions
     info.storyboards = trailerInfo.storyboards
   }
+
+  await populateDirectStreamingFormats(
+    info,
+    id,
+    htmlExtracts.session.actions,
+    cpn,
+    player.signature_timestamp,
+    contentPoToken
+  )
 
   if (info.streaming_data) {
     await decipherFormats(info.streaming_data.formats, player)
@@ -930,6 +941,87 @@ export async function getLocalComments(id) {
  *
  * @typedef {Misc.Format & _LocalFormat} LocalFormat
  */
+
+/**
+ * Populates direct adaptive and progressive formats when the primary WEB client returns
+ * SABR-only adaptive formats or omits legacy progressive formats on standard VODs.
+ * @param {import('youtubei.js').YT.VideoInfo} info
+ * @param {string} videoId
+ * @param {import('youtubei.js').Actions} actions
+ * @param {string} cpn
+ * @param {number | undefined} signatureTimestamp
+ * @param {string | undefined} contentPoToken
+ */
+async function populateDirectStreamingFormats(info, videoId, actions, cpn, signatureTimestamp, contentPoToken) {
+  if (
+    info.playability_status?.status !== 'OK' ||
+    !info.streaming_data ||
+    info.basic_info?.is_live ||
+    info.basic_info?.is_post_live_dvr ||
+    info.basic_info?.is_upcoming ||
+    info.streaming_data.adaptive_formats?.some(format => format.drm_families || format.drm_track_type)
+  ) {
+    return
+  }
+
+  const hasDirectAdaptive = Boolean(
+    info.streaming_data.adaptive_formats?.[0]?.url ||
+    info.streaming_data.adaptive_formats?.[0]?.signature_cipher ||
+    info.streaming_data.adaptive_formats?.[0]?.cipher
+  )
+  const needsLegacyFormats = !info.streaming_data.formats?.length
+
+  if (hasDirectAdaptive && !needsLegacyFormats) {
+    return
+  }
+
+  const fields = 'streamingData,playabilityStatus'
+  const tasks = []
+
+  if (!hasDirectAdaptive) {
+    tasks.push(
+      actions.execute(`/player?$fields=${fields}`, {
+        videoId,
+        racyCheckOk: true,
+        contentCheckOk: true,
+        client: 'VISIONOS'
+      }).then(response => ({ type: 'visionos', response }))
+    )
+  }
+
+  if (needsLegacyFormats) {
+    const mwebBody = createPlayerRequestBody(videoId, signatureTimestamp, contentPoToken, 'MWEB')
+    tasks.push(
+      actions.execute(`/player?$fields=${fields}`, mwebBody)
+        .then(response => ({ type: 'mweb', response }))
+    )
+  }
+
+  const results = await Promise.allSettled(tasks)
+
+  for (const result of results) {
+    if (result.status !== 'fulfilled') {
+      continue
+    }
+
+    const { type, response } = result.value
+    const clientInfo = new YT.VideoInfo([response], actions, cpn)
+
+    if (clientInfo.playability_status?.status !== 'OK' || !clientInfo.streaming_data) {
+      continue
+    }
+
+    if (type === 'visionos') {
+      const adaptive = clientInfo.streaming_data.adaptive_formats
+      if (adaptive?.[0]?.url || adaptive?.[0]?.signature_cipher || adaptive?.[0]?.cipher) {
+        info.streaming_data.adaptive_formats = adaptive
+        info.streaming_data.server_abr_streaming_url = null
+      }
+    } else if (type === 'mweb' && clientInfo.streaming_data.formats?.length > 0) {
+      info.streaming_data.formats = clientInfo.streaming_data.formats
+    }
+  }
+}
 
 /**
  * @param {Misc.Format[]} formats
