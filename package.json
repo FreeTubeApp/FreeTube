@@ -65,7 +65,7 @@
     "vue": "^3.5.46",
     "vue-i18n": "^11.4.24",
     "vue-observe-visibility": "^2.0.0-alpha.1",
-    "vue-router": "^5.5.1",
+    "vue-router": "^5.6.0",
     "vuex": "^4.1.0",
     "youtubei.js": "^18.3.0"
   },
