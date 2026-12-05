@@ -76,7 +76,7 @@
     "@magda/tree-kill": "1.2.3",
     "@stylistic/eslint-plugin": "^6.0.1",
     "css-loader": "^7.1.5",
-    "cssnano": "^9.9.0",
+    "cssnano": "^10.0.0",
     "electron": "^45.6.0",
     "electron-builder": "^26.18.0",
     "eslint": "^10.16.0",
