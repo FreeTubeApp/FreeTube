@@ -95,7 +95,7 @@ Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Prenumerationer'
   'Your Subscription list is currently empty. Start adding subscriptions to see them here.': 'Din prenumerationslista är tom. Välj ”Importera prenumerationer” under ”Datahantering” i inställningarna om du vill importera en lista. Du kan också söka efter en kanal och prenumerera på den.'
-  This profile has a large number of subscriptions. Forcing RSS to avoid rate limiting: Den här profilen har många prenumerationer. FreeTube använder därför RSS för att hålla sig inom gränsen för antalet förfrågningar.
+  This profile has a large number of subscriptions. Forcing RSS to avoid rate limiting: Den här profilen har många prenumerationer. FreeTube använder därför RSS för att hålla sig inom gränsen för antalet förfrågningar
   Load More Videos: Hämta fler videor
   Error Channels: Kanaler med fel
   Disabled Automatic Fetching: Automatisk hämtning av prenumerationsflödet är inaktiverad. Uppdatera flödet för att visa innehållet här.
@@ -729,7 +729,7 @@ Channel:
       Newest: 'Nyast först'
       Oldest: 'Äldst först'
       Most Popular: 'Populärast först'
-    This channel has videos but none could be displayed, try fetching more: Kanalen har videor, men ingen av dem kunde visas. Försök hämta fler.
+    This channel has videos but none could be displayed, try fetching more: Kanalen har videor, men ingen av dem kunde visas. Försök hämta fler
   Playlists:
     Playlists: 'Spellistor'
     This channel does not currently have any playlists: 'Den här kanalen har för närvarande inga spellistor'
@@ -755,7 +755,7 @@ Channel:
   Posts:
     This channel currently does not have any posts: Den här kanalen har för närvarande inga inlägg
     votes: 'Röster: {votes}'
-    Reveal Answers: Visa svar
+    Reveal Answers: Visa svaren
     Hide Answers: Dölj svar
     View Full Post: Visa hela inlägget
     Video hidden by FreeTube: Videon har dolts av FreeTube
@@ -997,7 +997,7 @@ The playlist has been reversed: 'Spellistans ordning har vänts'
 Playing Next Video: 'Spelar upp nästa video'
 Playing Previous Video: 'Spelar upp föregående video'
 Canceled next video autoplay: 'Automatisk uppspelning av nästa video avbröts'
-'The playlist has ended. Enable loop to continue playing': 'Spellistan är slut. Aktivera upprepning för att spela upp den igen.'
+'The playlist has ended. Enable loop to continue playing': 'Spellistan är slut. Aktivera upprepning för att fortsätta spela'
 
 Yes: 'Ja'
 No: 'Nej'
@@ -1055,7 +1055,7 @@ Channels:
   Title: Kanallista
   Search bar placeholder: Sök efter kanaler
   Unsubscribe Prompt: Vill du avsluta prenumerationen på ”{channelName}”?
-  Count: 'Antal kanaler som hittades: {number}'
+  Count: 'Antal kanaler som hittades: {number}.'
   Empty: Din kanallista är tom.
 Preferences: Inställningar
 Ok: OK
