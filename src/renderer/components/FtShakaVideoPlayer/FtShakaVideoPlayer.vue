@@ -163,7 +163,6 @@ import {
   showToast,
   writeFileWithPicker,
   throttle,
-  debounce,
   removeFromArrayIfExists,
   copyToClipboard,
 } from '../../helpers/utils.js'
@@ -1298,8 +1297,8 @@ let sabrAbortController
 if (process.env.SUPPORTS_LOCAL_API && props.sabrData) {
   sabrStream = /** @__NOINLINE__ */ setupSabrScheme(props.sabrData, () => player, () => sabrManifest, playerWidth, playerHeight)
   sabrAbortController = new AbortController()
-  // Since there can be 2 requests at the same time (video + audio), we debounce the listener to only show the message once
-  sabrStream.onBackoffRequested(debounce(({ backoffMs }) => {
+  // Since there can be 2 requests at the same time (video + audio), we throttle the listener to only show the message once
+  sabrStream.onBackoffRequested(throttle(({ backoffMs }) => {
     showToast(
       ({ remainingMs }) => {
         // `+value` converts string back to float
