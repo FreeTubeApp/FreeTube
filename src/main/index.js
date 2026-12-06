@@ -1000,6 +1000,8 @@ function runApp() {
           return '#f3ead3'
         case 'catppuccin-latte':
           return '#eff1f5'
+        case 'valyrian':
+          return '#0e1b28'
         case 'system':
         default:
           return nativeTheme.shouldUseDarkColors ? '#212121' : '#f1f1f1'

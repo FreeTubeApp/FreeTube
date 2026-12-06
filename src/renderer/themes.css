@@ -115,7 +115,8 @@ it can be safely elided. This looks quite pleasant on this theme. */
 .catppuccinFrappe,
 .everforestDarkHard,
 .everforestDarkMedium,
-.everforestDarkLow {
+.everforestDarkLow,
+.valyrian {
   --primary-shadow-color: rgb(0 0 0 / 75%);
 
   .invidiousLogo {
@@ -240,6 +241,25 @@ it can be safely elided. This looks quite pleasant on this theme. */
   --search-bar-color: #4b566a;
   --logo-icon: url('../../_icons/iconNordicLightSmall.svg');
   --logo-text: url('../../_icons/textNordicLightSmall.svg');
+}
+
+.valyrian {
+  --primary-text-color: #eee;
+  --secondary-text-color: #ddd;
+  --tertiary-text-color: #eee;
+  --title-color: #eee;
+  --bg-color: #0e1b28;
+  --favorite-icon-color: #0f0;
+  --card-bg-color: #0b1823;
+  --secondary-card-bg-color: #162636;
+  --scrollbar-color: #244766;
+  --scrollbar-color-hover: #3b4f61;
+  --side-nav-color: #0b1823;
+  --side-nav-hover-color: #162636;
+  --side-nav-active-color: #244766;
+  --search-bar-color: #244766;
+  --logo-icon: url('../../_icons/iconValyrianLightSmall.svg');
+  --logo-text: url('../../_icons/textValyrianLightSmall.svg');
 }
 
 .hotPink {
