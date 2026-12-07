@@ -87,6 +87,7 @@ Search Filters:
     Live: Uživo
     360 Video: 360 video
   Clear Filters: Isprazni filtre
+  No results found: Nema rezultata. Isprobaj druge ključne riječi ili prilagodi filtre pretrage
 Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Pretplate'
@@ -192,6 +193,7 @@ User Playlists:
   Export list of URLs: Izvezi popisa URL-ova
   Move Video to the Top: Premjesti video skroz gore
   Move Video to the Bottom: Premjesti video skroz dolje
+  This playlist is private or does not exist.: Ova je playlista privatna ili ne postoji.
 History:
   # On History Page
   History: 'Povijest'
@@ -382,6 +384,7 @@ Settings:
       Dash Formats: 'DASH formati'
       Legacy Formats: 'Stari formati'
       Audio Formats: 'Audioformati'
+      Default Media Format: Standardni format medija
     Default Quality:
       Default Quality: 'Standardna kvaliteta'
       Auto: 'Automatski'
@@ -624,6 +627,9 @@ Settings:
     Set Password To Prevent Access: Postavi lozinku za sprečavanja pristupa postavkama
   Sort Settings Sections (A-Z): Razvrstaj odjeljke postavki (A-Z)
   Return to Settings Menu: Vrati se na izbornik postavki
+  Search Settings: Traži postavke
+  Settings found: Pronađena je 1 postavka | Pronađene su {count} postavke | Pronađeno je {count} postavaka
+  No Matching Settings: Nijedna postavka ne odgovara tvojoj pretrazi.
 About:
   #On About page
   About: 'Informacije'
@@ -857,7 +863,7 @@ Video:
     Autoplay is on: Automatska reprodukcija je uključena
   MembersOnly: Videa koja su namijenjena samo za članove ne mogu se gledati putem FreeTubea jer zahtijevaju prijavu na Google i plaćeno članstvo na kanalu prenositelja.
   Unlisted: Skriveni za javnost
-  IP block: YouTube je blokirao tvoju IP adresu za gledanje videa. Pokušaj se prebaciti na jedan drugi VPN ili proxy.
+  IP block: YouTube je blokirao tvoju IP adresu za gledanje videa ili ovaj video možda sadržava sadržaj s maloljetnicima kojem YouTube ograničava pristup za odjavljene korisnike. Ako se radi o blokiranju IP adrese, pokušaj prijeći na jedan drugi VPN ili proxy.
   AgeRestricted: Videa s dobnim ograničenjem se ne mogu gledati s FreeTubeom jer zahtijevaju prijavu na Google i korištenje YouTube računa s dobnom provjerom.
   DeArrow:
     Show Original Details: Prikaži detalje originala
@@ -968,7 +974,7 @@ Tooltips:
     Scroll Playback Rate Over Video Player: Dok se pokazivač nalazi na videu, pritisni i drži tipku Control (Command tipka na Macu) i pomiči kotačić miša naprijed ili natrag za upravljanje brzine reprodukcije. Pritisni i drži tipku Control (Command tipka na Macu) i pritisni lijevom tipkom miša za brzo vraćanje na standardnu brzinu reprodukcije (jednostruka brzina, ukoliko nije promijenjena u postavkama).
     Skip by Scrolling Over Video Player: Koristi kotačić za pregledavanje videa, MPV stil.
   General Settings:
-    Invidious Instance: Invidious primjerak na koji će se FreeTube povezati za pozive API-a.
+    Invidious Instance: Invidious primjerak na koji će se FreeTube povezati za pozive API-a. Promjene ove postavke se primjenjuju samo na trenutačni prozor ukoliko ovu instancu ne postaviš kao standardnu.
     Thumbnail Preference: U FreeTubeu će se sve minijature zamijeniti s jednim kadrom videa – zamućeno ili skriveno – umjesto standardne minijature.
     Fallback to Non-Preferred Backend on Failure: Ako primarno odabrano sučelje ima problema, FreeTube će automatski pokušati koristiti sekundarno sučelje kao zamjensku metodu, ako je aktivirano.
     Preferred API Backend: Odaberi pozadinski sustav koji FreeTube koristi za dobivanje podataka. Lokalno sučelje je ugrađeni sustav. Invidious sučelje zahtijeva Invidious poslužitelja na koji će se povezati.
@@ -1005,6 +1011,8 @@ External link opening has been disabled in the general settings: Otvaranje ekste
 Search Bar:
   Clear Input: Izbriši unos
   Remove: Ukloni
+  Open Search Container: Otvori kontejner za pretragu
+  Search: Traži
 Are you sure you want to open this link?: Stvarno želiš otvoriti ovu poveznicu?
 Screenshot Success: Snimka ekrana je spremljena
 Screenshot Error: Snimka ekrana nije uspjela. {error}
@@ -1046,7 +1054,7 @@ Yes, Delete: Da, izbriši
 Yes, Open Link: Da, otvori poveznicu
 Cancel: Odustani
 Yes, Restart: Da, pokreni ponovo
-Search character limit: Upit za pretraživanje premašuje ograničenje od {searchCharacterLimit} znakova
+Search character limit: Upit pretrage premašuje ograničenje od {searchCharacterLimit} znakova
 Search Listing:
   Label:
     4K: 4K
