@@ -55,18 +55,14 @@ export class TheatreModeButton extends shaka.ui.Element {
     this.eventManager.listen(events, 'toggleTheatreMode', (/** @type {CustomEvent} */event) => {
       this.theatreModeEnabled_ = event.detail
 
-      this.updateLocalisedStrings_()
+      this.updateLocalizedStrings()
     })
 
-    this.eventManager.listen(events, 'localeChanged', () => {
-      this.updateLocalisedStrings_()
-    })
-
-    this.updateLocalisedStrings_()
+    this.updateLocalizedStrings()
   }
 
-  /** @private */
-  updateLocalisedStrings_() {
+  /** @override */
+  updateLocalizedStrings() {
     this.icon_.use(this.theatreModeEnabled_ ? PlayerIcons.VARIABLES_DEFAULT : PlayerIcons.RECTANGLE_DEFAULT)
 
     this.currentState_.textContent = this.localization.resolve(this.theatreModeEnabled_ ? 'ON' : 'OFF')

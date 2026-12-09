@@ -44,15 +44,11 @@ export class SkipButton extends shaka.ui.Element {
       events.dispatchEvent(new CustomEvent(eventName))
     })
 
-    this.eventManager.listen(events, 'localeChanged', () => {
-      this.updateLocalisedStrings_()
-    })
-
-    this.updateLocalisedStrings_()
+    this.updateLocalizedStrings()
   }
 
-  /** @private */
-  updateLocalisedStrings_() {
+  /** @override */
+  updateLocalizedStrings() {
     const labelText =
       this.type_ === 'next'
         ? i18n.global.t('Video.Next')
