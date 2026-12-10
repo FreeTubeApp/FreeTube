@@ -51,18 +51,14 @@ export class StatsButton extends shaka.ui.Element {
     this.eventManager.listen(events, 'setStatsVisibility', (/** @type {CustomEvent} */ event) => {
       this.showStats_ = event.detail
 
-      this.updateLocalisedStrings_()
+      this.updateLocalizedStrings()
     })
 
-    this.eventManager.listen(events, 'localeChanged', () => {
-      this.updateLocalisedStrings_()
-    })
-
-    this.updateLocalisedStrings_()
+    this.updateLocalizedStrings()
   }
 
-  /** @private */
-  updateLocalisedStrings_() {
+  /** @override */
+  updateLocalizedStrings() {
     this.icon_.use(this.showStats_ ? PlayerIcons.INSERT_CHART_FILLED : PlayerIcons.INSERT_CHART_DEFAULT)
 
     const baseLabel = this.showStats_ ? i18n.global.t('Video.Player.Hide Stats') : i18n.global.t('Video.Player.Show Stats')

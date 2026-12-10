@@ -58,10 +58,6 @@ export class LegacyQualitySelection extends shaka.ui.SettingsMenu {
 
     // listeners
 
-    this.eventManager.listen(events, 'localeChanged', () => {
-      this.updateLocalisedStrings_()
-    })
-
     this.eventManager.listen(events, 'setLegacyFormat', (/** @type {CustomEvent} */ event) => {
       this.activeLegacyFormat_ = event.detail.format
       this.updateResolutionSelection_()
@@ -115,7 +111,7 @@ export class LegacyQualitySelection extends shaka.ui.SettingsMenu {
 
     button.focus()
 
-    this.updateLocalisedStrings_()
+    this.updateLocalizedStrings()
   }
 
   /** @private */
@@ -146,8 +142,8 @@ export class LegacyQualitySelection extends shaka.ui.SettingsMenu {
     }))
   }
 
-  /** @private */
-  updateLocalisedStrings_() {
+  /** @override */
+  updateLocalizedStrings() {
     const resolutionText = this.localization.resolve('RESOLUTION')
 
     this.button.ariaLabel = resolutionText
