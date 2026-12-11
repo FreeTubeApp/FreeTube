@@ -91,7 +91,7 @@
     "eslint-plugin-yml": "^3.10.1",
     "globals": "^17.15.0",
     "html-webpack-plugin": "^5.6.8",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.5.1",
     "lefthook": "^2.3.2",
     "mini-css-extract-plugin": "^2.10.2",
     "minimizer-webpack-plugin": "^5.14.1",
