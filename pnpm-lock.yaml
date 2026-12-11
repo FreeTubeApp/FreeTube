@@ -52,8 +52,8 @@ importers:
         specifier: ^0.11.10
         version: 0.11.10
       shaka-player:
-        specifier: ^5.3.6
-        version: 5.3.6
+        specifier: ^5.3.7
+        version: 5.3.7
       swiper:
         specifier: ^14.5.0
         version: 14.5.0
@@ -3604,8 +3604,8 @@ packages:
   setprototypeof@1.2.0:
     resolution: {integrity: sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==}
 
-  shaka-player@5.3.6:
-    resolution: {integrity: sha512-FP+pZ1ncSe9UAD6fzqDhEGcf8xENBm2nlS5dgpxjDjnYG/x6jMCg7FEg82NWdDRaSiwW26hF9WPKr0rqX4EIdA==}
+  shaka-player@5.3.7:
+    resolution: {integrity: sha512-qqaCELOvpNv0eV9WFBiMhUIy3lHfUbmvSBxf/ke4PuwGRSak5AviinRYkGKrTf1OtArl4Cou+uczrngg+JJ/6g==}
     engines: {node: '>=18'}
 
   shallow-clone@3.0.1:
@@ -7868,7 +7868,7 @@ snapshots:
 
   setprototypeof@1.2.0: {}
 
-  shaka-player@5.3.6: {}
+  shaka-player@5.3.7: {}
 
   shallow-clone@3.0.1:
     dependencies:
