@@ -2,7 +2,7 @@
 Locale Name: 'Português (Brasil)'
 
 # Webkit Menu Bar
-File: 'Arquivo'
+File: 'Ficheiro'
 Quit: 'Sair'
 Edit: 'Editar'
 Undo: 'Desfazer'
@@ -483,14 +483,14 @@ Settings:
     Profile object has insufficient data, skipping item: 'O perfil tem dados insuficientes, ignorando o item'
     All subscriptions and profiles have been successfully imported: 'Todas as inscrições e perfis foram importados com sucesso'
     All subscriptions have been successfully imported: 'Todas as inscrições foram importadas com sucesso'
-    Invalid subscriptions file: 'Arquivo de inscrições inválido'
-    Invalid history file: 'Arquivo de histórico inválido'
+    Invalid subscriptions file: 'Ficheiro de inscrições inválido'
+    Invalid history file: 'Ficheiro de histórico inválido'
     Subscriptions have been successfully exported: 'As inscrições foram exportadas com sucesso'
     History object has insufficient data, skipping item: 'O histórico tem dados insuficientes, ignorando item'
     All watched history has been successfully imported: 'O histórico de reprodução foi importado com sucesso'
     All watched history has been successfully exported: 'O histórico de reprodução foi exportado com sucesso'
-    Unable to read file: 'O arquivo não pôde ser lido'
-    Unable to write file: 'O arquivo não pôde ser salvo'
+    Unable to read file: 'O ficheiro não pôde ser lido'
+    Unable to write file: 'Não foi possível escrever o ficheiro'
     Unknown data key: 'Chave de dados desconhecida'
     How do I import my subscriptions?: 'Como faço para importar minhas inscrições?'
     Manage Subscriptions: Gerenciar inscrições
