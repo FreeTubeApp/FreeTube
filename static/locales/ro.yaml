@@ -89,6 +89,7 @@ Search Filters:
     360 Video: Video 360
     Creative Commons: Creative Commons
   Clear Filters: Șterge filtrele
+  No results found: Nu s-au găsit rezultate. Încearcă alte cuvinte-cheie sau modifică filtrele de căutare
 Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Abonamente'
@@ -431,8 +432,9 @@ Settings:
       Theater: Teatru
       Full Screen: Ecran complet
       Picture in Picture: Imagine în imagine
-      Full Window (Always On): Fereastră întreagă (Mereu Pornit)
-      Full Screen (Always On): Ecran complet (Mereu pornit)
+      Full Window (Always On): Fereastră completă (mereu activ)
+      Full Screen (Always On): Ecran complet (mereu activ)
+      Tooltip: Majoritatea modurilor de vizionare implicite se aplică doar la începutul fiecărei sesiuni de vizionare. Modificările făcute în timpul sesiunii rămân valabile până la încheierea acesteia. Modurile de vizionare mereu active se aplică de fiecare dată când treci la un videoclip nou, indiferent de modificările modului de vizionare făcute în timpul vizionării videoclipului anterior.
     Autoplay Interruption Timer: Temporizator de întrerupere a redării automate
   Privacy Settings:
     Privacy Settings: 'Confidențialitate'
@@ -509,6 +511,13 @@ Settings:
     Import Settings: Importă Setări
     Export Settings: Exportă Setările
     Settings Tooltip: Setările care sunt specifice sistemului/utilizatorului sau experimentale nu pot fi importate sau exportate (ex. proxy, player extern, folder pentru capturi de ecran)
+    Unknown setting key: 'Cheie de setare necunoscută: {key}'
+    Non-transferable setting key: 'Cheie de setare netransferabilă: {key}'
+    All settings have been successfully imported: Toate setările au fost importate cu succes
+    All settings have been successfully exported: Toate setările au fost exportate cu succes
+    All search history has been successfully exported: Tot istoricul căutărilor a fost exportat cu succes
+    All search history has been successfully imported: Tot istoricul căutărilor a fost importat cu succes
+    Playlists have been successfully imported: 1/{total} listă de redare a fost importată cu succes | {count}/{total} liste de redare au fost importate cu succes
   The app needs to restart for changes to take effect. Restart and apply change?: Aplicația trebuie repornită pentru ca modificările să aibă efect. Repornești și aplici modificarea?
   External Player Settings:
     Custom External Player Arguments: Argumente personalizate pentru playerul extern
@@ -568,6 +577,10 @@ Settings:
     Hide Channel Courses: Ascunde fila „Cursuri” a canalului
     Hide Channel Posts: Ascunde tab-ul "Postări" al canalului
     Hide Subscriptions Posts: Ascunde postările din abonații
+    Add: Adaugă
+    Remove: Elimină
+    More Items Count: +{count} în plus…
+    Hide Channel Shows: Ascunde fila „Emisiuni” a canalului
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Notificare atunci când segmentul sponsorului este sărit
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': URL-ul API-ului SponsorBlock (Cel implicit este https://sponsor.ajay.app)
@@ -583,6 +596,10 @@ Settings:
     UseDeArrowTitles: Utilizați titlurile video DeArrow
     UseDeArrowThumbnails: Utilizați DeArrow pentru miniaturi
     'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': Url API DeArrow Thumbnail Generator (implicit este https://dearrow-thumb.ajay.app)
+    Excluded Channels:
+      Excluded Channels: Canale excluse
+      Tooltip: Introdu un ID de canal pentru a dezactiva SponsorBlock. Segmentele sponsorizate din videoclipurile acestui canal nu vor fi omise. ID-ul introdus trebuie să corespundă exact ID-ului canalului, ținând cont de majuscule și minuscule.
+      Disabled Message: Unele canale au fost excluse pe baza ID-ului și nu au fost procesate. Funcția este blocată în timp ce ID-urile respective se actualizează
   Proxy Settings:
     Error getting network information. Is your proxy configured properly?: Eroare la obținerea informațiilor despre rețea. Proxy-ul este configurat corect?
     City: Oraș
@@ -598,12 +615,15 @@ Settings:
     Enable Tor / Proxy: Activați Tor / Proxy
     Proxy Settings: Proxy
     Proxy Warning: FreeTube nu are un proxy încorporat, dar se poate conecta la un proxy extern, cum ar fi unul care rulează pe computer, cum ar fi Tor, sau un proxy extern, cum ar fi un proxy SOCKS5 furnizat de unele VPN-uri. Dacă este activat, asigurați-vă că proxy/Tor este configurat corect, altfel FreeTube nu va putea prelua date.
+    Proxy Password: Parola serverului proxy
+    Proxy Username: Nume de utilizator pentru serverul proxy
   Parental Control Settings:
     Hide Unsubscribe Button: Ascunde butonul de dezabonare
     Parental Control Settings: Control parental
     Show Family Friendly Only: Arata numai conținut family friendly
     Hide Search Bar: Ascunde bara de căutare
     Hide Uploader on Watch page: Ascunde autorul pe pagina de vizionare
+    Disable Channel Links: Dezactivează linkurile către canale
   Password Dialog:
     Password: Parolă
     Enter Password To Unlock: Introduceți parola pentru a debloca setările
@@ -616,8 +636,12 @@ Settings:
     Warning: Aceste setări sunt experimentale, ele pot cauza blocări atunci când sunt activate. Este foarte recomandat să faceți copii de rezervă. Folosiți pe propria răspundere!
     Replace HTTP Cache: Înlocuiește memoria cache HTTP
     Experimental Settings: experimental
+    Disable Hardware Acceleration: Dezactivează accelerarea hardware
   Sort Settings Sections (A-Z): Setări Sortare Secțiuni (A-Z)
   Return to Settings Menu: Întoarcere la Meniul de Setări
+  Search Settings: Setări de căutare
+  Settings found: 1 setare găsită | {count} (de) setări găsite
+  No Matching Settings: Nicio setare nu corespunde căutării tale.
 About:
   #On About page
   About: 'Despre'
@@ -636,12 +660,13 @@ About:
   FAQ: Întrebări frecvente
   FreeTube Wiki: FreeTube Wiki
   Help: Ajutor
-  GitHub releases: Lansări GitHub
+  GitHub releases: Versiuni de pe GitHub
   Downloads / Changelog: Descărcări / Jurnal de modificări
   Source code: Codul sursă
   Beta: Beta
   Discussions: Discuții
   AGPLv3: AGPLv3
+  Please read the {roomRulesLink}: Te rog să citești {roomRulesLink}
 Profile:
   Profile Select: 'Selectare profil'
   All Channels: 'Toate canalele'
@@ -684,6 +709,7 @@ Profile:
   Edit Profile Name: Editează Numele Profilului
   Open Profile Dropdown: Deschideți meniul derulant Profil
   Close Profile Dropdown: Închideți meniul derulant Profil
+  Go To Profile Manager: Mergi la managerul de profil
 Channel:
   Subscribe: 'Abonați-vă'
   Unsubscribe: 'Dezabonați-vă'
@@ -698,6 +724,7 @@ Channel:
       Newest: 'Cele mai noi'
       Oldest: 'Cele mai vechi'
       Most Popular: 'Cele mai populare'
+    This channel has videos but none could be displayed, try fetching more: Acest canal are videoclipuri, dar nu s-a putut afișa niciun videoclip, încearcă să preiei mai multe
   Playlists:
     Playlists: 'Liste de redare'
     This channel does not currently have any playlists: 'Acest canal nu are în prezent nici o listă de redare'
@@ -715,6 +742,7 @@ Channel:
     Tags:
       Search for: Căutați "{tag}"
       Tags: Tags
+    Links: Linkuri
   Posts:
     Posts: Postări
     This channel currently does not have any posts: Acest canal nu are momentan nicio postare
@@ -745,6 +773,10 @@ Channel:
   Courses:
     Courses: Cursuri
     This channel does not currently have any courses: Acest canal nu are momentan cursuri
+  Shows:
+    Shows: Emisiuni
+    This channel does not currently have any shows: Acest canal nu are momentan nicio emisiune
+  View All: Vezi toate
 Video:
   Mark As Watched: 'Marcați ca vizionat'
   Remove From History: 'Eliminați din istoric'
@@ -857,6 +889,16 @@ Video:
   IP block: YouTube a blocat adresa dvs. IP pentru a nu viziona videoclipuri. Vă rugăm să încercați să comutați la un alt VPN sau proxy.
   Save Watched Progress: Salvează progresul vizionat
   Watched Progress Saved: Progresul vizionat a fost salvat
+  AI: AI
+  Station: Post
+  Premiere: Premieră
+  Reload Page: Reîncarcă pagina
+  Expand Playlist: Extinde lista de redare
+  Collapse Playlist: Restrânge lista de redare
+  'AI: Content was made with AI': 'AI: Conținutul a fost creat cu ajutorul AI'
+  Private: Videoclipurile private nu pot fi vizionate în FreeTube, deoarece trebuie să te autentifici în contul Google și să deții videoclipul.
+  Playlist:
+    Unavailable videos are hidden: Este ascuns 1 videoclip indisponibil | Sunt ascunse {count} videoclipuri indisponibile
 Playlist:
   #& About
   View Full Playlist: 'Vezi lista de redare completă'
@@ -868,16 +910,17 @@ Playlist:
   Playlist: Listă de redare
   Sort By:
     AuthorAscending: Autor (A-Z)
-    PublishedOldest: Cel mai devreme publicat mai întâi
+    PublishedOldest: Data publicării (cea mai veche)
     VideoTitleDescending: Titlu (Z-A)
-    DateAddedNewest: Cel mai recent adăugat primul
-    DateAddedOldest: Cel mai devreme adăugat primul
+    DateAddedNewest: Data adăugării (cea mai recentă)
+    DateAddedOldest: Data adăugării (cea mai veche)
     Custom: personalizat
-    VideoDurationDescending: Durată (cel mai lung mai întâi)
-    PublishedNewest: Cel mai recent publicat primul
-    VideoDurationAscending: Durată (cel mai scurt mai întâi)
+    VideoDurationDescending: Durată (cea mai lungă)
+    PublishedNewest: Data publicării (cea mai recentă)
+    VideoDurationAscending: Durată (cea mai scurtă)
     VideoTitleAscending: Titlu (A-Z)
     AuthorDescending: Autor (Z-A)
+  Unavailable videos are hidden: Videoclipurile indisponibile sunt ascunse
 Change Format:
   Change Media Formats: 'Schimbați formatele video'
   Use Dash Formats: 'Utilizați formate DASH'
@@ -902,6 +945,7 @@ Share:
   YouTube Channel URL copied to clipboard: URL-ul canalului YouTube copiat în clipboard
   Invidious Channel URL copied to clipboard: URL-ul Invidious al canalului a fost copiat în clipboard
   Share Channel: Distribuie canalul
+  Share Post: Distribuie postarea
 Mini Player: 'Mini Player'
 Comments:
   Comments: 'Comentarii'
@@ -911,15 +955,21 @@ Comments:
   # Context: View 10 Replies, View 1 Reply
   There are no comments available for this video: 'Nu există comentarii disponibile pentru acest videoclip'
   Load More Comments: 'Încărcați mai multe comentarii'
-  Show More Replies: Afișați mai multe răspunsuri
+  Show More Replies: Afișează mai multe răspunsuri
   Newest first: Cele mai noi primele
   Top comments: Cele mai bune
   Pinned by: Lipit de
   Member: Membru
   Hearted: Inima
-  View {replyCount} replies: '{replyCount} răspunsuri'
+  View {replyCount} replies: 'Vezi 1 răspuns | Vezi {replyCount} (de) răspunsuri'
   Subscribed: Abonat
   There are no comments available for this post: Nu există comentarii disponibile pentru această postare
+  Show Replies: Afișează răspunsurile
+  Loading replies: Se încarcă răspunsurile...
+  Comments are turned off: Comentariile sunt dezactivate
+  View 1 reply from {channelName}: Vezi 1 răspuns de la {channelName}
+  View {replyCount} replies from {channelName} and others: Vezi {replyCount} (de) răspuns(uri) de la {channelName} și de la alte persoane
+  Hide Replies: Ascunde răspunsul | Ascunde răspunsurile
 Up Next: 'În continuare'
 
 # Toast Messages
@@ -971,7 +1021,7 @@ Tooltips:
   General Settings:
     External Link Handling: "Alegeți comportamentul implicit atunci când faceți clic pe un link care nu poate fi deschis în FreeTube.\nÎn mod implicit, FreeTube va deschide linkul accesat în browserul dvs. implicit.\n"
     Region for Trending: Regiunea pentru tendințe îți permite să alegi țara a cărei videoclipuri în tendințe vrei să fie afișate.
-    Invidious Instance: Instanța Invidious la care FreeTube se va conecta pentru apelurile API.
+    Invidious Instance: Instanța Invidious la care FreeTube se va conecta pentru apelurile API. Modificările acestei setări se aplică doar ferestrei curente, cu excepția cazului în care setezi această instanță ca implicită.
     Thumbnail Preference: Toate miniaturile din FreeTube vor fi înlocuite cu un cadru al videoclipului, încețoșat sau ascuns în loc de miniatura implicită.
     Fallback to Non-Preferred Backend on Failure: Atunci când API-ul preferat are o problemă, FreeTube va încerca automat să utilizeze API-ul nepreferat ca metodă de rezervă, atunci când este activat.
     Preferred API Backend: Alegeți backend-ul pe care FreeTube îl folosește pentru a obține date. API-ul local este un extractor incorporat. API-ul Invidious necesită un server Invidious la care să vă conectați.
@@ -983,6 +1033,7 @@ Tooltips:
     Hide Videos on Watch: Ascunde videoclipurile vizionate din secțiunile Shorts, Live și Videoclipuri de pe paginile Abonamente și Canal. Aceasta nu afectează fila Acasă de pe paginile de canal
   Experimental Settings:
     Replace HTTP Cache: Dezactivează memoria cache HTTP bazată pe disc Electron și activează un cache de imagini personalizat în memorie. Va duce la o utilizare crescută a memoriei RAM.
+    Disable Hardware Acceleration: Dezactivează accelerarea hardware prin GPU. Poate remedia problemele grafice, dar performanța va fi probabil mai slabă.
   SponsorBlock Settings:
     UseDeArrowTitles: Înlocuiește titlurile videoclipurilor cu titluri trimise de utilizatori de la DeArrow.
     UseDeArrowThumbnails: Înlocuiește miniaturile video cu miniaturi de la DeArrow.
@@ -1109,3 +1160,7 @@ Yes, Restart: Da, repornire
 shortcutJoinOperator: +
 Compact side navigation: Navigatie Compacta pe o parte
 Expand side navigation: Extinde meniul de navigare lateral
+SponsorBlock Enabled on Channel: SponsorBlock este activat pe canalul {channel}
+Screenshot Clipboard Success: Captura de ecran a fost salvată în clipboard
+SponsorBlock Disabled on Channel: SponsorBlock este dezactivat pe canalul {channel}
+Screenshot Clipboard Error: Copierea capturii de ecran în clipboard a eșuat
