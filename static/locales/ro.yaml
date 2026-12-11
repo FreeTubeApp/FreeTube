@@ -114,19 +114,19 @@ Most Popular: 'Cele mai populare'
 Playlists: 'Liste de redare'
 User Playlists:
   Your Playlists: 'Listele tale de redare'
-  Search bar placeholder: Căutați liste de redare
+  Search bar placeholder: Caută liste de redare
   Empty Search Message: Nu există videoclipuri în această listă de redare care să corespundă căutării dvs
   Move Video Down: Mutați videoclipul în jos
   Enable Quick Bookmark With This Playlist: Activați marcajul rapid cu această listă de redare
   Sort By:
     NameDescending: Z-A
-    LatestCreatedFirst: Data la care a fost creat (Cel mai nou)
+    LatestCreatedFirst: Data creării (cea mai recentă)
     NameAscending: A-Z
-    LatestUpdatedFirst: Data la care a fost actualizat (Cel mai nou)
-    EarliestCreatedFirst: Data la care a fost creat (Cel mai vechi)
-    LatestPlayedFirst: Data la care a fost redat (Cel mai nou)
-    EarliestUpdatedFirst: Data la care a fost actualizat (Cel mai vechi)
-    EarliestPlayedFirst: Data la care a fost redat (Cel mai vechi)
+    LatestUpdatedFirst: Data actualizării (cea mai recentă)
+    EarliestCreatedFirst: Data creării (cea mai veche)
+    LatestPlayedFirst: Data redării (cea mai recentă)
+    EarliestUpdatedFirst: Data actualizării (cea mai veche)
+    EarliestPlayedFirst: Data redării (cea mai veche)
   This playlist currently has no videos.: Această listă de redare nu are în prezent niciun videoclip.
   You have no playlists. Click on the create new playlist button to create a new one.: Nu aveți liste de redare. Faceți clic pe butonul de creare a unei noi liste de redare pentru a crea una nouă.
   Playlists with Matching Videos: Liste de redare cu videoclipuri corespunzătoare
@@ -138,7 +138,7 @@ User Playlists:
     "{videoCount}/{totalVideoCount} Videos Will Be Added": '{videoCount}/{totalVideoCount} Videoclipuri vor fi adăugate'
     Toast:
       You haven't selected any playlist yet.: Nu ați selectat încă nicio listă de redare.
-      "Video(s) added to {playlistCount} playlists": "Video(uri) adăugat(e) la un playlist | Video(uri) adăugat(e) la playlistul {playlistCount}"
+      "Video(s) added to {playlistCount} playlists": "Videoclip(uri) adăugat(e) la 1 listă de redare | Videoclip(uri) adăugat(e) la {playlistCount} liste de redare"
     N playlists selected: '{playlistCount} Selectat'
     "{videoCount}/{totalVideoCount} Videos Already Added": '{videoCount}/{totalVideoCount} Videoclipuri deja adăugate'
     Search in Playlists: Caută in listele de redare
@@ -196,7 +196,7 @@ User Playlists:
   TotalTimePlaylist: 'Timp total: {duration}'
   Move Video to the Top: Mută videoclipul sus
   Move Video to the Bottom: Mută videoclipul jos
-  Export list of URLs: Exportare listă de URLuri
+  Export list of URLs: Exportă lista de URL-uri
   This playlist is private or does not exist.: Această listă de redare este privată sau nu există.
 History:
   # On History Page
@@ -206,8 +206,8 @@ History:
   Search bar placeholder: Căutare în istoric
   Empty Search Message: Nu există videoclipuri în această listă de redare care să corespundă căutării dvs
   Case Sensitive Search: ­Căutare sensibilă la majuscule
-  DateOldestHistory: Data la care a fost vizionat (Cel mai vechi)
-  DateNewestHistory: Data la care a fost vizionat (Cel mai nou)
+  DateOldestHistory: Data vizionării (cea mai veche)
+  DateNewestHistory: Data vizionării (cea mai recentă)
 Settings:
   # On Settings Page
   Settings: 'Setări'
@@ -221,7 +221,7 @@ Settings:
     Preferred API Backend:
       Preferred API Backend: 'API Backend preferat'
       Local API: 'API Local'
-      Invidious API: 'Invidious API'
+      Invidious API: 'API-ul Invidious'
     Video View Type:
       Video View Type: 'Tip de vizualizare video'
       Grid: 'Grilă'
@@ -289,7 +289,7 @@ Settings:
       Indigo: 'Indigo'
       Blue: 'Albastru'
       Light Blue: 'Albastru deschis'
-      Cyan: 'Cyan'
+      Cyan: 'Cian'
       Teal: 'Turcoaz'
       Green: 'Verde'
       Light Green: 'Verde deschis'
@@ -446,7 +446,7 @@ Settings:
     Remove Watch History: 'Eliminați istoricul vizionărilor'
     Are you sure you want to remove your entire watch history?: 'Esti sigur ca doresti sa stergi intreg istoricul cautarilor tale ?'
     Watch history has been cleared: 'Istoricul vizionărilor a fost șters'
-    Remove All Subscriptions / Profiles: 'Eliminați toate Abonamentele / Profilurile'
+    Remove All Subscriptions / Profiles: 'Elimină toate abonamentele / profilurile'
     Are you sure you want to remove all subscriptions and profiles?  This cannot be undone.: 'Sigur vrei să elimini toate abonamentele și profilurile?  Această acțiune nu poate fi anulată.'
     Save Watched Videos With Last Viewed Playlist: Salvați videoclipurile vizionate cu ultima listă de redare vizualizată
     Are you sure you want to remove all your playlists?: Sunteți sigur(ă) că doriț să ștergeți toate listele dvs. de redare?
@@ -472,7 +472,7 @@ Settings:
   Data Settings:
     Data Settings: 'Date'
     Select Export Type: 'Selectează tipul de export'
-    Import Subscriptions: 'Importă abonamente'
+    Import Subscriptions: 'Importă abonamentele'
     Export Subscriptions: 'Exportați abonamentele'
     Export FreeTube: 'Exportați FreeTube'
     Export YouTube: 'Exportați YouTube'
@@ -518,6 +518,7 @@ Settings:
     All search history has been successfully exported: Tot istoricul căutărilor a fost exportat cu succes
     All search history has been successfully imported: Tot istoricul căutărilor a fost importat cu succes
     Playlists have been successfully imported: 1/{total} listă de redare a fost importată cu succes | {count}/{total} liste de redare au fost importate cu succes
+    Setting object has insufficient data, skipping item: Obiectul setării nu conține suficiente date, se omite elementul
   The app needs to restart for changes to take effect. Restart and apply change?: Aplicația trebuie repornită pentru ca modificările să aibă efect. Repornești și aplici modificarea?
   External Player Settings:
     Custom External Player Arguments: Argumente personalizate pentru playerul extern
@@ -531,14 +532,14 @@ Settings:
     Ignore Default Arguments: Ignoră argumentele implicite
   Distraction Free Settings:
     Hide Active Subscriptions: Ascunde abonamentele active
-    Hide Live Chat: Ascunde discuția Live
+    Hide Live Chat: Ascunde discuția în direct
     Hide Playlists: Ascunde listele de redare
     Hide Popular Videos: Ascunde videoclipurile populare
     Hide Trending Videos: Ascundeți videoclipurile în tendințe
     Hide Recommended Videos: Ascunde videoclipurile recomandate
     Hide Comment Likes: Ascunde aprecierile comentariilor
     Hide Channel Subscribers: Ascunde abonații canalului
-    Hide Video Likes And Dislikes: Ascunde like-urile și dislike-urile videoclipului
+    Hide Video Likes And Dislikes: Ascunde aprecierile și neaprecierile videoclipurilor
     Hide Video Views: Ascunde vizualizările videoclipului
     Distraction Free Settings: Fără distragere
     Hide Video Description: Ascunde descrierea videoclipului
@@ -652,7 +653,7 @@ About:
   Credits: Credite
   Translate: Traduceți
   room rules: regulile camerei
-  Chat on Matrix: Chat pe Matrix
+  Chat on Matrix: Discuție pe Matrix
   Website: Site web
   Please check for duplicates before posting: Vă rugăm să verificați dacă există dubluri înainte de a posta
   GitHub issues: Issues pe GitHub
@@ -667,6 +668,8 @@ About:
   Discussions: Discuții
   AGPLv3: AGPLv3
   Please read the {roomRulesLink}: Te rog să citești {roomRulesLink}
+  Licensed under the {licenseLink}: Licențiere sub {licenseLink}
+  FreeTube is made possible by {creditsPageLink}: FreeTube este posibil datorită {creditsPageLink}
 Profile:
   Profile Select: 'Selectare profil'
   All Channels: 'Toate canalele'
@@ -707,7 +710,7 @@ Profile:
   Create Profile Name: Creați numele profilului
   Profile Name: Numele Profilului
   Edit Profile Name: Editează Numele Profilului
-  Open Profile Dropdown: Deschideți meniul derulant Profil
+  Open Profile Dropdown: Deschide meniul derulant al profilului
   Close Profile Dropdown: Închideți meniul derulant Profil
   Go To Profile Manager: Mergi la managerul de profil
 Channel:
@@ -756,7 +759,7 @@ Channel:
   This channel does not exist: Acest canal nu există
   This channel does not allow searching: Acest canal nu permite căutarea
   Live:
-    Live: Live
+    Live: În direct
     This channel does not currently have any live streams: Acest canal nu are momentan niciun live stream
   Shorts:
     This channel does not currently have any shorts: Acest canal nu are momentan shorts
@@ -800,10 +803,10 @@ Video:
   # As in a Live Video
   Live: 'În direct'
   Live Now: 'în direct acum'
-  Live Chat: 'Chat în direct'
-  Enable Live Chat: 'Activați Chatul Live'
-  Live Chat is currently not supported in this build.: 'Chatul Live nu este acceptat în această versiune.'
-  Live chat is enabled. Chat messages will appear here once sent.: 'Chatul live este activat.  Mesajele de chat vor apărea aici odată ce au fost trimise.'
+  Live Chat: 'Discuție în direct'
+  Enable Live Chat: 'Activează discuția în direct'
+  Live Chat is currently not supported in this build.: 'Discuția în direct nu este momentan suportată în această versiune.'
+  Live chat is enabled. Chat messages will appear here once sent.: 'Discuția în direct este activată.  Mesajele din discuție vor apărea aici odată ce au fost trimise.'
   'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Chatul Live nu este acceptat în prezent cu API-ul Invidious.  Este necesară o conexiune directă la YouTube.'
   Published:
     In less than a minute: În mai puțin de un minut
@@ -827,11 +830,11 @@ Video:
     music offtopic: Muzică offtopic
     interaction: Interacțiune
     self-promotion: Autopromovare
-    outro: Outro
+    outro: Încheiere
     intro: Introducere
     sponsor: Sponsor
     recap: Recapitulare
-    filler: Filler
+    filler: Conținut de umplutură
   Started streaming on: A început să transmită pe
   Streamed on: Difuzat pe
   Copy Invidious Channel Link: Copiați linkul canalului Invidious
@@ -886,7 +889,7 @@ Video:
   DeArrow:
     Show Original Details: Afișați detaliile originale
     Show Modified Details: Afișați detaliile modificate
-  IP block: YouTube a blocat adresa dvs. IP pentru a nu viziona videoclipuri. Vă rugăm să încercați să comutați la un alt VPN sau proxy.
+  IP block: YouTube ți-a blocat adresa IP, împiedicându-te să vizionezi videoclipuri, sau acest videoclip poate conține conținut în care apar minori, la care YouTube restricționează accesul persoanelor care nu s-au conectat. Dacă este vorba despre o blocare a adresei IP, încearcă să schimbi VPN-ul sau proxy-ul.
   Save Watched Progress: Salvează progresul vizionat
   Watched Progress Saved: Progresul vizionat a fost salvat
   AI: AI
@@ -899,6 +902,13 @@ Video:
   Private: Videoclipurile private nu pot fi vizionate în FreeTube, deoarece trebuie să te autentifici în contul Google și să deții videoclipul.
   Playlist:
     Unavailable videos are hidden: Este ascuns 1 videoclip indisponibil | Sunt ascunse {count} videoclipuri indisponibile
+  Watch:
+    'Remaining SABR backoff time: {remindingTimeSeconds}s': 'Timp de revenire rămas pentru SABR: {remindingTimeSeconds}s'
+    'Remaining preroll-ad time: {remindingTimeSeconds}s': 'Timp rămas din reclama pre-roll: {remindingTimeSeconds}s'
+  How this was made: Cum a fost realizat
+  Enable SponsorBlock on Channel: Activează SponsorBlock pe canal
+  Disable SponsorBlock on Channel: Dezactivează SponsorBlock pe canal
+  Popout Live Chat: Discuție în fereastră separată
 Playlist:
   #& About
   View Full Playlist: 'Vezi lista de redare completă'
@@ -1158,7 +1168,7 @@ Display Label: '{label}: {value}'
 KeyboardShortcutTemplate: '{label} ({shortcut})'
 Yes, Restart: Da, repornire
 shortcutJoinOperator: +
-Compact side navigation: Navigatie Compacta pe o parte
+Compact side navigation: Meniu lateral compact
 Expand side navigation: Extinde meniul de navigare lateral
 SponsorBlock Enabled on Channel: SponsorBlock este activat pe canalul {channel}
 Screenshot Clipboard Success: Captura de ecran a fost salvată în clipboard
