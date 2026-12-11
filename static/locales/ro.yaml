@@ -2,24 +2,24 @@
 Locale Name: 'Română'
 
 # Webkit Menu Bar
-File: 'Filă'
-Quit: 'Ieșire'
-Edit: 'Editare'
-Undo: 'Anulare'
-Redo: 'Refacere'
-Cut: 'Tăiați'
-Copy: 'Copiere'
-Paste: 'Lipire'
-Delete: 'Ștergeți'
-Select all: 'Selectați toate'
+File: 'Fișier'
+Quit: 'Renunță'
+Edit: 'Editează'
+Undo: 'Anulează'
+Redo: 'Refă'
+Cut: 'Decupează'
+Copy: 'Copiază'
+Paste: 'Lipește'
+Delete: 'Șterge'
+Select all: 'Selectează tot'
 Toggle Developer Tools: 'Comută instrumentele pentru dezvoltatori'
-Actual size: 'Mărimea actuală'
-Zoom in: 'Mărire'
-Zoom out: 'Micșorare'
-Toggle fullscreen: 'Comutați ecranul complet'
+Actual size: 'Dimensiune reală'
+Zoom in: 'Mărește'
+Zoom out: 'Micșorează'
+Toggle fullscreen: 'Comută modul ecran complet'
 Window: 'Fereastră'
-Minimize: 'Minimizare'
-Close: 'Închideți'
+Minimize: 'Minimizează'
+Close: 'Închide'
 Back: 'Înapoi'
 Forward: 'Înainte'
 
@@ -27,30 +27,30 @@ Forward: 'Înainte'
 # Anything shared among components / views should be put here
 Global:
   Videos: 'Videoclipuri'
-  Shorts: Shorturi
-  Live: Liveuri
+  Shorts: Clipuri scurte
+  Live: În direct
   Posts: Postări
   Sort By: Sortează după
   Counts:
-    Video Count: 1 videoclip | {count} videoclipuri
-    Subscriber Count: 1 abonat | {count} de abonați
-    View Count: 1 vizionare | {count} vizionări
-    Channel Count: 1 canal | {count} canale
+    Video Count: 1 videoclip | {count} (de) videoclipuri
+    Subscriber Count: 1 abonat | {count} (de) abonați
+    View Count: 1 vizualizare | {count} (de) vizualizări
+    Channel Count: 1 canal | {count} (de) canale
     Watching Count: 1 se uită | {count} se uită
-    Comment Count: 1 comentariu | {count} comentarii
-    Like Count: 1 apreciere | {count} aprecieri
-Version {versionNumber} is now available!  Click for more details: 'Versiunea {versionNumber} este acum disponibilă!  Click pentru mai multe detalii'
-Download From Site: 'Descărcați de pe site'
+    Comment Count: 1 comentariu | {count} (de) comentarii
+    Like Count: 1 apreciere | {count} (de) aprecieri
+Version {versionNumber} is now available!  Click for more details: 'Versiunea {versionNumber} este acum disponibilă!  Fă clic pentru mai multe detalii'
+Download From Site: 'Descarcă de pe site'
 
 # Search Bar
-Search / Go to URL: 'Căutare / Accesați URL-ul'
+Search / Go to URL: 'Caută / Mergi la URL-ul'
   # In Filter Button
 Search Filters:
   Search Filters: 'Filtre de căutare'
   Prioritize:
     Most Relevant: 'Cele mai relevante'
-    Prioritize: Bigyang-priyoridad
-    Popularity: Kasikatan
+    Prioritize: Prioritizează
+    Popularity: Popularitate
   Time:
     Time: 'Timp'
     Any Time: 'Oricând'
@@ -66,14 +66,14 @@ Search Filters:
     #& Playlists
     Movies: Filme
   Duration:
-    Duration: 'Durată'
+    Duration: 'Durata'
     All Durations: 'Toate duratele'
     '< 3 minutes': '< 3 minute'
-    '> 20 minutes': '> 20 minute'
-    '3 - 20 minutes': 3 - 20 minute
+    '> 20 minutes': '> 20 de minute'
+    '3 - 20 minutes': 3 - 20 de minute
   Search Results: 'Rezultatele căutării'
-  Fetching results. Please wait: 'Se obțin rezultatele. Vă rugăm să așteptați'
-  Fetch more results: 'Obțineți mai multe rezultate'
+  Fetching results. Please wait: 'Se preiau rezultatele. Te rog să aștepți'
+  Fetch more results: 'Preia mai multe rezultate'
 # Sidebar
   There are no more results for this search: Nu mai există rezultate pentru această căutare
   Features:
@@ -86,7 +86,7 @@ Search Filters:
     Location: Locație
     HDR: HDR
     VR180: VR180
-    360 Video: Video 360
+    360 Video: Video 360°
     Creative Commons: Creative Commons
   Clear Filters: Șterge filtrele
   No results found: Nu s-au găsit rezultate. Încearcă alte cuvinte-cheie sau modifică filtrele de căutare
@@ -1002,12 +1002,12 @@ Yes: 'Da'
 No: 'Nu'
 More: Mai multe
 Search Bar:
-  Clear Input: Ștergeți intrarea
-  Remove: Șterge
+  Clear Input: Curăță textul introdus
+  Remove: Elimină
   Open Search Container: Deschide containerul de căutare
-  Search: Căutare
+  Search: Caută
 Are you sure you want to open this link?: Sigur vrei să deschizi acest link?
-Open New Window: Deschide fereastră nouă
+Open New Window: Deschide o fereastră nouă
 Default Invidious instance has been cleared: Instanța implicită Invidious a fost eliminată
 Default Invidious instance has been set to {instance}: Instanța implicită Invidious a fost setată la {instance}
 Playing Next Video Interval: Se redară următorul videoclip în cel mai scurt timp. Faceți clic pentru a anula. | Se redă următorul videoclip în {nextVideoInterval} secundă. Faceți clic pentru a anula. | Se redă următorul videoclip în {nextVideoInterval} secunde. Faceți clic pentru a anula.
@@ -1069,8 +1069,8 @@ Hashtag:
   Hashtag: Hashtag
   This hashtag does not currently have any videos: Acest hashtag nu are momentan niciun videoclip
 Ok: Ok
-Go to page: Mergeți la {page}
-Close Banner: Închideți bannerul
+Go to page: Mergi la {page}
+Close Banner: Închide bannerul
 Age Restricted:
   This video is age restricted: Acest videoclip este restricționat în funcție de vârstă
   This channel is age restricted: Acest canal este restricționat de vârstă
@@ -1082,7 +1082,7 @@ Search Listing:
   Label:
     4K: 4K
     Subtitles: Subtitrări
-    Closed Captions: Subtitrări Complexe
+    Closed Captions: Subtitrări complexe
     8K: 8K
     VR180: VR180
     360 Video: 360°
@@ -1091,8 +1091,8 @@ Search Listing:
 Feed:
   Refresh Feed: Reîmprospătează {subscriptionName}
   Feed Last Updated: '{feedName} ultima actualizare a fluxului: {date}'
-Right-click or hold to see history: Clic dreapta sau apasă lung pentru a vedea istoricul
-Search character limit: Căutarea are mai mult de {searchCharacterLimit} caractere
+Right-click or hold to see history: Fă clic dreapta sau ține apăsat pentru a vedea istoricul
+Search character limit: Textul căutat depășește limita de {searchCharacterLimit} (de) caractere
 KeyboardShortcutPrompt:
   Fullscreen: Comutați ecranul complet
   Picture in Picture: Comutați modul Imagine în imagine
