@@ -12,6 +12,7 @@ const {
   SHAKA_LOCALES_TO_BE_BUNDLED
 } = require('./getShakaLocales')
 const { sigFrameTemplateParameters } = require('./sigFrameConfig')
+const { cssnano10Minify } = require('./webpackMinify')
 
 const isDevMode = process.env.NODE_ENV === 'development'
 
@@ -142,11 +143,8 @@ const config = {
   optimization: {
     minimizer: [
       new MinimizerPlugin({
-        test: /\.(?:cs|j)s(\?.*)?$/i,
+        test: /\.js(\?.*)?$/i,
         minify: [
-          {
-            implementation: MinimizerPlugin.cssnanoMinify
-          },
           {
             implementation: MinimizerPlugin.terserMinify,
             options: {
@@ -155,9 +153,17 @@ const config = {
                 passes: 2
               }
             }
-          }
+          },
         ]
-      })
+      }),
+      new MinimizerPlugin({
+        test: /\.css(\?.*)?$/i,
+        minify: [
+          {
+            implementation: cssnano10Minify,
+          },
+        ]
+      }),
     ]
   },
   node: {
