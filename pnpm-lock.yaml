@@ -98,8 +98,8 @@ importers:
         specifier: ^9.9.0
         version: 9.9.0(postcss@8.5.34)
       electron:
-        specifier: ^45.6.0
-        version: 45.6.0(supports-color@8.1.1)
+        specifier: ^45.6.1
+        version: 45.6.1(supports-color@8.1.1)
       electron-builder:
         specifier: ^26.18.0
         version: 26.18.0(electron-builder-squirrel-windows@26.18.0)(supports-color@8.1.1)
@@ -1880,8 +1880,8 @@ packages:
     resolution: {integrity: sha512-bO3y10YikuUwUuDUQRM4KfwNkKhnpVO7IPdbsrejwN9/AABJzzTQ4GeHwyzNSrVO+tEH3/Np255a3sVZpZDjvg==}
     engines: {node: '>=8.0.0'}
 
-  electron@45.6.0:
-    resolution: {integrity: sha512-VdYIieKa8Ym/xH5PSaxguULWw1UA8MI9/EJO3h7H/JkUMNKAPhHoeEj4E/qEleexDBADoyhLcvpJ/KKdZ0LBBg==}
+  electron@45.6.1:
+    resolution: {integrity: sha512-HgOQLBBGC7adDbgrU/d75XczdR/MFledQootE+nLeXieizOCKaY32LmSb5yzz8MD7R4ILv8FF4ygkl8YmXk8Lw==}
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
@@ -6169,7 +6169,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  electron@45.6.0(supports-color@8.1.1):
+  electron@45.6.1(supports-color@8.1.1):
     dependencies:
       '@electron-internal/extract-zip': 1.0.5
       '@electron/get': 5.1.0(supports-color@8.1.1)
