@@ -70,7 +70,7 @@
     "youtubei.js": "^18.3.0"
   },
   "devDependencies": {
-    "@double-great/stylelint-a11y": "^3.8.3",
+    "@double-great/stylelint-a11y": "^3.8.4",
     "@eslint/js": "^10.0.1",
     "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
     "@magda/tree-kill": "1.2.3",
@@ -99,7 +99,7 @@
     "postcss-scss": "^4.0.9",
     "sass": "^1.108.2",
     "sass-loader": "^17.1.1",
-    "stylelint": "^18.0.0",
+    "stylelint": "^18.2.0",
     "stylelint-config-sass-guidelines": "^14.0.0",
     "stylelint-config-standard": "^41.0.0",
     "stylelint-high-performance-animation": "^2.1.0",
