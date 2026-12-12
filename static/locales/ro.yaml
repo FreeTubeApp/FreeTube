@@ -217,74 +217,74 @@ Settings:
     Fallback to Non-Preferred Backend on Failure: 'Comută la backendul nepreferat în caz de eroare'
     Enable Search Suggestions: 'Activează sugestiile de căutare'
     Default Landing Page: 'Pagina de pornire implicită'
-    Locale Preference: 'Preferința de localizare'
+    Locale Preference: 'Preferință pentru setările regionale'
     Preferred API Backend:
-      Preferred API Backend: 'API Backend preferat'
-      Local API: 'API Local'
+      Preferred API Backend: 'Backend API preferat'
+      Local API: 'API local'
       Invidious API: 'API-ul Invidious'
     Video View Type:
-      Video View Type: 'Tip de vizualizare video'
+      Video View Type: 'Mod de afișare a videoclipurilor'
       Grid: 'Grilă'
       List: 'Listă'
     Thumbnail Preference:
-      Thumbnail Preference: 'Preferința de miniatură'
-      Default: 'Implicit'
+      Thumbnail Preference: 'Preferință pentru miniatură'
+      Default: 'Implicită'
       Beginning: 'Început'
       Middle: 'Mijloc'
       End: 'Sfârșit'
-      Hidden: Ascuns
-      Blur: Estompa
-    Region for Trending: 'Regiunea tendințelor'
+      Hidden: Ascunsă
+      Blur: Estompată
+    Region for Trending: 'Regiunea pentru tendințe'
         #! List countries
     External Link Handling:
       No Action: Nicio acțiune
-      Ask Before Opening Link: Întrebați înainte de a deschide linkul
-      Open Link: Deschideți linkul
-      External Link Handling: Gestionarea legăturilor externe
-    View all Invidious instance information: Vizualizați toate informațiile despre instanța Invidious
-    Clear Default Instance: Ștergeți instanța implicită
-    Set Current Instance as Default: Setați instanța curentă ca implicită
-    Current instance will be randomized on startup: Instanța curentă va fi aleatorie la pornire
+      Ask Before Opening Link: Întreabă înainte de a deschide linkul
+      Open Link: Deschide linkul
+      External Link Handling: Gestionarea linkurilor externe
+    View all Invidious instance information: Vezi toate informațiile despre instanțele Invidious
+    Clear Default Instance: Curăță instanța implicită
+    Set Current Instance as Default: Setează instanța curentă ca implicită
+    Current instance will be randomized on startup: Instanța curentă va fi aleasă aleatoriu la pornire
     No default instance has been set: Nu a fost setată nicio instanță implicită
     The currently set default instance is {instance}: Instanța implicită setată în prezent este {instance}
     Current Invidious Instance: Instanța actuală Invidious
     System Default: Prestabilită de sistem
     Auto Load Next Page:
-      Label: Încarcă următoarea pagină automat
-      Tooltip: Încarcă automat pagini și comentarii suplimentare.
+      Label: Încarcă automat pagina următoare
+      Tooltip: Încarcă automat paginile și comentariile suplimentare.
     Open Deep Links In New Window: Deschide URL-urile transmise către FreeTube într-o fereastră nouă
     Minimize to system tray: Minimizează în bara de sistem
   Theme Settings:
-    Theme Settings: 'Setări temă'
+    Theme Settings: 'Temă'
     Match Top Bar with Main Color: 'Potrivește bara de sus cu culoarea principală'
     Base Theme:
-      Base Theme: 'Tema de bază'
+      Base Theme: 'Temă de bază'
       Black: 'Neagră'
       Dark: 'Întunecată'
       Light: 'Luminoasă'
       Dracula: 'Dracula'
-      System Default: Setări implicite
+      System Default: Prestabilită de sistem
       Catppuccin Mocha: Catppuccin Mocha
-      Pastel Pink: Pastel Roz
-      Hot Pink: Hot Roz
-      Solarized Light: Lumină solarizată
-      Solarized Dark: Întuneric solarizat
-      Gruvbox Dark: Cutie de minerit Întunecat
-      Gruvbox Light: Caseta pentru minerit Light
-      Nordic: Nordic
-      Everforest Light Hard: Everforest deschis Greu
-      Everforest Dark Hard: Everforest închis Greu
-      Everforest Dark Medium: Everforest întuneric mediu
-      Everforest Dark Low: Everforest întuneric scăzut
-      Everforest Light Medium: Everforest Lumină Mediu
-      Everforest Light Low: Everforest Lumină scăzută
-      Catppuccin Frappe: Catnip Frappe
-      Catppuccin Latte: Tema Catppuccin Latte
+      Pastel Pink: Roz pastel
+      Hot Pink: Roz aprins
+      Solarized Light: Solarized Light
+      Solarized Dark: Solarized Dark
+      Gruvbox Dark: Gruvbox Dark
+      Gruvbox Light: Gruvbox Light
+      Nordic: Nordică
+      Everforest Light Hard: Everforest Light Hard
+      Everforest Dark Hard: Everforest Dark Hard
+      Everforest Dark Medium: Everforest Dark Medium
+      Everforest Dark Low: Everforest Dark Low
+      Everforest Light Medium: Everforest Light Medium
+      Everforest Light Low: Everforest Light Low
+      Catppuccin Frappe: Catppuccin Frappe
+      Catppuccin Latte: Catppuccin Latte
     Main Color Theme:
       Main Color Theme: 'Culoarea principală a temei'
       Red: 'Roşu'
       Pink: 'Roz'
-      Purple: 'Violet'
+      Purple: 'Mov'
       Deep Purple: 'Mov închis'
       Indigo: 'Indigo'
       Blue: 'Albastru'
@@ -293,7 +293,7 @@ Settings:
       Teal: 'Turcoaz'
       Green: 'Verde'
       Light Green: 'Verde deschis'
-      Lime: 'Verde lime'
+      Lime: 'Verde gălbui'
       Yellow: 'Galben'
       Amber: 'Chihlimbar'
       Orange: 'Portocaliu'
@@ -369,11 +369,11 @@ Settings:
       Catppuccin Latte Red: Tema Catppuccin Latte Red
     Secondary Color Theme: 'Culoarea secundară a temei'
         #* Main Color Theme
-    UI Scale: Scala interfeței utilizatorului (UI)
-    Disable Smooth Scrolling: Dezactivați derularea lină
-    Expand Side Bar by Default: Extindeți bara laterală în mod implicit
+    UI Scale: Scalarea interfeței
+    Disable Smooth Scrolling: Dezactivează derularea lină
+    Expand Side Bar by Default: Extinde implicit bara laterală
     Hide Side Bar Labels: Ascunde etichetele din bara laterală
-    Hide FreeTube Header Logo: Ascundeți logo-ul antetului FreeTube
+    Hide FreeTube Header Logo: Ascunde sigla FreeTube din antet
   Player Settings:
     Player Settings: 'jucător'
     Play Next Video: 'Redare automată videoclipuri recomandate'
