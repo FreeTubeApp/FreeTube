@@ -76,7 +76,7 @@
     "@magda/tree-kill": "1.2.3",
     "@stylistic/eslint-plugin": "^6.1.0",
     "css-loader": "^7.1.5",
-    "cssnano": "^9.9.0",
+    "cssnano": "^10.0.2",
     "electron": "^45.6.1",
     "electron-builder": "^26.18.0",
     "eslint": "^10.16.0",
@@ -94,7 +94,7 @@
     "js-yaml": "^5.5.1",
     "lefthook": "^2.3.2",
     "mini-css-extract-plugin": "^2.10.2",
-    "minimizer-webpack-plugin": "^5.14.1",
+    "minimizer-webpack-plugin": "^5.15.0",
     "postcss": "^8.5.33",
     "postcss-scss": "^4.0.9",
     "sass": "^1.108.2",
@@ -108,7 +108,7 @@
     "vue-eslint-parser": "^10.5.1",
     "vue-loader": "^17.4.2",
     "webpack": "^5.113.0",
-    "webpack-cli": "^7.3.1",
-    "webpack-dev-server": "^6.1.0"
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.2.1"
   }
 }

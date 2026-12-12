@@ -11,6 +11,7 @@ const {
   SHAKA_LOCALES_PREBUNDLED,
   SHAKA_LOCALES_TO_BE_BUNDLED
 } = require('./getShakaLocales')
+const { cssnano10Minify } = require('./webpackMinify')
 
 const isDevMode = process.env.NODE_ENV === 'development'
 
@@ -150,11 +151,8 @@ const config = {
   optimization: {
     minimizer: [
       new MinimizerPlugin({
-        test: /\.(?:css|js|json)(\?.*)?$/i,
+        test: /\.(?:js|json)(\?.*)?$/i,
         minify: [
-          {
-            implementation: MinimizerPlugin.cssnanoMinify
-          },
           {
             implementation: MinimizerPlugin.jsonMinify
           },
@@ -168,7 +166,15 @@ const config = {
             }
           }
         ]
-      })
+      }),
+      new MinimizerPlugin({
+        test: /\.css(\?.*)?$/i,
+        minify: [
+          {
+            implementation: cssnano10Minify,
+          },
+        ]
+      }),
     ]
   },
   node: {
