@@ -94,30 +94,30 @@ Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Abonamente'
   'Your Subscription list is currently empty. Start adding subscriptions to see them here.': 'Lista ta de abonamente este momentan goală. Dacă vrei să imporți abonamentele, poți accesa Setări pentru date și selecta Importă abonamente sau poți căuta un canal și te poți abona.'
-  Load More Videos: Încarcă mai mult
+  Load More Videos: Încarcă mai multe videoclipuri
   This profile has a large number of subscriptions. Forcing RSS to avoid rate limiting: Acest profil are un număr mare de abonamente.  Se impune utilizarea RSS pentru a evita limitarea frecvenței solicitărilor
   Error Channels: Canale cu erori
-  Empty Channels: Canalele abonate nu conțin momentan niciun videoclip.
+  Empty Channels: Canalele la care te-ai abonat nu au momentan niciun videoclip.
   Disabled Automatic Fetching: Ai dezactivat preluarea automată a abonamentelor. Reîmprospătează abonamentele pentru a le vedea aici.
-  Subscriptions Tabs: Filele Abonamente
-  All Subscription Tabs Hidden: Toate filele de abonament sunt ascunse. Pentru a vedea conținutul aici, vă rugăm să afișați unele file din secțiunea "{subsection}” din "{settingsSection}”.
-  Empty Posts: Canalele tale abonate nu au momentan nicio postare.
+  Subscriptions Tabs: Filele abonamentelor
+  All Subscription Tabs Hidden: Toate filele de abonamente sunt ascunse. Pentru a vedea conținutul aici, te rog să afișezi câteva file în secțiunea „{subsection}” din „{settingsSection}”.
+  Empty Posts: Canalele la care te-ai abonat nu au momentan nicio postare.
   Load More Posts: Încarcă mai multe postări
   Posts:
-    RSS Message: YouTube nu oferă fluxuri RSS pentru postări. Dezactivează setarea „{rssSetting}” pentru a vizualiza postările sau activează setarea „{hideSetting}” pentru a ascunde această filă.
+    RSS Message: YouTube nu oferă fluxuri RSS pentru postări. Dezactivează setarea „{rssSetting}” pentru a vedea postările sau activează setarea „{hideSetting}” pentru a ascunde această filă.
 Trending:
-  Trending: 'Tendințe'
+  Trending: 'În tendințe'
   Trending Tabs: File în tendințe
-  Gaming: Gaming
+  Gaming: Jocuri
   Sports: Sport
 Most Popular: 'Cele mai populare'
 Playlists: 'Liste de redare'
 User Playlists:
   Your Playlists: 'Listele tale de redare'
   Search bar placeholder: Caută liste de redare
-  Empty Search Message: Nu există videoclipuri în această listă de redare care să corespundă căutării dvs
-  Move Video Down: Mutați videoclipul în jos
-  Enable Quick Bookmark With This Playlist: Activați marcajul rapid cu această listă de redare
+  Empty Search Message: Nu există videoclipuri în această listă de redare care să corespundă căutării tale
+  Move Video Down: Mută videoclipul în jos
+  Enable Quick Bookmark With This Playlist: Activează marcarea rapidă cu această listă de redare
   Sort By:
     NameDescending: Z-A
     LatestCreatedFirst: Data creării (cea mai recentă)
@@ -127,8 +127,8 @@ User Playlists:
     LatestPlayedFirst: Data redării (cea mai recentă)
     EarliestUpdatedFirst: Data actualizării (cea mai veche)
     EarliestPlayedFirst: Data redării (cea mai veche)
-  This playlist currently has no videos.: Această listă de redare nu are în prezent niciun videoclip.
-  You have no playlists. Click on the create new playlist button to create a new one.: Nu aveți liste de redare. Faceți clic pe butonul de creare a unei noi liste de redare pentru a crea una nouă.
+  This playlist currently has no videos.: Această listă de redare nu are momentan niciun videoclip.
+  You have no playlists. Click on the create new playlist button to create a new one.: Nu ai nicio listă de redare. Fă clic pe butonul de creare a unei noi liste de redare pentru a crea una nouă.
   Playlists with Matching Videos: Liste de redare cu videoclipuri corespunzătoare
   AddVideoPrompt:
     Select a playlist to add your N videos to: Selectați o listă de redare la care să adăugați videoclipul dvs. | Selectați o listă de redare la care să adăugați videoclipurile {videoCount}
@@ -143,20 +143,20 @@ User Playlists:
     "{videoCount}/{totalVideoCount} Videos Already Added": '{videoCount}/{totalVideoCount} Videoclipuri deja adăugate'
     Search in Playlists: Caută in listele de redare
   Cancel: Anulare
-  Edit Playlist Info: Editați informațiile despre lista de redare
-  Copy Playlist: Copiați lista de redare
-  Remove Watched Videos: Eliminați videoclipurile vizionate
-  Create New Playlist: Creați o nouă listă de redare
-  Add to Playlist: Adăugați la lista de redare
+  Edit Playlist Info: Editează informațiile listei de redare
+  Copy Playlist: Copiază lista de redare
+  Remove Watched Videos: Elimină videoclipurile vizionate
+  Create New Playlist: Creează o listă de redare nouă
+  Add to Playlist: Adaugă la lista de redare
   Add to Favorites: Adaugă la {playlistName}
-  Remove from Favorites: Eliminați din {playlistName}
-  Move Video Up: Mutați videoclipul în sus
-  Remove from Playlist: Eliminați din lista de redare
+  Remove from Favorites: Elimină din {playlistName}
+  Move Video Up: Mută videoclipul în sus
+  Remove from Playlist: Elimină din lista de redare
   Playlist Name: Numele listei de redare
   Playlist Description: Descrierea listei de redare
-  Save Changes: Salvați modificările
-  Delete Playlist: Ștergeți lista de redare
-  Are you sure you want to delete this playlist? This cannot be undone: Sigur vrei să ștergi această listă de redare? Această acțiune nu poate fi anulată.
+  Save Changes: Salvează modificările
+  Delete Playlist: Șterge lista de redare
+  Are you sure you want to delete this playlist? This cannot be undone: Sigur vrei să ștergi această listă de redare? Acest lucru nu poate fi anulat.
   CreatePlaylistPrompt:
     Toast:
       Playlist {playlistName} has been successfully created.: Lista de redare {playlistName} a fost creată cu succes.
@@ -166,36 +166,36 @@ User Playlists:
     Create: Creați
   SinglePlaylistView:
     Toast:
-      There was a problem with removing this video: A existat o problemă cu eliminarea acestui videoclip
-      This playlist is now used for quick bookmark: Această listă de redare este acum utilizată pentru marcaje rapide
-      This playlist is now used for quick bookmark instead of {oldPlaylistName}. Click here to undo: Această listă de redare este acum utilizată pentru marcajul rapid în loc de {oldPlaylistName}. Faceți clic aici pentru a anula
-      This video cannot be moved down.: Acest videoclip nu poate fi mutat în jos.
-      This video cannot be moved up.: Acest videoclip nu poate fi mutat în sus.
+      There was a problem with removing this video: A apărut o problemă la eliminarea acestui videoclip
+      This playlist is now used for quick bookmark: Această listă de redare este acum folosită pentru marcarea rapidă
+      This playlist is now used for quick bookmark instead of {oldPlaylistName}. Click here to undo: Această listă de redare este acum folosită pentru marcarea rapidă în locul listei {oldPlaylistName}. Apasă aici pentru a anula
+      This video cannot be moved down.: Acest videoclip nu poate fi mutat mai jos.
+      This video cannot be moved up.: Acest videoclip nu poate fi mutat mai sus.
       Video has been removed: Videoclipul a fost eliminat
-      Some videos in the playlist are not loaded yet. Click here to copy anyway.: Unele videoclipuri din lista de redare nu sunt încă încărcate. Faceți clic aici pentru a copia oricum.
+      Some videos in the playlist are not loaded yet. Click here to copy anyway.: Unele videoclipuri din lista de redare nu sunt încărcate încă. Apasă aici pentru a copia oricum.
       This playlist is protected and cannot be removed.: Această listă de redare este protejată și nu poate fi ștearsă.
       Playlist {playlistName} has been deleted.: Lista de redare {playlistName} a fost ștearsă.
-      "{videoCount} video(s) have been removed": 1 videoclip a fost eliminat | {videoCount} videoclipuri au fost eliminate
-      There were no videos to remove.: Nu au existat videoclipuri care să fie eliminate.
-      Playlist name cannot be empty. Please input a name.: Numele listei de redare nu poate fi gol. Vă rugăm să introduceți un nume.
+      "{videoCount} video(s) have been removed": 1 videoclip a fost eliminat | {videoCount} (de) videoclipuri au fost eliminate
+      There were no videos to remove.: Nu existau videoclipuri de eliminat.
+      Playlist name cannot be empty. Please input a name.: Numele listei de redare nu poate fi gol. Te rog să introduci un nume.
       Playlist has been updated.: Lista de redare a fost actualizată.
       This playlist does not exist: Această listă de redare nu există
-      There was an issue with updating this playlist.: A fost o problemă în actualizarea acestei liste de redare.
-      Reverted to use {oldPlaylistName} for quick bookmark: S-a revenit la {oldPlaylistName} pentru folosirea de marcaj rapid
-      Video has been removed. Click here to undo.: Videoclipul a fost scos. Apăsați aici ca să anulați.
+      There was an issue with updating this playlist.: A apărut o problemă la actualizarea acestei liste de redare.
+      Reverted to use {oldPlaylistName} for quick bookmark: S-a revenit la folosirea {oldPlaylistName} pentru marcarea rapidă
+      Video has been removed. Click here to undo.: Videoclipul a fost eliminat. Apasă aici pentru a anula.
       This playlist has a video with a duration error: Această listă de redare conține cel puțin 1 videoclip care nu are durată, va fi sortat ca și cum durata ar fi fost zero.
-      This playlist is already being used for quick bookmark.: Această listă de redare este deja folosită pentru marcaj rapid.
-    Search for Videos: Căutați videoclipuri
-  Remove Duplicate Videos: Șterge videoclipurile duplicate
-  Are you sure you want to remove {playlistItemCount} watched videos from this playlist? This cannot be undone: Sigur vrei să elimini 1 videoclip vizionat din această listă de redare? Această acțiune nu poate fi anulată. | Sigur vrei să elimini {playlistItemCount} videoclipuri vizionate din această listă de redare? Această acțiune nu poate fi anulată.
-  Are you sure you want to remove {playlistItemCount} duplicate videos from this playlist? This cannot be undone: Sunteți sigur că vrei să ștergeți 1 videoclip duplicat din această listă de redare? Această acțiune nu poate fi anulată. | Sunteți sigur că vreți să ștergeți {playlistItemCount} videoclipuri duplicate din această listă? Această acțiune nu poate fi anulată.
+      This playlist is already being used for quick bookmark.: Această listă de redare este deja folosită pentru marcarea rapidă.
+    Search for Videos: Caută videoclipuri
+  Remove Duplicate Videos: Elimină videoclipurile duplicate
+  Are you sure you want to remove {playlistItemCount} watched videos from this playlist? This cannot be undone: Sigur vrei să elimini 1 videoclip vizionat din această listă de redare? Acest lucru nu poate fi anulat. | Sigur vrei să elimini {playlistItemCount} (de) videoclipuri vizionate din această listă de redare? Acest lucru nu poate fi anulat.
+  Are you sure you want to remove {playlistItemCount} duplicate videos from this playlist? This cannot be undone: Sigur vrei să elimini 1 videoclip duplicat din această listă de redare? Acest lucru nu poate fi anulat. | Sigur vrei să elimini {playlistItemCount} (de) videoclipuri duplicate din această listă de redare? Acest lucru nu poate fi anulat.
   Export Playlist: Exportă această listă de redare
-  Cannot delete the quick bookmark target playlist.: Nu se poate șterge listă de redare țintă marcajului rapid.
+  Cannot delete the quick bookmark target playlist.: Nu se poate șterge lista de redare folosită pentru marcarea rapidă.
   The playlist has been successfully exported: Lista de redare a fost exportată cu succes
-  Quick Bookmark Enabled: Marcaj rapid activat
+  Quick Bookmark Enabled: Marcarea rapidă este activată
   TotalTimePlaylist: 'Timp total: {duration}'
-  Move Video to the Top: Mută videoclipul sus
-  Move Video to the Bottom: Mută videoclipul jos
+  Move Video to the Top: Mută videoclipul la începutul listei
+  Move Video to the Bottom: Mută videoclipul la sfârșitul listei
   Export list of URLs: Exportă lista de URL-uri
   This playlist is private or does not exist.: Această listă de redare este privată sau nu există.
 History:
@@ -1053,9 +1053,9 @@ Channels:
   Channels: Canale
   Title: Listă de canale
   Search bar placeholder: Caută canale
-  Count: '{number} canal(e) găsit(e).'
-  Empty: Lista ta de canale este goală.
-  Unsubscribe Prompt: Ești sigur că dorești să te dezabonezi de la "{channelName}"?
+  Count: 'Canale găsite: {number}.'
+  Empty: Lista ta de canale este momentan goală.
+  Unsubscribe Prompt: Sigur vrei să te dezabonezi de la canalul „{channelName}”?
 Screenshot Success: Captură de ecran salvată
 Screenshot Error: Captura de ecran a eșuat {error}
 Preferences: Preferințe
@@ -1090,7 +1090,7 @@ Search Listing:
     3D: 3D
 Feed:
   Refresh Feed: Reîmprospătează {subscriptionName}
-  Feed Last Updated: '{feedName} ultima actualizare a fluxului: {date}'
+  Feed Last Updated: 'Ultima actualizare a fluxului {feedName}: {date}'
 Right-click or hold to see history: Fă clic dreapta sau ține apăsat pentru a vedea istoricul
 Search character limit: Textul căutat depășește limita de {searchCharacterLimit} (de) caractere
 KeyboardShortcutPrompt:
