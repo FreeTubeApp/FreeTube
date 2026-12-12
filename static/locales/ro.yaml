@@ -131,17 +131,17 @@ User Playlists:
   You have no playlists. Click on the create new playlist button to create a new one.: Nu ai nicio listă de redare. Fă clic pe butonul de creare a unei noi liste de redare pentru a crea una nouă.
   Playlists with Matching Videos: Liste de redare cu videoclipuri corespunzătoare
   AddVideoPrompt:
-    Select a playlist to add your N videos to: Selectați o listă de redare la care să adăugați videoclipul dvs. | Selectați o listă de redare la care să adăugați videoclipurile {videoCount}
-    Added {count} Times: Deja adăugat | Adăugat {count} ori
-    Allow Adding Duplicate Video(s): Permiteți adăugarea de videoclipuri duplicat(e)
+    Select a playlist to add your N videos to: Selectează o listă de redare în care să adaugi videoclipul tău | Selectează o listă de redare în care să adaugi {videoCount} dintre videoclipurile tale
+    Added {count} Times: Deja adăugat | Adăugat de {count} (de) ori
+    Allow Adding Duplicate Video(s): Permite adăugarea de videoclipuri duplicate
     Save: Salvează
-    "{videoCount}/{totalVideoCount} Videos Will Be Added": '{videoCount}/{totalVideoCount} Videoclipuri vor fi adăugate'
+    "{videoCount}/{totalVideoCount} Videos Will Be Added": 'Se vor adăuga {videoCount} din {totalVideoCount} (de) videoclipuri'
     Toast:
-      You haven't selected any playlist yet.: Nu ați selectat încă nicio listă de redare.
-      "Video(s) added to {playlistCount} playlists": "Videoclip(uri) adăugat(e) la 1 listă de redare | Videoclip(uri) adăugat(e) la {playlistCount} liste de redare"
-    N playlists selected: '{playlistCount} Selectat'
-    "{videoCount}/{totalVideoCount} Videos Already Added": '{videoCount}/{totalVideoCount} Videoclipuri deja adăugate'
-    Search in Playlists: Caută in listele de redare
+      You haven't selected any playlist yet.: Nu ai selectat încă nicio listă de redare.
+      "Video(s) added to {playlistCount} playlists": "Videoclip(uri) adăugat(e) la 1 listă de redare | Videoclip(uri) adăugat(e) la {playlistCount} (de) liste de redare"
+    N playlists selected: 'Liste de redare selectate: {playlistCount}'
+    "{videoCount}/{totalVideoCount} Videos Already Added": 'S-au adăugat deja {videoCount} din {totalVideoCount} (de) videoclipuri'
+    Search in Playlists: Caută în listele de redare
   Cancel: Anulare
   Edit Playlist Info: Editează informațiile listei de redare
   Copy Playlist: Copiază lista de redare
@@ -160,10 +160,10 @@ User Playlists:
   CreatePlaylistPrompt:
     Toast:
       Playlist {playlistName} has been successfully created.: Lista de redare {playlistName} a fost creată cu succes.
-      There was an issue with creating the playlist.: A existat o problemă la crearea listei de redare.
-      There is already a playlist with this name. Please pick a different name.: Există deja o listă de redare cu acest nume. Vă rugăm să alegeți un alt nume.
+      There was an issue with creating the playlist.: A apărut o problemă la crearea listei de redare.
+      There is already a playlist with this name. Please pick a different name.: Există deja o listă de redare cu acest nume. Te rog să alegi un alt nume.
     New Playlist Name: Numele noii liste de redare
-    Create: Creați
+    Create: Creează
   SinglePlaylistView:
     Toast:
       There was a problem with removing this video: A apărut o problemă la eliminarea acestui videoclip
@@ -173,7 +173,7 @@ User Playlists:
       This video cannot be moved up.: Acest videoclip nu poate fi mutat mai sus.
       Video has been removed: Videoclipul a fost eliminat
       Some videos in the playlist are not loaded yet. Click here to copy anyway.: Unele videoclipuri din lista de redare nu sunt încărcate încă. Apasă aici pentru a copia oricum.
-      This playlist is protected and cannot be removed.: Această listă de redare este protejată și nu poate fi ștearsă.
+      This playlist is protected and cannot be removed.: Această listă de redare este protejată și nu poate fi eliminată.
       Playlist {playlistName} has been deleted.: Lista de redare {playlistName} a fost ștearsă.
       "{videoCount} video(s) have been removed": 1 videoclip a fost eliminat | {videoCount} (de) videoclipuri au fost eliminate
       There were no videos to remove.: Nu existau videoclipuri de eliminat.
@@ -183,7 +183,7 @@ User Playlists:
       There was an issue with updating this playlist.: A apărut o problemă la actualizarea acestei liste de redare.
       Reverted to use {oldPlaylistName} for quick bookmark: S-a revenit la folosirea {oldPlaylistName} pentru marcarea rapidă
       Video has been removed. Click here to undo.: Videoclipul a fost eliminat. Apasă aici pentru a anula.
-      This playlist has a video with a duration error: Această listă de redare conține cel puțin 1 videoclip care nu are durată, va fi sortat ca și cum durata ar fi fost zero.
+      This playlist has a video with a duration error: Această listă de redare conține cel puțin un videoclip fără durată; acesta va fi sortat ca și cum durata lui ar fi zero.
       This playlist is already being used for quick bookmark.: Această listă de redare este deja folosită pentru marcarea rapidă.
     Search for Videos: Caută videoclipuri
   Remove Duplicate Videos: Elimină videoclipurile duplicate
@@ -202,20 +202,20 @@ History:
   # On History Page
   History: 'Istoric'
   Watch History: 'Istoricul vizionărilor'
-  Your history list is currently empty.: 'Lista dvs. de istoric este momentan goală.'
-  Search bar placeholder: Căutare în istoric
-  Empty Search Message: Nu există videoclipuri în această listă de redare care să corespundă căutării dvs
-  Case Sensitive Search: ­Căutare sensibilă la majuscule
+  Your history list is currently empty.: 'Lista istoricului tău este momentan goală.'
+  Search bar placeholder: Caută în istoric
+  Empty Search Message: Nu există videoclipuri în istoricul tău care să corespundă căutării
+  Case Sensitive Search: Căutare sensibilă la majuscule
   DateOldestHistory: Data vizionării (cea mai veche)
   DateNewestHistory: Data vizionării (cea mai recentă)
 Settings:
   # On Settings Page
   Settings: 'Setări'
   General Settings:
-    General Settings: 'Setări generale'
-    Check for Updates: 'Căutați actualizări'
-    Fallback to Non-Preferred Backend on Failure: 'Revenire la backend-ul nepreferat în caz de eroare'
-    Enable Search Suggestions: 'Activați sugestiile de căutare'
+    General Settings: 'Generale'
+    Check for Updates: 'Verifică dacă există actualizări'
+    Fallback to Non-Preferred Backend on Failure: 'Comută la backendul nepreferat în caz de eroare'
+    Enable Search Suggestions: 'Activează sugestiile de căutare'
     Default Landing Page: 'Pagina de pornire implicită'
     Locale Preference: 'Preferința de localizare'
     Preferred API Backend:
@@ -252,8 +252,8 @@ Settings:
     Auto Load Next Page:
       Label: Încarcă următoarea pagină automat
       Tooltip: Încarcă automat pagini și comentarii suplimentare.
-    Open Deep Links In New Window: Deschideți URL-urile transmise către FreeTube într-o fereastră nouă
-    Minimize to system tray: Minimizare în bara de sistem
+    Open Deep Links In New Window: Deschide URL-urile transmise către FreeTube într-o fereastră nouă
+    Minimize to system tray: Minimizează în bara de sistem
   Theme Settings:
     Theme Settings: 'Setări temă'
     Match Top Bar with Main Color: 'Potrivește bara de sus cu culoarea principală'
@@ -638,8 +638,8 @@ Settings:
     Replace HTTP Cache: Înlocuiește memoria cache HTTP
     Experimental Settings: experimental
     Disable Hardware Acceleration: Dezactivează accelerarea hardware
-  Sort Settings Sections (A-Z): Setări Sortare Secțiuni (A-Z)
-  Return to Settings Menu: Întoarcere la Meniul de Setări
+  Sort Settings Sections (A-Z): Sortează secțiunile setărilor (A-Z)
+  Return to Settings Menu: Revino la meniul setărilor
   Search Settings: Setări de căutare
   Settings found: 1 setare găsită | {count} (de) setări găsite
   No Matching Settings: Nicio setare nu corespunde căutării tale.
