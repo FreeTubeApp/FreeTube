@@ -744,6 +744,7 @@ export function setupSabrScheme(sabrData, getPlayer, getManifest, playerWidth, p
       ssapPlaybackInfos: [],
       field1000: [],
       videoPlaybackUstreamerConfig,
+      partialSegments: [],
     }
 
     let body
