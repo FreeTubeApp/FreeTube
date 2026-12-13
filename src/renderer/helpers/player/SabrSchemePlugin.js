@@ -406,7 +406,6 @@ async function doRequest(
             currentState.abrRequest.streamerContext.playbackCookie = nextRequestPolicy?.playbackCookie
 
             currentState.abrRequest.streamerContext.backoffTimeMs = nextRequestPolicy?.backoffTimeMs
-            currentState.abrRequest.streamerContext.sendInitialSabrRequest = nextRequestPolicy?.sendInitialSabrRequest
             break
           }
           case UMPPartId.FORMAT_INITIALIZATION_METADATA: {
@@ -741,7 +740,6 @@ export function setupSabrScheme(sabrData, getPlayer, getManifest, playerWidth, p
         sabrContexts,
         unsentSabrContexts,
         playbackCookie: sabrStreamState.nextRequestPolicy?.playbackCookie,
-        sendInitialSabrRequest: undefined,
       },
       ssapPlaybackInfos: [],
       field1000: [],
