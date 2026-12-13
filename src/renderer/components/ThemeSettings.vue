@@ -127,6 +127,7 @@ const BASE_THEME_VALUES = [
   'nordic',
   'hotPink',
   'pastelPink',
+  'valyrian',
   // Third group
   'catppuccinFrappe',
   'catppuccinLatte',
@@ -141,8 +142,7 @@ const BASE_THEME_VALUES = [
   'gruvboxDark',
   'gruvboxLight',
   'solarizedDark',
-  'solarizedLight',
-  'valyrian'
+  'solarizedLight'
 ]
 
 const baseThemeNames = computed(() => [
@@ -155,6 +155,7 @@ const baseThemeNames = computed(() => [
   t('Settings.Theme Settings.Base Theme.Nordic'),
   t('Settings.Theme Settings.Base Theme.Hot Pink'),
   t('Settings.Theme Settings.Base Theme.Pastel Pink'),
+  t('Settings.Theme Settings.Base Theme.Valyrian'),
   // Third group
   t('Settings.Theme Settings.Base Theme.Catppuccin Frappe'),
   t('Settings.Theme Settings.Base Theme.Catppuccin Latte'),
@@ -169,8 +170,7 @@ const baseThemeNames = computed(() => [
   t('Settings.Theme Settings.Base Theme.Gruvbox Dark'),
   t('Settings.Theme Settings.Base Theme.Gruvbox Light'),
   t('Settings.Theme Settings.Base Theme.Solarized Dark'),
-  t('Settings.Theme Settings.Base Theme.Solarized Light'),
-  t('Settings.Theme Settings.Base Theme.Valyrian')
+  t('Settings.Theme Settings.Base Theme.Solarized Light')
 ])
 
 const COLOR_VALUES = colors.map(color => color.name)
