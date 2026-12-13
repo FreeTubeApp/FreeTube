@@ -375,23 +375,23 @@ Settings:
     Hide Side Bar Labels: Ascunde etichetele din bara laterală
     Hide FreeTube Header Logo: Ascunde sigla FreeTube din antet
   Player Settings:
-    Player Settings: 'jucător'
-    Play Next Video: 'Redare automată videoclipuri recomandate'
-    Turn on Subtitles by Default: 'Activați subtitrări în mod implicit'
-    Autoplay Videos: 'Pornirea automată a videoclipurilor'
-    Proxy Videos Through Invidious: 'Videoclipuri prin proxy-ul Invidious'
-    Autoplay Playlists: 'Redare automată a videoclipurilor din lista de redare'
+    Player Settings: 'Redare'
+    Play Next Video: 'Redă automat videoclipurile recomandate'
+    Turn on Subtitles by Default: 'Activează subtitrările implicit'
+    Autoplay Videos: 'Pornește automat videoclipurile'
+    Proxy Videos Through Invidious: 'Rutează videoclipurile prin Invidious'
+    Autoplay Playlists: 'Redă automat videoclipurile din listele de redare'
     Enable Theatre Mode by Default: 'Activați modul teatru în mod implicit'
     Default Volume: 'Volum implicit'
-    Default Playback Rate: 'Viteza de redare implicită'
+    Default Playback Rate: 'Viteză de redare implicită'
     Default Media Format:
       Dash Formats: 'Formate DASH'
       Legacy Formats: 'Formate vechi'
       Audio Formats: 'Formate audio'
-      Default Media Format: Format Media Implicit
+      Default Media Format: Format media implicit
     Default Quality:
       Default Quality: 'Calitate implicită'
-      Auto: 'Automat'
+      Auto: 'Automată'
       144p: '144p'
       240p: '240p'
       360p: '360p'
@@ -401,74 +401,74 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Fast-Forward / Rewind Interval: Intervalul de derulare înainte / înapoi
-    Next Video Interval: Temporizator de numărătoare inversă pentru redare automată
-    Display Play Button In Video Player: Afișați butonul de redare în playerul video
-    Scroll Volume Over Video Player: Derulați volumul peste playerul video
+    Fast-Forward / Rewind Interval: Interval de derulare înainte / înapoi
+    Next Video Interval: Cronometru cu numărătoare inversă pentru redare automată
+    Display Play Button In Video Player: Afișează butonul de redare în playerul video
+    Scroll Volume Over Video Player: Reglează volumul deasupra playerului video
     Screenshot:
       Quality Label: Calitatea capturii de ecran
       Modes:
-        Ask Path: Întreabă pentru dosarul de salvare
+        Ask Path: Întreabă pentru folderul de salvare
         Save To Folder: Salvează în folder
-        Clipboard: Copiază în Clipboard
-      Folder Label: Dosarul pentru capturi de ecran
-      Folder Button: Selectează dosar
-      File Name Label: Tiparul denumirii fișierelor
+        Clipboard: Copiază în clipboard
+      Folder Label: Folderul capturilor de ecran
+      Folder Button: Selectează folderul
+      File Name Label: Formatul numelui fișierului
       Error:
         Forbidden Characters: Caractere interzise
-        Empty File Name: Denumiri de fișiere goale
-      File Name Tooltip: Puteți utiliza variabilele de mai jos. %Y Anul 4 cifre. %M Luna 2 cifre. %D Ziua 2 cifre. %H Ora 2 cifre. %N Minute 2 cifre. %S Secunda 2 cifre. %T Milisecundă 3 cifre. %s Secunda video. %t Milisecundă video 3 cifre. %i Video ID.
+        Empty File Name: Nume de fișier gol
+      File Name Tooltip: Poți folosi variabilele de mai jos. %Y An din 4 cifre. %M Lună din 2 cifre. %D Zi din 2 cifre. %H Oră din 2 cifre. %N Minut din 2 cifre. %S Secundă din 2 cifre. %T Milisecundă din 3 cifre. %s Secunda din videoclip. %t Milisecunda din videoclip din 3 cifre. %i ID-ul videoclipului.
       Enable: Activează captura de ecran
       Format Label: Formatul capturii de ecran
-      Mode: Modul captură de ecran
-    Video Playback Rate Interval: Intervalul de redare video
-    Max Video Playback Rate: Viteza maximă de redare
-    Scroll Playback Rate Over Video Player: Schimbă viteza de redare cu ajutorul rotiței de scroll
-    Enter Fullscreen on Display Rotate: Intrați pe ecran complet pe afișaj Rotire
-    Skip by Scrolling Over Video Player: Omiteți derulând peste playerul video
+      Mode: Mod captură de ecran
+    Video Playback Rate Interval: Interval pentru viteza de redare a videoclipurilor
+    Max Video Playback Rate: Viteza maximă de redare a videoclipurilor
+    Scroll Playback Rate Over Video Player: Reglează viteza de redare deasupra playerului video
+    Enter Fullscreen on Display Rotate: Intră în ecran complet când ecranul se rotește
+    Skip by Scrolling Over Video Player: Omite derulând peste playerul video
     Default Viewing Mode:
       External Player: Player extern ({externalPlayerName})
       Default Viewing Mode: Mod de vizualizare implicit
       Theater: Teatru
       Full Screen: Ecran complet
       Picture in Picture: Imagine în imagine
-      Full Window (Always On): Fereastră completă (mereu activ)
+      Full Window (Always On): Fereastră completă (mereu activă)
       Full Screen (Always On): Ecran complet (mereu activ)
       Tooltip: Majoritatea modurilor de vizionare implicite se aplică doar la începutul fiecărei sesiuni de vizionare. Modificările făcute în timpul sesiunii rămân valabile până la încheierea acesteia. Modurile de vizionare mereu active se aplică de fiecare dată când treci la un videoclip nou, indiferent de modificările modului de vizionare făcute în timpul vizionării videoclipului anterior.
-    Autoplay Interruption Timer: Temporizator de întrerupere a redării automate
+    Autoplay Interruption Timer: Cronometru pentru întreruperea redării automate
   Privacy Settings:
     Privacy Settings: 'Confidențialitate'
-    Remember History: 'Păstrează istoricul de vizionare'
-    Save Watched Progress: 'Salvați progresul de vizionare'
+    Remember History: 'Păstrează istoricul vizionărilor'
+    Save Watched Progress: 'Salvează progresul de vizionare'
     Clear Search Cache: 'Sterge Cache-ul Căutărilor'
     Are you sure you want to clear out your search cache?: 'Sunteți sigur că doriți să ștergeți memoria cache de căutare?'
     Search cache has been cleared: 'Memoria cache de căutare a fost ștearsă'
-    Remove Watch History: 'Eliminați istoricul vizionărilor'
-    Are you sure you want to remove your entire watch history?: 'Esti sigur ca doresti sa stergi intreg istoricul cautarilor tale ?'
-    Watch history has been cleared: 'Istoricul vizionărilor a fost șters'
+    Remove Watch History: 'Elimină istoricul vizionărilor'
+    Are you sure you want to remove your entire watch history?: 'Sigur vrei să elimini întregul tău istoric de vizionare?'
+    Watch history has been cleared: 'Istoricul vizionărilor a fost curățat'
     Remove All Subscriptions / Profiles: 'Elimină toate abonamentele / profilurile'
-    Are you sure you want to remove all subscriptions and profiles?  This cannot be undone.: 'Sigur vrei să elimini toate abonamentele și profilurile?  Această acțiune nu poate fi anulată.'
-    Save Watched Videos With Last Viewed Playlist: Salvați videoclipurile vizionate cu ultima listă de redare vizualizată
-    Are you sure you want to remove all your playlists?: Sunteți sigur(ă) că doriț să ștergeți toate listele dvs. de redare?
-    Remove All Playlists: Eliminați toate listele de redare
+    Are you sure you want to remove all subscriptions and profiles?  This cannot be undone.: 'Sigur vrei să elimini toate abonamentele și profilurile?  Acest lucru nu poate fi anulat.'
+    Save Watched Videos With Last Viewed Playlist: Salvează videoclipurile vizionate cu ultima listă de redare vizualizată
+    Are you sure you want to remove all your playlists?: Sigur vrei să elimini toate listele tale de redare?
+    Remove All Playlists: Elimină toate listele de redare
     All playlists have been removed: Toate listele de redare au fost eliminate
-    Search history and cache have been cleared: Istoricul căutărilor și memoria cache au fost șterse
-    Are you sure you want to clear out your search history and cache?: Sigur vrei să cureți istoricul de căutare și memoria cache?
-    Remember Search History: Reține istoricul căutărilor
-    Clear Search History and Cache: Ștergeți istoricul căutărilor și memoria cache
+    Search history and cache have been cleared: Istoricul căutărilor și memoria cache au fost curățate
+    Are you sure you want to clear out your search history and cache?: Sigur vrei să cureți istoricul căutărilor și memoria cache?
+    Remember Search History: Păstrează istoricul căutărilor
+    Clear Search History and Cache: Curăță istoricul căutărilor și memoria cache
     Watched Progress Saving Mode:
       Modes:
         Auto: Automat
         Never: Niciodată
-        Semi-auto: Semi-automat
-      Tooltip: Automat = Salvează la fiecare ieșire de pe pagina video, când video-ul se termină și când apare o eroare (de exemplu, limitare de viteză sau sesiune de vizionare expirată). Semi-automat = Ca și Automat, cu excepția ieșirii de pe pagina video și permite salvarea progresului manual printr-un buton numit "Salvează progresul vizionat", aflat sub player-ul video.
+        Semi-auto: Semiautomat
+      Tooltip: Automat = Salvează la fiecare ieșire de pe pagina videoclipului, când videoclipul s-a încheiat și când apare o eroare (de exemplu, când se atinge limita de solicitări și expiră sesiunea de vizionare). Semi-automat = La fel ca Automat, cu excepția ieșirii de pe pagina videoclipului; progresul poate fi salvat manual printr-un buton numit Salvează progresul vizionării, aflat sub playerul video.
   Subscription Settings:
     Subscription Settings: 'Abonament'
-    Fetch Feeds from RSS: 'Preluare de fluxuri din RSS'
-    Fetch Automatically: Preluați feedul automat
+    Fetch Feeds from RSS: 'Preia fluxurile prin RSS'
+    Fetch Automatically: Preia automat fluxurile
     Confirm Before Unsubscribing: Confirmă înainte de dezabonare
-    'Limit the number of videos displayed for each channel': Limitați numărul de videoclipuri afișate pentru fiecare canal
-    To: la
+    'Limit the number of videos displayed for each channel': Limitează numărul de videoclipuri afișate pentru fiecare canal
+    To: La
   Data Settings:
     Data Settings: 'Date'
     Select Export Type: 'Selectează tipul de export'
@@ -522,10 +522,10 @@ Settings:
   The app needs to restart for changes to take effect. Restart and apply change?: Aplicația trebuie repornită pentru ca modificările să aibă efect. Repornești și aplici modificarea?
   External Player Settings:
     Custom External Player Arguments: Argumente personalizate pentru playerul extern
-    Custom External Player Executable: Executabilul personalizat al playerului extern
-    Ignore Unsupported Action Warnings: Ignorați avertismentele de acțiune nesuportată
+    Custom External Player Executable: Executabil personalizat pentru playerul extern
+    Ignore Unsupported Action Warnings: Ignoră avertismentele privind acțiunile neacceptate
     External Player: Player extern
-    External Player Settings: Jucător extern
+    External Player Settings: Player extern
     Players:
       None:
         Name: Fără
@@ -535,22 +535,22 @@ Settings:
     Hide Live Chat: Ascunde discuția în direct
     Hide Playlists: Ascunde listele de redare
     Hide Popular Videos: Ascunde videoclipurile populare
-    Hide Trending Videos: Ascundeți videoclipurile în tendințe
+    Hide Trending Videos: Ascunde videoclipurile în tendințe
     Hide Recommended Videos: Ascunde videoclipurile recomandate
     Hide Comment Likes: Ascunde aprecierile comentariilor
     Hide Channel Subscribers: Ascunde abonații canalului
     Hide Video Likes And Dislikes: Ascunde aprecierile și neaprecierile videoclipurilor
     Hide Video Views: Ascunde vizualizările videoclipului
-    Distraction Free Settings: Fără distragere
+    Distraction Free Settings: Fără distrageri
     Hide Video Description: Ascunde descrierea videoclipului
     Hide Comments: Ascunde comentariile
-    Hide Live Streams: Ascunde stream-urile live
-    Hide Sharing Actions: Ascunde butoanele de sharing
+    Hide Live Streams: Ascunde transmisiunile live
+    Hide Sharing Actions: Ascunde acțiunile de partajare
     Hide Videos on Watch: 'Ascunde videoclipurile la vizionare'
-    Hide Chapters: Ascundeți capitolele
-    Display Titles Without Excessive Capitalisation: Afișați titlurile fără majuscule și semne de punctuație excesive
+    Hide Chapters: Ascunde capitolele
+    Display Titles Without Excessive Capitalisation: Afișează titlurile fără majuscule și semne de punctuație excesive
     Sections:
-      Subscriptions Page: Pagina de abonamente
+      Subscriptions Page: Pagina abonamentelor
       Side Bar: Bara laterală
       Channel Page: Pagina canalului
       Watch Page: Pagina de vizionare
@@ -565,8 +565,8 @@ Settings:
     Hide Featured Channels: Ascundeți canalele recomandate
     Hide Channels Placeholder: ID-ul canalului
     Hide Channel Playlists: Ascunde fila „Playlisturi” de canal
-    Hide Upcoming Premieres: Ascundeți premierele viitoare
-    Hide Profile Pictures in Comments: Ascundeți imaginile de profil în comentarii
+    Hide Upcoming Premieres: Ascunde premierele viitoare
+    Hide Profile Pictures in Comments: Ascunde imaginile de profil din comentarii
     Hide Channels Already Exists: ID-ul Canalului există deja
     Hide Videos, Playlists and Channels Containing Text Placeholder: Cuvânt, fragment de cuvânt sau frază
     Hide Videos, Playlists and Channels Containing Text: Ascundeți videoclipurile și listele de redare care conțin text
