@@ -142,6 +142,7 @@
     >
       <h2>{{ $t("Channel.About.Featured Channels") }}</h2>
       <FtFlexBox>
+      <FtFlexBox class="aboutFeaturedChannels">
         <FtChannelBubble
           v-for="channel in relatedChannels"
           :key="channel.id"
