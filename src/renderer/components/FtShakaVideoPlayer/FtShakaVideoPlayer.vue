@@ -2378,6 +2378,7 @@ function keyboardShortcutHandler(event) {
       event.preventDefault()
       video_.paused ? video_.play() : video_.pause()
       blurTooltipButtons()
+      showOverlayControls()
       break
     case KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.LARGE_REWIND:
       // Rewind by 2x the time-skip interval (in seconds)
