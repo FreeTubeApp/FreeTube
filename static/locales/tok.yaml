@@ -65,8 +65,8 @@ Video:
 Tooltips: {}
 Global:
   Videos: sitelen tawa
-  Shorts: lili
-  Live: tenpo ni
+  Shorts: sitelen tawa pi tenpo lili
+  Live: sitelen tawa pi tenpo ni
   Sort By: 'nasin li seme?'
   Counts:
     Video Count: 1 sitelen tawa | {count} sitelen tawa
