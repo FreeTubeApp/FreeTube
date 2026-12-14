@@ -22,7 +22,7 @@ Minimize: 'o kama lili'
 Close: 'pini'
 Back: 'tawa monsi'
 Forward: 'tawa sinpin'
-Open New Window: 'open lon lupa sin'
+Open New Window: 'o open e lupa sin'
 
 Version {versionNumber} is now available!  Click for more details: 'ilo pi nanpa {versionNumber} li lon! open la, sina ken sona mute'
 Download From Site: 'kama jo tan lipu'
@@ -92,4 +92,5 @@ Channel:
 More: mute
 Profile:
   Select All: kama jo e sitelin ale
-Compact side navigation: poki lili li lon poka
+Compact side navigation: o lili e poki poka
+Expand side navigation: o suli e poki poka
