@@ -34,10 +34,13 @@ Search Bar:
   Clear Input: 'o weka e sitelen'
   # In Filter Button
   Remove: o weka
+  Open Search Container: o open e poki alasa
+  Search: o alasa
 Search Filters:
-  Search Filters: 'alasa kepeken nasin'
+  Search Filters: 'o alasa e nasin'
   Prioritize:
     Most Relevant: 'sama e wile sina'
+    Prioritize: o suli e ni
   Duration:
     All Durations: tenpo ali
     Duration: tenpo
@@ -87,6 +90,10 @@ Search Listing:
     4K: 4K
     8K: 8K
     360 Video: 360°
+    VR180: VR180
+    Subtitles: sitelen toki
+    3D: 3D
+    Closed Captions: sitelen toki
 Channel:
   Live:
     Live: tenpo ni
@@ -95,3 +102,4 @@ Profile:
   Select All: kama jo e sitelin ale
 Compact side navigation: o lili e poki poka
 Expand side navigation: o suli e poki poka
+Search character limit: alasa sina li jo e sitelen pi mute mute. ni li ike
