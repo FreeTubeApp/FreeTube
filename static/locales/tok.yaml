@@ -52,8 +52,9 @@ Search Filters:
     HDR: HDR
     VR180: VR180
   Time:
-    Any Time: tenpo ali
+    Any Time: tenpo ale
     Time: tenpo
+    Today: tenpo suno ni
 Settings:
   # On Settings Page
   General Settings: {}
