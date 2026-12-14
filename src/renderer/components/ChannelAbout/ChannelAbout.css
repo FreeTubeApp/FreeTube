@@ -70,6 +70,7 @@
 }
 
 .aboutDetails th {
+  text-align: start;
   padding-inline-end: 10px;
 }
 
