@@ -100,7 +100,7 @@
             @click="togglePlaylistPrompt"
           />
           <FtIconButton
-            v-if="isQuickBookmarkEnabled"
+            v-if="showPlaylists && isQuickBookmarkEnabled"
             :title="quickBookmarkIconText"
             :icon="isInQuickBookmarkPlaylist ? ['fas', 'check'] : ['fas', 'bookmark']"
             class="quickBookmarkVideoIcon"
