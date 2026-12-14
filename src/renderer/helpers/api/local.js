@@ -1905,8 +1905,8 @@ export function parseLocalListVideo(item, channelId, channelName) {
       type: 'video',
       videoId: movie.id,
       title: movie.title.text,
-      author: movie.author.name !== 'N/A' ? movie.author.name : channelName,
-      authorId: movie.author.id !== 'N/A' ? movie.author.id : channelId,
+      author: movie.author && movie.author.name !== 'N/A' ? movie.author.name : channelName,
+      authorId: movie.author && movie.author.id !== 'N/A' ? movie.author.id : channelId,
       lengthSeconds: isNaN(movie.duration.seconds) ? '' : movie.duration.seconds,
       isUpcoming: movie.is_upcoming,
       premiereDate: movie.upcoming
