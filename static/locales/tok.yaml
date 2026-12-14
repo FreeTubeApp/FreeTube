@@ -3,22 +3,22 @@ Locale Name: 'toki pona'
 
 # Webkit Menu Bar
 File: 'ijo'
-Quit: 'tawa'
+Quit: 'o tawa'
 Edit: 'ante'
 Undo: 'tawa monsi'
 Redo: 'tawa sinpin'
-Cut: 'kama jo e ni'
-Copy: 'jasima'
-Paste: 'pali jasima'
-Delete: 'weka'
-Select all: 'kama jo e sitelin ale'
-Toggle Developer Tools: 'ante e ilo pi jan nasin'
+Cut: 'o tu'
+Copy: 'o kama jo'
+Paste: 'o pana'
+Delete: 'o weka'
+Select all: 'o kama jo e sitelen ale'
+Toggle Developer Tools: 'o kepeken ilo pi jan pali'
 Actual size: 'suli lon'
 Zoom in: 'lukin suli'
 Zoom out: 'lukin lili'
-Toggle fullscreen: 'ante e sitelin suli'
+Toggle fullscreen: 'o suli e sitelen'
 Window: 'lupa'
-Minimize: 'kama lili'
+Minimize: 'o kama lili'
 Close: 'pini'
 Back: 'tawa monsi'
 Forward: 'tawa sinpin'
@@ -92,3 +92,4 @@ Channel:
 More: mute
 Profile:
   Select All: kama jo e sitelin ale
+Compact side navigation: poki lili li lon poka
