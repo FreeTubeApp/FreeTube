@@ -42,8 +42,11 @@ Search Filters:
     Most Relevant: 'sama wile sina'
     Prioritize: o suli e ni
   Duration:
-    All Durations: tenpo ali
-    Duration: tenpo
+    All Durations: tenpo ale
+    Duration: suli tenpo
+    '< 3 minutes': tenpo lili lili
+    '3 - 20 minutes': tenpo lili en tenpo mute
+    '> 20 minutes': tenpo mute mute
   Features:
     Live: tenpo ni
     3D: 3D
@@ -51,10 +54,18 @@ Search Filters:
     HD: HD
     HDR: HDR
     VR180: VR180
+    Subtitles: sitelen toki
   Time:
     Any Time: tenpo ale
     Time: tenpo
     Today: tenpo suno ni
+    This Week: tenpo suno mute ni
+    This Month: tenpo mun ni
+    This Year: tenpo sike ni
+  Type:
+    Videos: sitelen tawa
+    Channels: lipu pi sitelen tawa
+    Movies: sitelen tawa pi tenpo suli
 Settings:
   # On Settings Page
   General Settings: {}
