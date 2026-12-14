@@ -25,7 +25,7 @@ Forward: 'tawa sinpin'
 Open New Window: 'o open e lupa sin'
 
 Version {versionNumber} is now available!  Click for more details: 'ilo pi nanpa {versionNumber} li lon! open la, sina ken sona mute'
-Download From Site: 'kama jo tan lipu'
+Download From Site: 'o kama jo tan lipu'
 Are you sure you want to open this link?: 'sina wile ala wile open e ni?'
 
 # Search Bar
@@ -76,10 +76,10 @@ Global:
     Channel Count: 1 toki nasin | {count} toki nasin
     Like Count: 1 musi | {count} musi
     Comment Count: 1 toki | {count} toki
-Close Banner: pini e sitelen esun
+Close Banner: o weka e sitelen esun
 New Window: lupa sin
 Preferences: wile
-Go to page: tawa lipu
+Go to page: tawa lipu {page}
 Search Listing:
   Label:
     New: sin
