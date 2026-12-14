@@ -29,10 +29,11 @@ Download From Site: 'o kama jo tan lipu'
 Are you sure you want to open this link?: 'sina wile ala wile tawa lipu ni?'
 
 # Search Bar
-Search / Go to URL: 'alasa / tawa lupa'
+Search / Go to URL: 'o alasa / o tawa lipu'
 Search Bar:
-  Clear Input: 'weka e sitelin'
+  Clear Input: 'o weka e sitelen'
   # In Filter Button
+  Remove: o weka
 Search Filters:
   Search Filters: 'alasa kepeken nasin'
   Prioritize:
@@ -67,10 +68,10 @@ Global:
   Videos: sitelen tawa
   Shorts: sitelen tawa pi tenpo lili
   Live: sitelen tawa pi tenpo ni
-  Sort By: 'nasin li seme?'
+  Sort By: 'o tawa e ni kepeken...'
   Counts:
     Video Count: 1 sitelen tawa | {count} sitelen tawa
-    Subscriber Count: 1 jan li kama jo | {count} jan li kama jo
+    Subscriber Count: 1 jan kute| {count} jan kute
     View Count: 1 lukin | {count} lukin
     Watching Count: 1 jan li lukin | {count} jan li lukin
     Channel Count: 1 toki nasin | {count} toki nasin
