@@ -2192,6 +2192,8 @@ function parseLockupView(lockupView, channelId = undefined, channelName = undefi
     }
     case 'MOVIE': {
       let lengthSeconds = ''
+      let authorId
+      let author
 
       /** @type {YTNodes.ThumbnailBottomOverlayView | undefined } */
       const thumbnailBottomOverlayView = lockupView.content_image?.overlays?.firstOfType(YTNodes.ThumbnailBottomOverlayView) ??
@@ -2205,14 +2207,30 @@ function parseLockupView(lockupView, channelId = undefined, channelName = undefi
         }
       }
 
-      // TODO extract channel ID, figure out if channel name is somewhere
-      // lockupView.metadata.image?.renderer_context?.command_context?.on_tap
+      if (lockupView.metadata.image.is(YTNodes.DecoratedAvatarView)) {
+        const decoratedAvatarView = lockupView.metadata.image
+
+        const potentialAuthor = decoratedAvatarView.a11y_label.replace(/go to channel/i, '').trim()
+
+        // If the replace call above didn't work, YouTube probably changed the format so we shouldn't use the text
+        if (potentialAuthor !== decoratedAvatarView.a11y_label) {
+          author = potentialAuthor
+        }
+
+        if (author && decoratedAvatarView.renderer_context.command_context?.on_tap?.metadata.page_type === 'WEB_PAGE_TYPE_CHANNEL') {
+          authorId = decoratedAvatarView.renderer_context.command_context.on_tap.payload.browseId
+        }
+      }
 
       return {
         type: 'video',
         videoId: lockupView.content_id,
         title: lockupView.metadata.title.text?.trim(),
         lengthSeconds,
+        author,
+        authorId,
+        isLive: false,
+        isUpcoming: false
       }
     }
     default:
