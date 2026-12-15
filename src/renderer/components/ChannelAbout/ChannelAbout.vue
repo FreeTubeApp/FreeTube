@@ -59,36 +59,6 @@
         class="aboutDetails"
       >
         <tr
-          v-if="joined"
-        >
-          <th
-            scope="row"
-          >
-            {{ $t('Channel.About.Joined') }}
-          </th>
-          <td>{{ formattedJoined }}</td>
-        </tr>
-        <tr
-          v-if="views !== null"
-        >
-          <th
-            scope="row"
-          >
-            {{ $t('Video.Views') }}
-          </th>
-          <td>{{ formattedViews }}</td>
-        </tr>
-        <tr
-          v-if="videos !== null"
-        >
-          <th
-            scope="row"
-          >
-            {{ $t('Global.Videos') }}
-          </th>
-          <td>{{ formattedVideos }}</td>
-        </tr>
-        <tr
           v-if="location"
         >
           <th
@@ -101,6 +71,36 @@
           >
             {{ location }}
           </td>
+        </tr>
+        <tr
+          v-if="joined"
+        >
+          <th
+            scope="row"
+          >
+            {{ $t('Channel.About.Joined') }}
+          </th>
+          <td>{{ formattedJoined }}</td>
+        </tr>
+        <tr
+          v-if="videos !== null"
+        >
+          <th
+            scope="row"
+          >
+            {{ $t('Global.Videos') }}
+          </th>
+          <td>{{ formattedVideos }}</td>
+        </tr>
+        <tr
+          v-if="views !== null"
+        >
+          <th
+            scope="row"
+          >
+            {{ $t('Video.Views') }}
+          </th>
+          <td>{{ formattedViews }}</td>
         </tr>
       </table>
     </template>
@@ -141,7 +141,7 @@
       v-if="!hideFeaturedChannels && relatedChannels.length > 0"
     >
       <h2>{{ $t("Channel.About.Featured Channels") }}</h2>
-      <FtFlexBox>
+      <FtFlexBox class="aboutFeaturedChannels">
         <FtChannelBubble
           v-for="channel in relatedChannels"
           :key="channel.id"
