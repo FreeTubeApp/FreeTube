@@ -683,7 +683,12 @@ export function setupSabrScheme(sabrData, getPlayer, getManifest, playerWidth, p
       if (activeVariant) {
         audioFormatId = formatIdFromString(activeVariant.originalAudioId)
       } else {
-        const candidates = variantTracks.filter((track) => track.audioRoles.includes('main'))
+        let candidates = variantTracks.filter((track) => track.audioRoles.includes('main'))
+
+        // YouTube Movie trailers can occasionally only have one single audio stream that can be marked as dubbed
+        if (candidates.length === 0) {
+          candidates = variantTracks
+        }
 
         const probableAudioFormat = candidates.reduce((previous, current) => {
           return current.audioBandwidth >= previous.audioBandwidth ? current : previous
