@@ -97,18 +97,26 @@ class ProcessLocalesPlugin {
   async processLocale(locale, data, updatedLocales, compiler, compilation) {
     if (compiler.watching && compiler.fileTimestamps) {
       const filePath = join(this.inputDir, `${locale}.yaml`)
-
       const timestamp = compiler.fileTimestamps.get(filePath)?.safeTime
+      const cached = this.cache.get(locale)
 
-      if (timestamp && timestamp > (this.previousTimestamps.get(locale) ?? this.startTime)) {
+      if (!existsSync(filePath) && cached) {
+        compilation.deleteAsset(cached.filename)
+        this.cache.delete(locale)
+        return
+      }
+
+      if (timestamp && (!cached || timestamp > (this.previousTimestamps.get(locale) ?? this.startTime))) {
         this.previousTimestamps.set(locale, timestamp)
 
         const contents = await readFile(filePath, 'utf-8')
         data = loadYaml(contents)
-      } else {
-        const { filename, source } = this.cache.get(locale)
+      } else if (cached) {
+        const { filename, source } = cached
         compilation.emitAsset(filename, source, { minimized: true })
         return
+      } else if (timestamp) {
+        this.previousTimestamps.set(locale, timestamp)
       }
     }
 
@@ -172,16 +180,36 @@ class ProcessLocalesPlugin {
    * vue-i18n doesn't fallback if the translation is an empty string
    * so we want to get rid of them and also remove the empty objects that can get left behind
    * if we've removed all the keys and values in them
-   * @param {object|string} data
+   * @param {object|string|null|undefined} data
    */
   removeEmptyValues(data) {
+    if (data === null || typeof data !== 'object') {
+      return
+    }
+
+    if (Array.isArray(data)) {
+      for (let index = data.length - 1; index >= 0; index--) {
+        const value = data[index]
+        if (value !== null && typeof value === 'object') {
+          this.removeEmptyValues(value)
+        }
+
+        if (value === '' || value === null ||
+          (value !== null && typeof value === 'object' && Object.keys(value).length === 0)) {
+          data.splice(index, 1)
+        }
+      }
+      return
+    }
+
     for (const key of Object.keys(data)) {
       const value = data[key]
-      if (typeof value === 'object') {
+      if (value !== null && typeof value === 'object') {
         this.removeEmptyValues(value)
       }
 
-      if (!value || (typeof value === 'object' && Object.keys(value).length === 0)) {
+      if (value === '' || value === null ||
+        (value !== null && typeof value === 'object' && Object.keys(value).length === 0)) {
         delete data[key]
       }
     }
