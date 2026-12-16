@@ -49,8 +49,8 @@ jobs:
           - linux-arm64
           - win-x64
           - win-arm64
-          - osx-x64
-          - osx-arm64
+          # macOS builds share a runner due to GitHub macOS runner capacity constraints
+          - macos
         include:
         - runtime: linux-x64
           os: ubuntu-latest
@@ -58,10 +58,7 @@ jobs:
         - runtime: linux-arm64
           os: ubuntu-latest
 
-        - runtime: osx-x64
-          os: macOS-latest
-
-        - runtime: osx-arm64
+        - runtime: macos
           os: macOS-latest
 
         - runtime: win-x64
@@ -146,6 +143,11 @@ jobs:
       if: contains(matrix.runtime, 'arm64')
       shell: bash
       run: pnpm run build:arm64
+
+    - name: Build x64 and ARM64 with Node.js ${{ matrix.node-version}}
+      if: matrix.runtime == 'macos'
+      shell: bash
+      run: pnpm run build:x64-arm64
 
     - name: Upload Linux .zip x64 Artifact
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
@@ -282,45 +284,45 @@ jobs:
 
     - name: Upload Mac x64 .dmg Artifact
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-x64')
+      if: matrix.runtime == 'macos'
       with:
         name: freetube-${{ steps.versionNumber.outputs.version }}-mac-x64.dmg
-        path: build/freetube-${{ steps.versionNumber.outputs.version }}.dmg
+        path: build/x64/freetube-${{ steps.versionNumber.outputs.version }}.dmg
 
     - name: Upload Mac x64 .zip Artifact
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-x64')
+      if: matrix.runtime == 'macos'
       with:
         name: freetube-${{ steps.versionNumber.outputs.version }}-mac-x64.zip
-        path: build/freetube-${{ steps.versionNumber.outputs.version }}-mac.zip
+        path: build/x64/freetube-${{ steps.versionNumber.outputs.version }}-mac.zip
 
     - name: Upload Mac x64 .7z Artifact
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-x64')
+      if: matrix.runtime == 'macos'
       with:
         name: freetube-${{ steps.versionNumber.outputs.version }}-mac-x64.7z
-        path: build/freetube-${{ steps.versionNumber.outputs.version }}-mac.7z
+        path: build/x64/freetube-${{ steps.versionNumber.outputs.version }}-mac.7z
 
     - name: Upload Mac arm64 .dmg Artifact
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-arm64')
+      if: matrix.runtime == 'macos'
       with:
         name: freetube-${{ steps.versionNumber.outputs.version }}-mac-arm64.dmg
-        path: build/freetube-${{ steps.versionNumber.outputs.version }}-arm64.dmg
+        path: build/arm64/freetube-${{ steps.versionNumber.outputs.version }}-arm64.dmg
 
     - name: Upload Mac arm64 .zip Artifact
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-arm64')
+      if: matrix.runtime == 'macos'
       with:
         name: freetube-${{ steps.versionNumber.outputs.version }}-mac-arm64.zip
-        path: build/freetube-${{ steps.versionNumber.outputs.version }}-arm64-mac.zip
+        path: build/arm64/freetube-${{ steps.versionNumber.outputs.version }}-arm64-mac.zip
 
     - name: Upload Mac arm64 .7z Artifact
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-arm64')
+      if: matrix.runtime == 'macos'
       with:
         name: freetube-${{ steps.versionNumber.outputs.version }}-mac-arm64.7z
-        path: build/freetube-${{ steps.versionNumber.outputs.version }}-arm64-mac.7z
+        path: build/arm64/freetube-${{ steps.versionNumber.outputs.version }}-arm64-mac.7z
 
     - name: Save pnpm cache
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
