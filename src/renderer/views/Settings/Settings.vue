@@ -546,6 +546,16 @@ const sectionRefs = useTemplateRef('sectionRefs')
 
 /**
  * @param {string} sectionType
+ * @returns {HTMLElement | undefined}
+ */
+function getSectionElement(sectionType) {
+  return sectionRefs.value?.find(sectionRef => {
+    return sectionRef.$el.dataset.section === sectionType
+  })?.$el
+}
+
+/**
+ * @param {string} sectionType
  */
 function navigateToSection(sectionType) {
   if (searchQuery.value.trim()) {
@@ -555,9 +565,8 @@ function navigateToSection(sectionType) {
 
   if (isInDesktopView.value) {
     nextTick(() => {
-      const sectionElement = sectionRefs.value.find(sectionRef => {
-        return sectionRef.$el.dataset.section === sectionType
-      })?.$el
+      const sectionElement = getSectionElement(sectionType)
+      if (!sectionElement) return
       sectionElement.scrollIntoView()
 
       const sectionHeading = sectionElement.firstChild.firstChild
@@ -585,6 +594,10 @@ function returnToSettingsMenu() {
 /* Set the current section to be shown as active in the Settings Menu
 * if it is the lowest section within the top quarter of the viewport (25vh) */
 function markScrolledToSectionAsActive() {
+  // scroll events caused by the layout reflowing during a resize
+  // should not change the section the user is currently on
+  if (isResizing) return
+
   if (!isInDesktopView.value) {
     activeSection.value = null
     return
@@ -611,7 +624,18 @@ function markScrolledToSectionAsActive() {
   }
 }
 
+let isResizing = false
+let resizeAnchorOffset = null
+
+const finishResizing = debounce(() => {
+  isResizing = false
+  resizeAnchorOffset = null
+}, 200)
+
 function handleResize() {
+  isResizing = true
+  finishResizing()
+
   const wasNotInDesktopView = !isInDesktopView.value
   isInDesktopView.value = window.innerWidth > SETTINGS_MOBILE_WIDTH_THRESHOLD
 
@@ -622,10 +646,22 @@ function handleResize() {
 
   // navigate to section that was open in mobile or desktop view, if any
   if (isInDesktopView.value && wasNotInDesktopView && settingsSectionTypeOpenInMobile.value != null) {
+    activeSection.value = settingsSectionTypeOpenInMobile.value
     navigateToSection(settingsSectionTypeOpenInMobile.value)
     settingsSectionTypeOpenInMobile.value = null
   } else if (!isInDesktopView.value && !wasNotInDesktopView && activeSection.value) {
     navigateToSection(activeSection.value)
+  } else if (isInDesktopView.value && !wasNotInDesktopView && activeSection.value) {
+    // keep the active section at the same position in the viewport while the layout reflows
+    const sectionElement = getSectionElement(activeSection.value)
+    if (!sectionElement) return
+
+    const sectionTop = sectionElement.getBoundingClientRect().top
+    if (resizeAnchorOffset === null) {
+      resizeAnchorOffset = sectionTop
+    } else if (sectionTop !== resizeAnchorOffset) {
+      window.scrollBy(0, sectionTop - resizeAnchorOffset)
+    }
   }
 }
 </script>
