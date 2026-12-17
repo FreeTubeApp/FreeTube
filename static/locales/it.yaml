@@ -91,7 +91,7 @@ Search Filters:
 Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Iscrizioni'
-  'Your Subscription list is currently empty. Start adding subscriptions to see them here.': 'L''elenco iscrizioni è attualmente vuoto. Se vuoi importare le iscrizioni puoi andare su Impostazioni dati e selezionare ''Importa iscrizioni'' o cercare un canale e iscriverti ad esso.'
+  'Your Subscription list is currently empty. Start adding subscriptions to see them here.': 'Il tuo elenco di iscrizioni è attualmente vuoto. Se vuoi importare le tue iscrizioni puoi andare su Impostazioni dati e selezionare Importa iscrizioni oppure puoi cercare un canale e iscriverti ad esso.'
   Load More Videos: Carica più video
   This profile has a large number of subscriptions. Forcing RSS to avoid rate limiting: Questo profilo ha un grande numero di iscrizioni. Userò RSS per evitare limitazioni
   Error Channels: Canali con errori
@@ -102,16 +102,16 @@ Subscriptions:
   Load More Posts: Carica più post
   Empty Posts: I canali a cui sei iscritto attualmente non hanno post.
   Posts:
-    RSS Message: YouTube non fornisce feed RSS per i post. Per visualizzare i post disattiva l'impostazione '{rssSetting}' o per nascondere questa scheda attiva l'impostazione '{hideSetting}'.
+    RSS Message: YouTube non fornisce feed RSS per i post. Disattiva l'impostazione "{rssSetting}" per visualizzare i post oppure attiva l'impostazione "{hideSetting}" per nascondere questa scheda.
 Trending:
   Trending: 'Tendenze'
-  Trending Tabs: Schede tendenza
+  Trending Tabs: Schede di tendenza
   Gaming: Videogiochi
   Sports: Sport
 Most Popular: 'Più popolari'
 Playlists: 'Playlist'
 User Playlists:
-  Your Playlists: 'Playlist'
+  Your Playlists: 'Le tue playlist'
   Search bar placeholder: Ricerca nelle playlist
   Empty Search Message: Non ci sono video in questa playlist che corrispondono alla tua ricerca
   AddVideoPrompt:
@@ -120,7 +120,7 @@ User Playlists:
     Toast:
       "Video(s) added to {playlistCount} playlists": "Video aggiunti a 1 playlist | Video aggiunti a {playlistCount} playlist"
       You haven't selected any playlist yet.: Non hai ancora selezionato nessuna playlist.
-    Select a playlist to add your N videos to: Seleziona una playlist a cui aggiungere il video | Seleziona una playlist a cui aggiungere i {videoCount} video
+    Select a playlist to add your N videos to: Seleziona una playlist a cui aggiungere il tuo video | Seleziona una playlist a cui aggiungere i tuoi {videoCount} video
     N playlists selected: '{playlistCount} selezionate'
     Added {count} Times: Già aggiunto | Aggiunti {count} volte
     "{videoCount}/{totalVideoCount} Videos Will Be Added": Verranno aggiunti {videoCount}/{totalVideoCount} video
@@ -150,13 +150,13 @@ User Playlists:
     Search for Videos: Ricerca nei video
   Are you sure you want to delete this playlist? This cannot be undone: Sei sicuro di voler eliminare questa playlist? Questa operazione non può essere annullata.
   Sort By:
-    LatestPlayedFirst: Data riproduzione (più recente)
-    EarliestCreatedFirst: Data creazione (più vecchia)
-    LatestCreatedFirst: Data creazione (più recente)
-    EarliestUpdatedFirst: Data aggiornamento (più vecchia)
+    LatestPlayedFirst: Data di riproduzione (più recente)
+    EarliestCreatedFirst: Data di creazione (più vecchia)
+    LatestCreatedFirst: Data di creazione (più recente)
+    EarliestUpdatedFirst: Data di aggiornamento (più vecchia)
     NameDescending: Z-A
-    EarliestPlayedFirst: Data riproduzione (più vecchia)
-    LatestUpdatedFirst: Data aggiornamento (più recente)
+    EarliestPlayedFirst: Data di riproduzione (più vecchia)
+    LatestUpdatedFirst: Data di aggiornamento (più recente)
     NameAscending: A-Z
   You have no playlists. Click on the create new playlist button to create a new one.: Non hai playlist. Fai clic sul pulsante Crea nuova playlist per crearne una nuova.
   Remove from Playlist: Rimuovi dalla playlist
@@ -182,7 +182,7 @@ User Playlists:
   Playlist Description: Descrizione della playlist
   Add to Favorites: Aggiungi a {playlistName}
   Remove from Favorites: Rimuovi da {playlistName}
-  Enable Quick Bookmark With This Playlist: Abilita segnalibro rapido con questa playlist
+  Enable Quick Bookmark With This Playlist: Abilita il segnalibro rapido con questa playlist
   Playlists with Matching Videos: Playlist con video correlati
   Cannot delete the quick bookmark target playlist.: Impossibile eliminare la playlist di destinazione dei segnalibri rapidi.
   Quick Bookmark Enabled: Segnalibro rapido abilitato
@@ -200,19 +200,19 @@ History:
   # On History Page
   History: 'Cronologia'
   Watch History: 'Cronologia delle visualizzazioni'
-  Your history list is currently empty.: 'La cronologia è attualmente vuota.'
+  Your history list is currently empty.: 'La tua Cronologia è attualmente vuota.'
   Search bar placeholder: Ricerca nella Cronologia
-  Empty Search Message: Non ci sono video nella cronologia che corrispondono alla tua ricerca
+  Empty Search Message: Non ci sono video nella tua Cronologia che corrispondono alla tua ricerca
   Case Sensitive Search: Ricerca con distinzione tra maiuscole e minuscole
-  DateOldestHistory: Data visione (più vecchia)
-  DateNewestHistory: Data visione (più recente)
+  DateOldestHistory: Data di visione (più vecchia)
+  DateNewestHistory: Data di visione (più recente)
 Settings:
   # On Settings Page
   Settings: 'Impostazioni'
   General Settings:
     General Settings: 'Generale'
-    Fallback to Non-Preferred Backend on Failure: 'In caso di errore torna al backend non preferito'
-    Enable Search Suggestions: 'Abilita suggerimenti di ricerca'
+    Fallback to Non-Preferred Backend on Failure: 'Ritorna al backend non preferito in caso di errore'
+    Enable Search Suggestions: 'Abilita i suggerimenti di ricerca'
     Default Landing Page: 'Pagina iniziale predefinita'
     Locale Preference: 'Lingua predefinita'
     Preferred API Backend:
@@ -220,20 +220,20 @@ Settings:
       Local API: 'API locali'
       Invidious API: 'API di Invidious'
     Video View Type:
-      Video View Type: 'Modalità visualizzazione video'
+      Video View Type: 'Modalità di visualizzazione video'
       Grid: 'Griglia'
       List: 'Elenco'
     Thumbnail Preference:
-      Thumbnail Preference: 'Preferenze miniature'
+      Thumbnail Preference: 'Preferenze delle miniature'
       Default: 'Predefinito'
       Beginning: 'Inizio'
       Middle: 'Nel mezzo'
       End: 'Fine'
       Hidden: Nascoste
       Blur: Sfocatura
-    Region for Trending: 'Regione per tendenze'
+    Region for Trending: 'Regione per le tendenze'
         #! List countries
-    Check for Updates: Controlla aggiornamenti
+    Check for Updates: Controlla gli aggiornamenti
     View all Invidious instance information: Visualizza tutti i dati dell'istanza Invidious
     Clear Default Instance: Cancella istanza predefinita
     Set Current Instance as Default: Imposta l'attuale istanza come predefinita
@@ -241,27 +241,27 @@ Settings:
     No default instance has been set: Non è stata impostata alcuna istanza predefinita
     The currently set default instance is {instance}: Attualmente l'istanza impostata come predefinita è {instance}
     Current Invidious Instance: Attuale istanza di Invidious
-    System Default: Predefinita sistema
+    System Default: Predefinito del sistema
     External Link Handling:
       No Action: Nessuna azione
       Ask Before Opening Link: Chiedi prima di aprire il link
       Open Link: Apri link
       External Link Handling: Gestione dei link esterni
     Auto Load Next Page:
-      Label: Carica automaticamente pagina successiva
+      Label: Carica automaticamente la pagina successiva
       Tooltip: Carica automaticamente pagine e commenti aggiuntivi.
-    Open Deep Links In New Window: Apri URL passati a FreeTube in una nuova finestra
-    Minimize to system tray: Riduci a icona nella barra applicazioni
+    Open Deep Links In New Window: Apri gli URL passati a FreeTube in una nuova finestra
+    Minimize to system tray: Riduci a icona nella barra delle applicazioni
   Theme Settings:
     Theme Settings: 'Tema'
-    Match Top Bar with Main Color: 'Abbina barra superiore al colore principale'
+    Match Top Bar with Main Color: 'Abbina la barra superiore al colore principale'
     Base Theme:
-      Base Theme: 'Tema base'
+      Base Theme: 'Tema di base'
       Black: 'Nero'
       Dark: 'Scuro'
       Light: 'Chiaro'
       Dracula: 'Dracula'
-      System Default: Predefinita sistema
+      System Default: Predefinito del sistema
       Catppuccin Mocha: Cappuccino moka
       Pastel Pink: Rosa pastello
       Hot Pink: Rosa caldo
@@ -279,7 +279,7 @@ Settings:
       Everforest Light Hard: Foresta sempreverde chiara forte
       Catppuccin Latte: Cappuccino latte
     Main Color Theme:
-      Main Color Theme: 'Colore principale tema'
+      Main Color Theme: 'Colore principale del tema'
       Red: 'Rosso'
       Pink: 'Rosa'
       Purple: 'Viola'
@@ -365,20 +365,20 @@ Settings:
       Everforest Dark Purple: Foresta sempreverde scura viola
       Catppuccin Latte Mauve: Cappuccino latte malva
       Catppuccin Latte Red: Cappuccino latte rosso
-    Secondary Color Theme: 'Colore secondario tema'
+    Secondary Color Theme: 'Colore secondario del tema'
         #* Main Color Theme
     UI Scale: Dimensioni dell'interfaccia utente
     Disable Smooth Scrolling: Disabilita lo scorrimento fluido
     Expand Side Bar by Default: Espandi automaticamente la barra laterale
-    Hide Side Bar Labels: Nascondi etichette barra laterale
-    Hide FreeTube Header Logo: Nascondi logo intestazione FreeTube
+    Hide Side Bar Labels: Nascondi le etichette della barra laterale
+    Hide FreeTube Header Logo: Nascondi il logo dell'intestazione di FreeTube
   Player Settings:
     Player Settings: 'Lettore'
-    Play Next Video: 'Riproduzione automatica video consigliati'
-    Turn on Subtitles by Default: 'Abilita sottotitoli per impostazione predefinita'
+    Play Next Video: 'Riproduzione automatica dei video consigliati'
+    Turn on Subtitles by Default: 'Abilita i sottotitoli per impostazione predefinita'
     Autoplay Videos: 'Avvia video automaticamente'
-    Proxy Videos Through Invidious: 'Proxy video tramite Invidious'
-    Autoplay Playlists: 'Riproduzione automatica video playlist'
+    Proxy Videos Through Invidious: 'Proxy dei video tramite Invidious'
+    Autoplay Playlists: 'Riproduzione automatica dei video della playlist'
     Enable Theatre Mode by Default: 'Abilita la modalità teatro come predefinita'
     Default Volume: 'Volume predefinito'
     Default Playback Rate: 'Velocità di riproduzione predefinita'
@@ -400,40 +400,40 @@ Settings:
       4k: '4k'
       8k: '8k'
     Fast-Forward / Rewind Interval: Avanzamento veloce o riavvolgimento video
-    Next Video Interval: Timer conto alla rovescia riproduzione automatica
+    Next Video Interval: Timer di conto alla rovescia per la riproduzione automatica
     Display Play Button In Video Player: Visualizza il pulsante di riproduzione nel lettore video
     Scroll Volume Over Video Player: Controlla il volume scorrendo sul lettore video
     Scroll Playback Rate Over Video Player: Scorri la velocità di riproduzione sul lettore video
     Video Playback Rate Interval: Intervallo di riproduzione video
     Max Video Playback Rate: Velocità massima di riproduzione video
     Screenshot:
-      Folder Label: Cartella schermate
+      Folder Label: Cartella screenshot
       Folder Button: Seleziona cartella
-      File Name Label: Modello nome file
+      File Name Label: Modello nome del file
       Error:
         Forbidden Characters: Caratteri non accettati
         Empty File Name: Nome file vuoto
-      Quality Label: Qualità schermata
-      Enable: Abilita schermata
-      Format Label: Formato schermata
+      Quality Label: Qualità screenshot
+      Enable: Abilita gli screenshot
+      Format Label: Formato screenshot
       Modes:
-        Ask Path: Chiedi cartella salvataggio
+        Ask Path: Chiedi cartella di salvataggio
         Save To Folder: Salva nella cartella
         Clipboard: Copia negli appunti
       File Name Tooltip: Puoi usare le seguenti variabili. %Y Anno 4 cifre. %M Mese 2 cifre. %D Giorno 2 cifre. %H Ora 2 cifre. %N Minuto 2 cifre. %S Secondo 2 cifre. %T Millisecondo 3 cifre. %s Durata in secondi del video. %t Millisecondi del video 3 cifre. %i ID video.
-      Mode: Modalità schermata
+      Mode: Modalità screenshot
     Enter Fullscreen on Display Rotate: Entra a schermo intero su Ruota schermo
     Skip by Scrolling Over Video Player: Salta tramite scorrimento sul lettore video
-    Autoplay Interruption Timer: Timer interruzione riproduzione automatica
+    Autoplay Interruption Timer: Timer di interruzione della riproduzione automatica
     Default Viewing Mode:
       Full Screen: Schermo intero
       Picture in Picture: Immagine nell'immagine
       External Player: Lettore esterno ({externalPlayerName})
-      Default Viewing Mode: Modalità visualizzazione predefinita
+      Default Viewing Mode: Modalità di visualizzazione predefinita
       Theater: Teatro
       Full Window (Always On): Finestra intera (sempre attiva)
       Full Screen (Always On): Schermo intero (sempre attivo)
-      Tooltip: La maggior parte delle modalità visualizzazione predefinite viene applicata solo all'inizio di ogni sessione di visione. Le modifiche apportate durante la sessione permangono fino alla sua conclusione. Le modalità visualizzazione sempre attive vengono applicate ogni volta che si passa a un nuovo video, indipendentemente dalle modifiche apportate alla modalità visualizzazione durante la visione del video precedente.
+      Tooltip: La maggior parte delle modalità di visualizzazione predefinite viene applicata solo all'inizio di ogni sessione di visione. Le modifiche apportate durante la sessione permangono fino alla sua conclusione. Le modalità di visualizzazione sempre attive vengono applicate ogni volta che si passa a un nuovo video, indipendentemente dalle modifiche apportate alla modalità di visualizzazione durante la visione del video precedente.
   Privacy Settings:
     Privacy Settings: 'Privacy'
     Remember History: 'Ricorda la Cronologia delle visualizzazioni'
@@ -449,7 +449,7 @@ Settings:
     Save Watched Videos With Last Viewed Playlist: Salva i video guardati con l'ultima playlist vista
     All playlists have been removed: Tutte le playlist sono state rimosse
     Remove All Playlists: Rimuovi tutte le playlist
-    Are you sure you want to remove all your playlists?: Vuoi rimuovere tutte le playlist?
+    Are you sure you want to remove all your playlists?: Sei sicuro di voler rimuovere tutte le tue playlist?
     Are you sure you want to clear out your search history and cache?: Vuoi davvero cancellare la Cronologia delle ricerche e la cache?
     Search history and cache have been cleared: La Cronologia delle ricerche e la cache sono state cancellate
     Remember Search History: Ricorda la Cronologia delle ricerche
@@ -462,7 +462,7 @@ Settings:
         Auto: Automatico
   Subscription Settings:
     Subscription Settings: 'Iscrizioni'
-    Fetch Feeds from RSS: Download aggiornamenti dai flussi RSS
+    Fetch Feeds from RSS: Scarica gli aggiornamenti dai flussi RSS
     Fetch Automatically: Recupera i feed automaticamente
     Confirm Before Unsubscribing: Evita la cancellazione accidentale dell'iscrizione
 
@@ -482,14 +482,14 @@ Settings:
     Invalid subscriptions file: File iscrizioni non valido
     All subscriptions have been successfully imported: Tutte le iscrizioni sono state importate correttamente
     All subscriptions and profiles have been successfully imported: Tutte le iscrizioni e i profili sono stati importati correttamente
-    Profile object has insufficient data, skipping item: Il profilo selezionato ha dati non sufficienti, quindi non sarà aggiunto
+    Profile object has insufficient data, skipping item: Il profilo selezionato ha dati insufficienti, quindi non sarà aggiunto
     Export History: Esporta la Cronologia
     Import History: Importa la Cronologia
     Export NewPipe: Esporta per NewPipe
     Export YouTube: Esporta per YouTube
     Export FreeTube: Esporta per FreeTube
     Export Subscriptions: Esporta le iscrizioni
-    Select Export Type: Seleziona tipo esportazione
+    Select Export Type: Seleziona il tipo di esportazione
     Data Settings: Dati
     Manage Subscriptions: Gestisci i profili
     Import Playlists: Importa playlist
@@ -511,64 +511,64 @@ Settings:
     Settings File: File delle impostazioni
     Import Settings: Importa le impostazioni
     Export Settings: Esporta le impostazioni
-    All settings have been successfully imported: Tutte le impostazioni sono state importate con sucesso
-    All settings have been successfully exported: Tutte le impostazioni sono state esportate con sucesso
-    Settings Tooltip: Le impostazioni specifiche del sistema operativo/utente o quelle sperimentali non possono essere esportate o importate (ad esempio, proxy, lettore esterno, cartella schermate...)
+    All settings have been successfully imported: Tutte le impostazioni sono state importate con successo
+    All settings have been successfully exported: Tutte le impostazioni sono state esportate con successo
+    Settings Tooltip: Le impostazioni specifiche del sistema operativo/utente o quelle sperimentali non possono essere esportate o importate (ad esempio, proxy, lettore esterno, cartella degli screenshot...)
     Setting object has insufficient data, skipping item: L'oggetto delle impostazioni ha dati insufficienti, elemento saltato
     Unknown setting key: 'Chiave delle impostazioni sconosciuta: {key}'
     Non-transferable setting key: 'Chiave delle impostazioni non trasferibile: {key}'
     Playlists have been successfully imported: 1/{total} playlist è stata importata correttamente | {count}/{total} playlist sono state importate correttamente
   Distraction Free Settings:
-    Hide Popular Videos: Nascondi video popolari
-    Hide Trending Videos: Nascondi tendenze video
-    Hide Recommended Videos: Nascondi video suggeriti
-    Hide Comment Likes: Nei commenti nascondi 'Mi piace'
-    Hide Channel Subscribers: Nascondi iscritti canale
-    Hide Video Views: Nascondi visualizzazioni video
+    Hide Popular Videos: Nascondi i video più popolari
+    Hide Trending Videos: Nascondi le tendenze
+    Hide Recommended Videos: Nascondi i suggerimenti sui video successivi
+    Hide Comment Likes: Nascondi Mi piace dai commenti
+    Hide Channel Subscribers: Nascondi il numero di iscritti
+    Hide Video Views: Nascondi le visualizzazioni dei video
     Distraction Free Settings: Modalità senza distrazioni
-    Hide Live Chat: Nascondi chat live
-    Hide Video Likes And Dislikes: Nascondi 'Mi piace' e 'Non mi piace'
-    Hide Active Subscriptions: Nascondi iscrizioni attive
-    Hide Playlists: Nascondi playlist
-    Hide Comments: Nascondi commenti
-    Hide Live Streams: Nascondi strem live
-    Hide Sharing Actions: Nascondi azioni condivisione
-    Hide Videos on Watch: 'Nascondi video visualizzati'
-    Hide Video Description: Nascondi descrizione video
-    Hide Chapters: Nascondi capitoli
-    Hide Upcoming Premieres: Nascondi prossime première
-    Hide Channels: Nascondi video dai canali
+    Hide Live Chat: Nascondi la chat dal vivo
+    Hide Video Likes And Dislikes: Nascondi Mi piace e Non mi piace
+    Hide Active Subscriptions: Nascondi le iscrizioni attive
+    Hide Playlists: Nascondi le playlist
+    Hide Comments: Nascondi i commenti
+    Hide Live Streams: Nascondi i video dal vivo
+    Hide Sharing Actions: Nascondi le azioni di condivisione
+    Hide Videos on Watch: 'Nascondi i video visualizzati'
+    Hide Video Description: Nascondi la descrizione del video
+    Hide Chapters: Nascondi i capitoli
+    Hide Upcoming Premieres: Nascondi le prossime Première
+    Hide Channels: Nascondi i video dai canali
     Hide Channels Placeholder: ID del canale
     Display Titles Without Excessive Capitalisation: Visualizza i titoli senza maiuscole e punteggiatura eccessive
-    Hide Featured Channels: Nascondi canali in evidenza
-    Hide Channel Playlists: Nascondi scheda 'Playlist' canale
-    Hide Channel Shorts: Nascondi scheda 'Video brevi' canale
+    Hide Featured Channels: Nascondi i canali in evidenza
+    Hide Channel Playlists: Nascondi la scheda Playlist del canale
+    Hide Channel Shorts: Nascondi la scheda Video brevi del canale
     Sections:
       General: Generale
       Watch Page: Pagina di visualizzazione
       Side Bar: Barra laterale
       Channel Page: Pagina del canale
       Subscriptions Page: Pagina delle iscrizioni
-    Hide Channel Podcasts: Nascondi scheda 'Podcast' canale
-    Hide Channel Releases: Nascondi scheda 'Rilasci' canale
-    Hide Subscriptions Live: Nascondi iscrizioni live
-    Hide Subscriptions Videos: Nascondi video delle iscrizioni
-    Hide Subscriptions Shorts: Nascondi iscrizioni ai video brevi
-    Hide Profile Pictures in Comments: Nei commenti nascondi immagini profilo
+    Hide Channel Podcasts: Nascondi la scheda Podcast del canale
+    Hide Channel Releases: Nascondi la scheda Rilasci del canale
+    Hide Subscriptions Live: Nascondi le iscrizioni dal vivo
+    Hide Subscriptions Videos: Nascondi i video delle iscrizioni
+    Hide Subscriptions Shorts: Nascondi le iscrizioni ai video brevi
+    Hide Profile Pictures in Comments: Nascondi le immagini del profilo nei commenti
     Hide Channels Invalid: L'ID canale fornito non è valido
     Hide Channels Disabled Message: Alcuni canali sono stati bloccati usando l'ID e non sono stati elaborati. La funzionalità è bloccata durante l'aggiornamento di tali ID
     Hide Channels Already Exists: L'ID canale esiste già
     Hide Channels API Error: Errore durante il recupero dell'utente con l'ID fornito. Controlla di nuovo se l'ID è corretto.
-    Hide Videos, Playlists and Channels Containing Text: Nascondi video e playlist e canali contenenti il testo
+    Hide Videos, Playlists and Channels Containing Text: Nascondi i video, le playlist e i canali contenenti il testo
     Hide Videos, Playlists and Channels Containing Text Placeholder: Parola, frammento di parola o frase
-    Hide Channel Home: Nascondi scheda 'Pagina iniziale' canale
-    Show Added Items: Visualizza elementi aggiunti
-    Hide Channel Courses: Nascondi scheda 'Corsi' canale
-    Hide Channel Posts: Nascondi scheda 'Post' canale
-    Hide Subscriptions Posts: Nascondi post iscrizioni
+    Hide Channel Home: Nascondi la scheda Pagina iniziale del canale
+    Show Added Items: Mostra elementi aggiunti
+    Hide Channel Courses: Nascondi la scheda Corsi del canale
+    Hide Channel Posts: Nascondi la scheda Post del canale
+    Hide Subscriptions Posts: Nascondi i post delle iscrizioni
     Add: Aggiungi
     Remove: Rimuovi
-    Hide Channel Shows: Nascondi scheda 'Serie' canale
+    Hide Channel Shows: Nascondi la scheda "Serie" del canale
     More Items Count: +{count} altri…
   The app needs to restart for changes to take effect. Restart and apply change?: L'app deve essere riavviata affinché le modifiche abbiano effetto. Riavviare e applicare la modifica?
   Proxy Settings:
@@ -580,12 +580,12 @@ Settings:
     Region: Regione
     Country: Nazione
     Ip: Ip
-    Your Info: Informazioni
+    Your Info: Le tue informazioni
     Test Proxy: Testa proxy
     Clicking on Test Proxy will send a request to: Facendo clic su Testa proxy verrà inviata una richiesta a
     Proxy Port Number: Numero di porta del proxy
     Proxy Host: Host del proxy
-    Proxy Warning: FreeTube non ha un proxy integrato ma può connettersi a un proxy esterno, come uno in esecuzione nel computer come Tor o un proxy esterno come un proxy SOCKS5 fornito da alcune VPN. Se abilitato, assicurati che il proxy/Tor sia configurato correttamente, altrimenti FreeTube non sarà in grado di recuperare alcun dato.
+    Proxy Warning: FreeTube non ha un proxy integrato ma può connettersi a un proxy esterno, come uno in esecuzione sul tuo computer come Tor o un proxy esterno come un proxy SOCKS5 fornito da alcune VPN. Se abilitato, assicurati che il tuo proxy/Tor sia configurato correttamente, altrimenti FreeTube non sarà in grado di recuperare alcun dato.
     Proxy Username: Nome utente proxy
     Proxy Password: Password proxy
   SponsorBlock Settings:
@@ -595,7 +595,7 @@ Settings:
     SponsorBlock Settings: SponsorBlock
     Skip Options:
       Skip Option: Salta l'opzione
-      Show In Seek Bar: Visualizza nella barra scorrimento
+      Show In Seek Bar: Mostra nella barra di scorrimento
       Auto Skip: Salto automatico
       Prompt To Skip: Chiedi di saltare
       Do Nothing: Non fare nulla
@@ -618,12 +618,12 @@ Settings:
         Name: Nessuno
     Ignore Default Arguments: Ignora argomenti predefiniti
   Parental Control Settings:
-    Hide Unsubscribe Button: Nascondi pulsante 'Annulla iscrizione'
+    Hide Unsubscribe Button: Nascondi il pulsante Annulla iscrizione
     Parental Control Settings: Controllo genitori
-    Show Family Friendly Only: Visualizza 'Solo per famiglie'
-    Hide Search Bar: Nascondi barra di ricerca
-    Hide Uploader on Watch page: Nella pagina monitorata nascondi l'autore dell'upload
-    Disable Channel Links: Disabilita collegamenti canale
+    Show Family Friendly Only: Mostra Solo per famiglie
+    Hide Search Bar: Nascondi la barra di ricerca
+    Hide Uploader on Watch page: Nascondi l'autore del caricamento dalla Pagina di visualizzazione
+    Disable Channel Links: Disabilita i collegamenti del canale
   Experimental Settings:
     Replace HTTP Cache: Sostituisci la cache HTTP
     Experimental Settings: Sperimentale
@@ -637,7 +637,7 @@ Settings:
     Password Settings: Password
     Set Password To Prevent Access: Imposta una password per impedire l'accesso alle Impostazioni
     Remove Password: Rimuovi password
-  Sort Settings Sections (A-Z): Ordina sezioni impostazioni (A-Z)
+  Sort Settings Sections (A-Z): Ordina le sezioni delle Impostazioni (A-Z)
   Return to Settings Menu: Torna al menu Impostazioni
   Search Settings: Impostazioni di ricerca
   Settings found: 1 impostazione trovata | {count} impostazioni trovate
@@ -662,7 +662,7 @@ About:
   Chat on Matrix: Chatta su Matrix
   Mastodon: Mastodon
   Website: Sito web
-  Please check for duplicates before posting: Prima di pubblicare controlla se ci sono duplicati
+  Please check for duplicates before posting: Controlla se ci sono duplicati prima di pubblicare
   Source code: Codice sorgente
   Beta: Beta
   Discussions: Discussioni
@@ -700,9 +700,9 @@ Channel:
     Joined: Iscrizione
     Location: Posizione
     Links: Link
-  Added channel to your subscriptions: Il canale è stato aggiunto alle iscrizioni
+  Added channel to your subscriptions: Il canale è stato aggiunto alle tue iscrizioni
   Removed subscription from {count} other channel(s): È stata rimossa l'iscrizione dagli altri canali di {count}
-  Channel has been removed from your subscriptions: Il canale è stato rimosso dalle iscrizioni
+  Channel has been removed from your subscriptions: Il canale è stato rimosso dalle tue iscrizioni
   This channel does not exist: Questo canale non esiste
   This channel does not allow searching: Questo canale non consente la ricerca
   Channel Tabs: Schede canale
@@ -711,7 +711,7 @@ Channel:
     This channel currently does not have any posts: Questo canale attualmente non ha alcun post
     votes: '{votes} voti'
     Reveal Answers: Rivela le risposte
-    Hide Answers: Nascondi risposte
+    Hide Answers: Nascondi le risposte
     Video hidden by FreeTube: Video nascosto da FreeTube
     Viewing Posts Only Supported By Invidious: La visualizzazione dei post è supportata solo da Invidious. Vai alla scheda comunità di un canale per visualizzare i contenuti senza Invidious.
     View Full Post: Visualizza il post completo
@@ -767,7 +767,7 @@ Video:
   Shuffle Playlist: Riproduzione playlist casuale
   Loop Playlist: Riproduzione continua playlist
   Autoplay: Riproduzione automatica
-  Starting soon, please refresh the page to check again: La riproduzione partirà tra breve, per ricontrollare aggiorna la pagina
+  Starting soon, please refresh the page to check again: La riproduzione partirà tra breve, aggiorna la pagina per ricontrollare
   Copy Invidious Channel Link: Copia link canale Invidious
   Open Channel in Invidious: Apri il canale con Invidious
   Copy YouTube Channel Link: Copia link canale YouTube
@@ -802,10 +802,10 @@ Video:
     filler: Riempitivo
   Premieres: Première
   Scroll to Bottom: Scorri fino in fondo
-  Show Super Chat Comment: Visualizza commento super chat
+  Show Super Chat Comment: Mostra commento Super Chat
   Upcoming: In arrivo
-  'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': Per questo video non è disponibile la chat live. Potrebbe essere stata disattivata dall'autore del caricamento.
-  Unhide Channel: Visualizza canale
+  'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': La chat dal vivo non è disponibile per questo video. Potrebbe essere stata disattivata dall'autore del caricamento.
+  Unhide Channel: Mostra canale
   Hide Channel: Nascondi canale
   More Options: Più opzioni
   Player:
@@ -813,7 +813,7 @@ Video:
     Audio Tracks: Tracce audio
     Theatre Mode: Modalità teatro
     Exit Theatre Mode: Esci dalla Modalità teatro
-    Show Stats: Visualizza statistiche
+    Show Stats: Mostra statistiche
     Stats:
       Media Formats: 'Formati multimediali: {formats}'
       Resolution: 'Risoluzione: {width}×{height}{''@''}{frameRate}'
@@ -831,7 +831,7 @@ Video:
     Hide Stats: Nascondi statistiche
     Full Window: Finestra intera
     Exit Full Window: Esci da Finestra intera
-    Take Screenshot: Acquisisci schermata
+    Take Screenshot: Acquisisci screenshot
     You appear to be offline: Sembra che tu sia offline.
     Playback will resume automatically when your connection comes back: La riproduzione riprenderà automaticamente quando verrà ripristinata la connessione.
     Skipped segment: Segmento {segmentCategory} saltato
@@ -842,8 +842,8 @@ Video:
   MembersOnly: I video riservati agli abbonati non possono essere guardati con FreeTube, poiché richiedono l'accesso a Google e l'iscrizione a pagamento al canale dell'utente che li ha caricati.
   AgeRestricted: I video con limiti di età non possono essere guardati con FreeTube poiché richiedono l'accesso a Google e l'utilizzo di un account YouTube con età verificata.
   DeArrow:
-    Show Original Details: Visualizza dettagli originali
-    Show Modified Details: Visualizza dettagli modificati
+    Show Original Details: Mostra dettagli originali
+    Show Modified Details: Mostra dettagli modificati
   DRMProtected: I video protetti da DRM non possono essere riprodotti in FreeTube, poiché richiedono componenti proprietari e closed source. Se vuoi guardare questo video, guardalo sul sito Web ufficiale di YouTube in un browser Web abilitato DRM.
 #& Playlists
   Watched Progress Saved: Progresso guardato salvato
@@ -884,8 +884,8 @@ Playlist:
     VideoTitleAscending: Titolo (A-Z)
     VideoDurationAscending: Durata (più breve)
     VideoDurationDescending: Durata (più lunga)
-    PublishedNewest: Data pubblicazione (più recente)
-    PublishedOldest: Data pubblicazione (più vecchia)
+    PublishedNewest: Data di pubblicazione (più recente)
+    PublishedOldest: Data di pubblicazione (più vecchia)
   Unavailable videos are hidden: I video non disponibili sono nascosti
 Change Format:
   Change Media Formats: 'Cambia formato video'
@@ -916,26 +916,26 @@ Mini Player: 'Mini visualizzatore'
 Comments:
   Comments: 'Commenti'
   Click to View Comments: 'Fai clic per vedere i commenti'
-  Hide Comments: 'Nascondi commenti'
+  Hide Comments: 'Nascondi i commenti'
   # Context: View 10 Replies, View 1 Reply
   There are no comments available for this video: 'Non ci sono commenti disponibili per questo video'
   Load More Comments: 'Carica più commenti'
   There are no more comments for this video: Non ci sono più commenti per questo video
   Top comments: Commenti migliori
   Newest first: I più nuovi
-  Show More Replies: Visualizza altre risposte
+  Show More Replies: Mostra altre risposte
   Pinned by: Messo in primo piano da
   Member: Membro
   Hearted: Di cuore
   View {replyCount} replies: Visualizza 1 risposta | Visualizza {replyCount} risposte
   Subscribed: Iscritto
   There are no comments available for this post: Non ci sono commenti disponibili per questo post
-  Hide Replies: Nascondi risposta | Nascondi risposte
+  Hide Replies: Nascondi la risposta | Nascondi le risposte
   View 1 reply from {channelName}: Visualizza 1 risposta da {channelName}
   View {replyCount} replies from {channelName} and others: Visualizza {replyCount} risposte da {channelName} e altri
   Loading replies: Caricamento risposte...
   Comments are turned off: I commenti sono disabilitati
-  Show Replies: Visualizza risposte
+  Show Replies: Mostra le risposte
 Up Next: 'Prossimi video'
 
 # Toast Messages
@@ -949,18 +949,18 @@ Shuffle is now disabled: 'La riproduzione casuale è disabilitata'
 Shuffle is now enabled: 'La riproduzione casuale è abilitata'
 Playing Next Video: 'Riproduzione del video successivo'
 Playing Previous Video: 'Riproduzione del video precedente'
-Canceled next video autoplay: 'Riproduzione automatica video successivo annullata'
+Canceled next video autoplay: 'Riproduzione automatica del video successivo annullata'
 'The playlist has ended. Enable loop to continue playing': 'La playlist è terminata. Abilita la riproduzione a ciclo continuo per continuare la riproduzione'
 
 Yes: 'Sì'
 No: 'No'
 Version {versionNumber} is now available!  Click for more details: La versione {versionNumber} è ora disponibile! Fai clic per maggiori dettagli
-Download From Site: 'Download dal sito'
+Download From Site: 'Scarica dal sito'
 The playlist has been reversed: La playlist è stata invertita
 Profile:
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: Sei sicuro di voler eliminare i canali selezionati? L'operazione non eliminerà i canali da nessun altro profilo.
   ? This is your primary profile.  Are you sure you want to delete the selected channels?  The same channels will be deleted in any profile they are found in.
-  : Questo è il profilo primario. Vuoi eliminare i canali selezionati? Gli stessi canali saranno eliminati da ogni profilo in cui sono presenti.
+  : Questo è il tuo profilo primario. Sei sicuro di voler eliminare i canali selezionati? Gli stessi canali saranno eliminati da ogni profilo in cui sono presenti.
   No channel(s) have been selected: Nessun canale è stato selezionato
   Add Selected To Profile: Aggiungi i selezionati al profilo
   Delete Selected: Elimina i selezionati
@@ -969,9 +969,9 @@ Profile:
   '{number} selected': '{number} selezionato'
   Other Channels: Altri canali
   Subscription List: Elenco iscrizioni
-  '{profile} is now the active profile': '{profile} è diventato il profilo attivo'
-  Your default profile has been changed to your primary profile: Il profilo predefinito è stato cambiato in profilo primario
-  Removed {profile} from your profiles: Hai rimosso {profile} dai profili
+  '{profile} is now the active profile': '{profile} è diventato il tuo profilo attivo'
+  Your default profile has been changed to your primary profile: Il tuo profilo predefinito è stato cambiato in profilo primario
+  Removed {profile} from your profiles: Hai rimosso {profile} dai tuoi profili
   Your default profile has been set to {profile}: '{profile} è stato impostato come profilo predefinito'
   Profile has been updated: Il profilo è stato aggiornato
   Profile has been created: Il profilo è stato creato
@@ -1008,7 +1008,7 @@ Tooltips:
     Skip by Scrolling Over Video Player: Usa la rotella di scorrimento per saltare il video, in stile MPV.
   Subscription Settings:
     Fetch Feeds from RSS: Se abilitato, FreeTube userà gli RSS invece del metodo standard per leggere le iscrizioni. Gli RSS sono più veloci e impediscono il blocco dell'IP, ma non forniscono determinate informazioni come la durata del video, lo stato dal vivo o i post
-    Fetch Automatically: Se abilitato, FreeTube recupererà automaticamente il feed delle iscrizioni all'avvio e quando viene aperta una nuova finestra.
+    Fetch Automatically: Se abilitato, FreeTube recupererà automaticamente il feed delle tue iscrizioni all'avvio e quando viene aperta una nuova finestra.
   General Settings:
     Invidious Instance: L'istanza di Invidious a cui FreeTube si connetterà per le chiamate API. Le modifiche a questa impostazione si applicano solo alla finestra corrente, a meno che non si imposti questa istanza come predefinita.
     Thumbnail Preference: Tutte le miniature su FreeTube verranno sostituite con un fotogramma del video, sfocato o nascosto al posto della miniatura predefinita.
@@ -1030,7 +1030,7 @@ Tooltips:
   Distraction Free Settings:
     Hide Channels: Inserisci l'ID di un canale per impedire che tutti i video, le playlist e il canale stesso vengano visualizzati nelle ricerche, tendenze, più popolari e consigliati. Il nome del canale inserito deve avere una corrispondenza completa e fa distinzione tra maiuscole e minuscole.
     Hide Subscriptions Live: Questa impostazione è sovrascritta dall'impostazione "{appWideSetting}" a livello di app, nella sezione "{subsection}" di "{settingsSection}"
-    Hide Videos, Playlists and Channels Containing Text: Per nascondere tutti i video e le playlist i cui titoli originali la contengono in tutto FreeTube inserisci una parola, un frammento di parola o una frase (senza distinzione tra maiuscole e minuscole) , escludendo solo 'Cronologia', 'Playlist' e i video all'interno delle playlist.
+    Hide Videos, Playlists and Channels Containing Text: Inserisci una parola, un frammento di parola o una frase (senza distinzione tra maiuscole e minuscole) per nascondere tutti i video, le playlist e i canali i cui titoli originali la contengono in tutto FreeTube, escludendo solo Cronologia, Le tue playlist e i video all'interno delle playlist.
     Hide Videos on Watch: Nasconde i video guardati dalle schede Video, Video brevi e Dal vivo nelle pagine Iscrizioni e Canali. Questo non influisce sulla scheda Pagina iniziale nelle pagine Canali
   SponsorBlock Settings:
     UseDeArrowTitles: Sostituisci i titoli dei video coi titoli inviati dagli utenti di DeArrow.
@@ -1048,15 +1048,15 @@ Search Bar:
   Search: Ricerca
 External link opening has been disabled in the general settings: L'apertura dei link esterni è stata disabilitata nelle Impostazioni generali
 Are you sure you want to open this link?: Sei sicuro di voler aprire questo link?
-Screenshot Success: Schermata salvata
-Screenshot Error: Cattura schermata non riuscita. {error}
+Screenshot Success: Screenshot salvato
+Screenshot Error: Screenshot non riuscito. {error}
 New Window: Nuova finestra
 Channels:
   Title: Elenco canali
   Channels: Canali
   Search bar placeholder: Ricerca canali
   Count: '{number} canali trovati.'
-  Empty: L'elenco canali è attualmente vuoto.
+  Empty: L'elenco dei tuoi canali è attualmente vuoto.
   Unsubscribe Prompt: Sei sicuro di voler annullare l'iscrizione a "{channelName}"?
 Clipboard:
   Cannot access clipboard without a secure connection: Impossibile accedere agli appunti senza una connessione sicura
@@ -1115,7 +1115,7 @@ Right-click or hold to see history: Fai clic con il tasto destro o tieni premuto
 Autoplay Interruption Timer: Riproduzione automatica annullata a causa di {autoplayInterruptionIntervalHours} ore di inattività
 Description:
   Expand Description: '...di più'
-  Collapse Description: Visualizza meno
+  Collapse Description: Mostra meno
 KeyboardShortcutPrompt:
   Focus Secondary Search: Focus sulla barra di ricerca secondaria (se presente)
   Navigate to History: Vai alla pagina Cronologia
@@ -1130,10 +1130,10 @@ KeyboardShortcutPrompt:
     App:
       Situational: 'App: Situazionali'
       General: 'App: Generale'
-  Show Keyboard Shortcuts: Visualizza scorciatoie tastiera
+  Show Keyboard Shortcuts: Mostra le scorciatoie da tastiera
   History Backward: Torna indietro di una pagina
   History Forward: Vai avanti di una pagina
-  Stats: Visualizza statistiche video
+  Stats: Mostra le statistiche video
   Fullscreen: Attiva/disattiva schermo intero
   Picture in Picture: Attiva/disattiva la modalità Picture-in-Picture
   Play: Attiva/disattiva riproduzione/pausa
@@ -1156,7 +1156,7 @@ KeyboardShortcutPrompt:
   Focus Search: Focus sulla barra di ricerca
   Captions: Attiva/disattiva le didascalie
   Mute: Attiva/disattiva audio
-  Take Screenshot: Cattura una schermata
+  Take Screenshot: Fai uno screenshot
   Minimize Window: Riduci a icona la finestra
   Close Window: Chiudi la finestra
   Next Chapter: Prossimo capitolo
@@ -1170,7 +1170,7 @@ KeyboardShortcutPrompt:
 shortcutLabelSeparator: ｜
 Expand side navigation: Espandi la navigazione laterale
 Compact side navigation: Compatta la navigazione laterale
-Screenshot Clipboard Success: Schermata salvata negli appunti
-Screenshot Clipboard Error: Impossibile copiare la schermata negli appunti
+Screenshot Clipboard Success: Screenshot salvato negli appunti
+Screenshot Clipboard Error: Impossibile copiare lo screenshot negli appunti
 SponsorBlock Disabled on Channel: SponsorBlock disabilitato su {channel}
 SponsorBlock Enabled on Channel: SponsorBlock abilitato su {channel}
