@@ -1,11 +1,146 @@
-import { onBeforeUnmount, ref } from 'vue'
+import { onBeforeUnmount, ref, shallowRef } from 'vue'
 
-import { usePlaylistReorder } from './usePlaylistReorder'
+// reorder state
+/**
+ * @template T
+ * @param {import('vue').Ref<T[]>} items
+ */
+export function usePlaylistReorder(items) {
+  const draggedItem = shallowRef(null)
+  const draggedIndex = shallowRef(-1)
+  let originalOrder = null
+  let previewOrder = null
 
-import { translateBounds, boundsOverlap, getVerticalScrollSpeed, hasCrossedVerticalMidpoint } from '../helpers/dragGeometry'
+  /** @param {T} item */
+  function startReorder(item) {
+    originalOrder = items.value
+    draggedIndex.value = originalOrder.indexOf(item)
+    draggedItem.value = item
+  }
 
-const DRAG_SCROLL = { intervalMs: 25, edgeRatio: 0.2, viewportEdgeSize: 16, slowSpeed: 120, fastSpeed: 1480 }
+  /** @param {number} targetIndex */
+  function previewReorder(targetIndex) {
+    const reordered = items.value.slice()
+    reordered.splice(targetIndex, 0, reordered.splice(draggedIndex.value, 1)[0])
+    draggedIndex.value = targetIndex
+    previewOrder = reordered
+    items.value = reordered
+  }
 
+  function finishReorder(saveUnchanged = false) {
+    if (!originalOrder) { return null }
+
+    const order = previewOrder
+    const changed = originalOrder[draggedIndex.value] !== draggedItem.value
+    resetReorder()
+    return saveUnchanged || changed ? order : null
+  }
+
+  function cancelReorder() {
+    if (!originalOrder) { return }
+
+    items.value = originalOrder
+    resetReorder()
+  }
+
+  function resetReorder() {
+    originalOrder = null
+    previewOrder = null
+    draggedIndex.value = -1
+    draggedItem.value = null
+  }
+
+  return { draggedItem, draggedIndex, startReorder, previewReorder, finishReorder, cancelReorder }
+}
+
+// autoscroll
+export const DRAG_SCROLL = { intervalMs: 25, edgeRatio: 0.2, viewportEdgeSize: 16, slowSpeed: 120, fastSpeed: 1480 }
+
+/** @param {(offset: number) => void} scroll */
+export function useDragScroll(scroll) {
+  let speed = 0
+  let interval = null
+
+  /** @param {number} nextSpeed */
+  function setSpeed(nextSpeed) {
+    speed = nextSpeed
+
+    if (!speed) {
+      clearInterval(interval)
+      interval = null
+    } else if (interval === null) {
+      interval = setInterval(() => scroll(speed * DRAG_SCROLL.intervalMs / 1000), DRAG_SCROLL.intervalMs)
+    }
+  }
+
+  onBeforeUnmount(() => setSpeed(0))
+
+  return setSpeed
+}
+
+// geometry
+/**
+ * @typedef {{ top: number, bottom: number }} VerticalBounds
+ * @typedef {VerticalBounds & { left: number, right: number }} Bounds
+ */
+
+/**
+ * @param {Bounds} bounds
+ * @param {number} x
+ * @param {number} y
+ * @returns {Bounds}
+ */
+function translateBounds(bounds, x, y) {
+  return { left: bounds.left + x, right: bounds.right + x, top: bounds.top + y, bottom: bounds.bottom + y }
+}
+
+/**
+ * @param {Bounds} first
+ * @param {Bounds} second
+ * @returns {boolean}
+ */
+function boundsOverlap(first, second) {
+  return first.left < second.right && first.right > second.left &&
+    first.top < second.bottom && first.bottom > second.top
+}
+
+/**
+ * @param {VerticalBounds} dragged
+ * @param {VerticalBounds} container
+ * @param {number} pointerY
+ * @param {number} viewportHeight
+ * @param {{ edgeRatio: number, fastEdgeRatio?: number, viewportEdgeSize: number, slowSpeed: number, fastSpeed: number }} options
+ * @returns {number}
+ */
+export function getVerticalScrollSpeed(dragged, container, pointerY, viewportHeight, { edgeRatio, fastEdgeRatio = 0, viewportEdgeSize, slowSpeed, fastSpeed }) {
+  const topGap = dragged.top - container.top
+  const bottomGap = container.bottom - dragged.bottom
+  const height = container.bottom - container.top
+  const edgeZone = height * edgeRatio
+
+  if (Math.min(topGap, bottomGap) >= edgeZone) { return 0 }
+
+  const midpoint = (dragged.top + dragged.bottom) / 2
+  const fastEdgeZone = height * fastEdgeRatio
+  if (topGap < bottomGap) {
+    return midpoint <= container.top + fastEdgeZone || pointerY <= viewportEdgeSize ? -fastSpeed : -slowSpeed
+  }
+
+  return midpoint >= container.bottom - fastEdgeZone || pointerY >= viewportHeight - viewportEdgeSize ? fastSpeed : slowSpeed
+}
+
+/**
+ * @param {VerticalBounds} dragged
+ * @param {VerticalBounds} target
+ * @param {1 | -1} direction
+ * @returns {boolean}
+ */
+function hasCrossedVerticalMidpoint(dragged, target, direction) {
+  const midpoint = (target.top + target.bottom) / 2
+  return direction > 0 ? dragged.bottom >= midpoint : dragged.top <= midpoint
+}
+
+// Watch sidebar drag handling
 /**
  * @template {{ playlistItemId: string }} T
  * @param {object} options
@@ -33,7 +168,7 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
   let dragPointerY = 0
   let dragPointerInViewport = false
   let dragScrollSpeed = 0
-  let dragScrollInterval = null
+  const setDragScrollSpeed = useDragScroll(scrollDuringDrag)
   let previousScrollHeight = null
 
   function startDrag(event, item, thumbnailBounds) {
@@ -101,11 +236,7 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
 
     if (dragScrollSpeed !== -DRAG_SCROLL.fastSpeed) { previousScrollHeight = null }
 
-    if (!dragScrollSpeed) {
-      stopDragScroll()
-    } else if (dragScrollInterval === null) {
-      dragScrollInterval = setInterval(scrollDuringDrag, DRAG_SCROLL.intervalMs)
-    }
+    setDragScrollSpeed(dragScrollSpeed)
 
     if (Math.abs(dragScrollSpeed) > DRAG_SCROLL.slowSpeed) { return }
 
@@ -123,9 +254,8 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
     }
   }
 
-  function scrollDuringDrag() {
+  function scrollDuringDrag(offset) {
     const list = listRef.value
-    let offset = dragScrollSpeed * DRAG_SCROLL.intervalMs / 1000
     if (dragScrollSpeed === -DRAG_SCROLL.fastSpeed) {
       // compensate for rows expanding above the viewport as they load
       const scrollHeight = list.scrollHeight
@@ -146,8 +276,7 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
   }
 
   function stopDragScroll() {
-    clearInterval(dragScrollInterval)
-    dragScrollInterval = null
+    setDragScrollSpeed(0)
     dragScrollSpeed = 0
     previousScrollHeight = null
   }

@@ -219,7 +219,7 @@ import FtCard from '../ft-card/ft-card.vue'
 import FtListVideoNumbered from '../FtListVideoNumbered/FtListVideoNumbered.vue'
 
 import store from '../../store/index'
-import { usePlaylistDrag } from '../../composables/usePlaylistDrag'
+import { usePlaylistDrag } from '../../composables/playlistDrag'
 
 import { copyToClipboard, deepCopy, showToast, extractNumberFromString } from '../../helpers/utils'
 import {

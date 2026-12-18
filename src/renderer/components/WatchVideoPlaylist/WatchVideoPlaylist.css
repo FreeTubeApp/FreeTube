@@ -206,12 +206,12 @@
 
 .playlistItemsWrapper.isDragging {
   overflow-anchor: none;
-  overflow-y: hidden;
+  overflow-block: hidden;
   scrollbar-gutter: stable;
 }
 
 :global(html:has(.playlistItemsWrapper.isDragging)) {
-  overflow-y: hidden;
+  overflow-block: hidden;
   scrollbar-gutter: stable;
 }
 

@@ -3,6 +3,7 @@
     :class="{
       [listType]: true,
       playlistInEditMode,
+      draggingPlaylist: isVideoDragging,
       hasNoPlaylistDescription: !playlistDescription,
       oneOrFewer: shownVideoCount < 2
     }"
@@ -88,15 +89,12 @@
             :icon="sortOrderIcon"
             @change="updateUserPlaylistSortOrder"
           />
-          <AutoScrollWrapper
+          <div
             v-if="visiblePlaylistItems.length > 0"
-            :hot-zone-enabled="isSortOrderCustom && isVideoDragging"
-            :is-grid-mode="listType === 'grid'"
             @dragstart="startPlaylistDrag"
             @dragenter="previewPlaylistDrag"
             @dragover="acceptPlaylistDrag"
-            @drop="acceptPlaylistDrag"
-            @dragend="finishPlaylistDrag"
+            @drop="dropPlaylistDrag"
           >
             <FtElementList
               v-if="listType === 'grid'"
@@ -176,7 +174,7 @@
             >
               <FtLoader />
             </div>
-          </AutoScrollWrapper>
+          </div>
           <FtFlexBox
             v-else
           >
@@ -218,10 +216,9 @@ import FtButton from '../../components/FtButton/FtButton.vue'
 import FtElementList from '../../components/FtElementList/FtElementList.vue'
 import FtSelect from '../../components/FtSelect/FtSelect.vue'
 import FtAutoLoadNextPageWrapper from '../../components/FtAutoLoadNextPageWrapper.vue'
-import AutoScrollWrapper from '../../components/AutoScrollWrapper/AutoScrollWrapper.vue'
 
 import store from '../../store/index'
-import { usePlaylistReorder } from '../../composables/usePlaylistReorder'
+import { DRAG_SCROLL, getVerticalScrollSpeed, useDragScroll, usePlaylistReorder } from '../../composables/playlistDrag'
 
 import {
   extractLocalCacheablePlaylistContinuation,
@@ -934,6 +931,11 @@ function savePlaylistOrder(items) {
 }
 
 const draggablePlaylistRow = '.draggable[data-playlist-drag-index]'
+const pageDragScroll = { ...DRAG_SCROLL, fastEdgeRatio: DRAG_SCROLL.edgeRatio / 2, viewportEdgeSize: 0 }
+const setPageScrollSpeed = useDragScroll(offset => window.scrollBy(0, offset))
+let headerBottom = 0
+let isFastScrolling = false
+let reorderOnDrop = false
 
 function startPlaylistDrag(event) {
   if (!event.target.matches(draggablePlaylistRow)) { return }
@@ -941,12 +943,52 @@ function startPlaylistDrag(event) {
   event.dataTransfer.effectAllowed = 'move'
   event.dataTransfer.setData('text/plain', '_')
   startReorder(visiblePlaylistItems.value[Number(event.target.dataset.playlistDragIndex)])
+  headerBottom = document.querySelector('.topNav')?.getBoundingClientRect().bottom ?? 0
+  document.addEventListener('dragenter', updatePageDragScroll, true)
+  document.addEventListener('dragover', updatePageDragScroll, true)
+  document.addEventListener('dragleave', pausePageDragScroll, true)
+  document.addEventListener('dragend', finishPlaylistDrag)
 }
 
-const previewPlaylistReorder = throttle(previewReorder, 100)
+function updatePageDragScroll(event) {
+  const pointerY = event.clientY
+  const viewportHeight = window.innerHeight
+  const speed = getVerticalScrollSpeed(
+    { top: pointerY, bottom: pointerY },
+    { top: headerBottom, bottom: viewportHeight },
+    pointerY,
+    viewportHeight,
+    pageDragScroll
+  )
+  isFastScrolling = Math.abs(speed) === DRAG_SCROLL.fastSpeed
+  reorderOnDrop ||= isFastScrolling
+  setPageScrollSpeed(speed)
+}
+
+function pausePageDragScroll(event) {
+  if (event.relatedTarget) { return }
+
+  isFastScrolling = false
+  setPageScrollSpeed(0)
+}
+
+function stopPageDragScroll() {
+  isFastScrolling = false
+  reorderOnDrop = false
+  setPageScrollSpeed(0)
+  document.removeEventListener('dragenter', updatePageDragScroll, true)
+  document.removeEventListener('dragover', updatePageDragScroll, true)
+  document.removeEventListener('dragleave', pausePageDragScroll, true)
+  document.removeEventListener('dragend', finishPlaylistDrag)
+}
+
+const previewPlaylistReorder = throttle(index => {
+  previewReorder(index)
+  reorderOnDrop = false
+}, 100)
 
 function previewPlaylistDrag(event) {
-  if (!isVideoDragging.value) { return }
+  if (!isVideoDragging.value || isFastScrolling) { return }
 
   const row = event.target.closest(draggablePlaylistRow)
   if (!row) { return }
@@ -959,7 +1001,20 @@ function acceptPlaylistDrag(event) {
   if (event.target.closest(draggablePlaylistRow)) { event.preventDefault() }
 }
 
+function dropPlaylistDrag(event) {
+  const row = event.target.closest(draggablePlaylistRow)
+  if (!row) { return }
+
+  event.preventDefault()
+
+  if (isVideoDragging.value && reorderOnDrop) {
+    const index = Number(row.dataset.playlistDragIndex)
+    if (index !== draggedIndex.value) { previewReorder(index) }
+  }
+}
+
 function finishPlaylistDrag() {
+  stopPageDragScroll()
   const order = finishReorder(true)
   if (order) { savePlaylistOrder(order) }
   tempShownPlaylistItems.value = null
@@ -1100,6 +1155,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  stopPageDragScroll()
   window.removeEventListener('resize', handleResize)
 })
 
