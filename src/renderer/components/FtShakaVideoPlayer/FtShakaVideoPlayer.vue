@@ -165,6 +165,7 @@ import {
   throttle,
   removeFromArrayIfExists,
   copyToClipboard,
+  debounce,
 } from '../../helpers/utils.js'
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser.js'
 import { setupSabrScheme } from '../../helpers/player/SabrSchemePlugin.js'
@@ -1195,27 +1196,16 @@ function handleCanPlay() {
   }
 }
 
+const debounceUpdateAudioState = debounce((audioState) => store.dispatch('updateAudioState', audioState), 200)
+
 function updateVolume() {
   const video_ = video.value
-  // https://docs.videojs.com/html5#volume
-  if (sessionStorage.getItem('muted') === 'false' && video_.volume === 0) {
-    // If video is muted by dragging volume slider, it doesn't change 'muted' in sessionStorage to true
-    // hence compare it with 'false' and set volume to defaultVolume.
-    const volume = parseFloat(sessionStorage.getItem('defaultVolume'))
-    const muted = true
-    sessionStorage.setItem('volume', volume.toString())
-    sessionStorage.setItem('muted', String(muted))
-  } else {
-    // If volume isn't muted by dragging the slider, muted and volume values are carried over to next video.
-    const volume = video_.volume
-    const muted = video_.muted
-    sessionStorage.setItem('volume', volume.toString())
-    sessionStorage.setItem('muted', String(muted))
-  }
 
   if (showStats.value) {
     stats.volume = (video_.volume * 100).toFixed(1)
   }
+
+  debounceUpdateAudioState({ volume: video_.volume, muted: video_.muted })
 }
 
 function handleTimeupdate() {
@@ -2711,17 +2701,9 @@ const initLoadWaitTimeToastAC = new AbortController()
 onMounted(async () => {
   const videoElement = video.value
 
-  const volume = sessionStorage.getItem('volume')
-  if (volume !== null) {
-    videoElement.volume = parseFloat(volume)
-  }
-
-  const muted = sessionStorage.getItem('muted')
-  if (muted !== null) {
-    // as sessionStorage stores string values which are truthy by default so we must check with 'true'
-    // otherwise 'false' will be returned as true as well
-    videoElement.muted = (muted === 'true')
-  }
+  const audioState = store.getters.getAudioState
+  videoElement.volume = audioState.volume
+  videoElement.muted = audioState.muted
 
   const localPlayer = new shaka.Player()
 

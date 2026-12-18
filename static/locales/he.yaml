@@ -377,7 +377,6 @@ Settings:
     Proxy Videos Through Invidious: 'שימוש במתווך (פרוקסי) לניגון סרטונים דרך Invidious'
     Autoplay Playlists: 'הפעלה אוטומטית של סרטוני פלייליסט'
     Enable Theatre Mode by Default: 'הפעלת מצב קולנוע כברירת מחדל'
-    Default Volume: 'ברירת המחדל לעוצמת השמע'
     Default Playback Rate: 'ברירת המחדל למהירות הצפייה'
     Default Media Format:
       Dash Formats: 'תצורות DASH'

@@ -57,6 +57,15 @@ class Settings {
       await db.settings.removeAsync({ _id: 'screenshotAskPath' })
     }
 
+    // In FreeTube 0.26.1 and earlier, "Default Volume" was a slider in Player Settings.
+    // Volume changes made in the player are now persistent.
+    // This one-time migration preserves users' existing "Default Volume" setting.
+    const defaultVolume = await db.settings.findOneAsync({ _id: 'defaultVolume' })
+    if (defaultVolume) {
+      await this.upsert('audioState', { volume: defaultVolume.value, muted: false })
+      await db.settings.removeAsync({ _id: 'defaultVolume' })
+    }
+
     return db.settings.findAsync({ _id: { $ne: 'bounds' } })
   }
 

@@ -356,7 +356,6 @@ Settings:
     Display Play Button In Video Player: 'نمایش دکمه پخش داخل پخش کننده ویدیو'
     Next Video Interval: 'تایمر شمارش معکوس پخش خودکار'
     Fast-Forward / Rewind Interval: 'بازه زمانی جلو / عقب رفتن سریع'
-    Default Volume: 'میزان صدای پیشفرض'
     Default Playback Rate: 'سرعت پخش پیشفرض'
     Default Media Format:
       Dash Formats: 'فرمت های DASH'

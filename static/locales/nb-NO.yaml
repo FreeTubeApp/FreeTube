@@ -380,7 +380,6 @@ Settings:
     Proxy Videos Through Invidious: 'Hent videoer gjennom Invidious-proxy'
     Autoplay Playlists: 'Spill av videoer i spillelister automatisk'
     Enable Theatre Mode by Default: 'Kinomodus som forvalg'
-    Default Volume: 'Standardvolum'
     Default Playback Rate: 'Standard avspillingshastighet'
     Default Media Format:
       Dash Formats: 'DASH-formater'
