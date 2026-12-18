@@ -235,7 +235,6 @@ Settings:
       Legacy Formats: '레거시'
       Audio Formats: '오디오'
     Default Quality:
-      Default Quality: '기본 해상도'
       Auto: '자동'
       144p: '144p'
       240p: '240p'

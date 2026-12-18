@@ -95,14 +95,6 @@
         @change="updateDefaultVideoFormat"
       />
       <FtSelect
-        :placeholder="t('Settings.Player Settings.Default Quality.Default Quality')"
-        :value="defaultQuality"
-        :select-names="qualityNames"
-        :select-values="QUALITY_VALUES"
-        :icon="['fas', 'photo-film']"
-        @change="updateDefaultQuality"
-      />
-      <FtSelect
         :placeholder="t('Settings.Player Settings.Video Playback Rate Interval')"
         :value="videoPlaybackRateIntervalString"
         :select-names="PLAYBACK_RATE_INTERVAL_VALUES"
@@ -472,41 +464,6 @@ const defaultVideoFormat = computed(() => store.getters.getDefaultVideoFormat)
  */
 function updateDefaultVideoFormat(value) {
   store.dispatch('updateDefaultVideoFormat', value)
-}
-
-// TODO: Revert when auto is fixed
-// const QUALITY_VALUES = ['2160', '1440', '1080', '720', '480', '360', '240', '144', 'auto']
-const QUALITY_VALUES = ['2160', '1440', '1080', '720', '480', '360', '240', '144']
-
-const qualityNames = computed(() => [
-  t('Settings.Player Settings.Default Quality.4k'),
-  t('Settings.Player Settings.Default Quality.1440p'),
-  t('Settings.Player Settings.Default Quality.1080p'),
-  t('Settings.Player Settings.Default Quality.720p'),
-  t('Settings.Player Settings.Default Quality.480p'),
-  t('Settings.Player Settings.Default Quality.360p'),
-  t('Settings.Player Settings.Default Quality.240p'),
-  t('Settings.Player Settings.Default Quality.144p'),
-
-  // TODO: Revert when auto is fixed
-  // t('Settings.Player Settings.Default Quality.Auto')
-])
-
-/** @type {import('vue').ComputedRef<'2160' | '1440' | '1080' | '720' | '480' | '360' | '240' | '144' | 'auto'>} */
-const defaultQuality = computed(() => {
-  const value = store.getters.getDefaultQuality
-
-  // TODO: Revert when auto is fixed (720 is the default setttings value)
-  if (value === 'auto') { return '720' }
-
-  return value
-})
-
-/**
- * @param {'2160' | '1440' | '1080' | '720' | '480' | '360' | '240' | '144' | 'auto'} value
- */
-function updateDefaultQuality(value) {
-  store.dispatch('updateDefaultQuality', value)
 }
 
 const PLAYBACK_RATE_INTERVAL_VALUES = ['0.1', '0.25', '0.5', '1']

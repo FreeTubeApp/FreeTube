@@ -2835,6 +2835,13 @@ onMounted(async () => {
   player?.addEventListener('ratechange', () => {
     emit('playback-rate-updated', player.getPlaybackRate())
   })
+
+  // subscribe after 'performFirstLoad' to skip the value sets by script
+  player?.addEventListener('variantchanged', (event) => {
+    if (event.newTrack?.height) {
+      store.dispatch('updateDefaultQuality', String(event.newTrack.height))
+    }
+  })
 })
 onUnmounted(() => {
   initLoadWaitTimeToastAC.abort()

@@ -303,7 +303,6 @@ Settings:
       Legacy Formats: 'Formatos antiguos'
       Audio Formats: 'Formatos de audio'
     Default Quality:
-      Default Quality: 'Calidad de video por defecto'
       Auto: 'Automática'
       144p: '144p'
       240p: '240p'
