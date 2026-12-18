@@ -97,7 +97,7 @@
     "lefthook": "^2.3.2",
     "mini-css-extract-plugin": "^2.10.2",
     "minimizer-webpack-plugin": "^5.14.1",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.35",
     "postcss-scss": "^4.0.9",
     "sass": "^1.108.2",
     "sass-loader": "^17.1.1",
