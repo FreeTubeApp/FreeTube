@@ -11,7 +11,7 @@
       draggedVideo: isVideoDragging && draggedVideo.videoId === data.videoId && draggedVideo.playlistItemId === data.playlistItemId,
     }"
     :draggable="rowDraggable"
-    v-on="props.wholeRowDraggable ? wholeRowDragEventHandlers : canBecomeDraggable ? draggableEventHandlers : emptyDragEventHandlers"
+    @dragstart="onRowDragStart"
   >
     <template
       v-if="visible"
@@ -73,8 +73,6 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed, ref, watch, useTemplateRef } from 'vue'
 import { ObserveVisibility as vObserveVisibility } from 'vue-observe-visibility'
-
-import { handleDragAndDrop } from '../../helpers/dragAndDrop'
 
 import FtListVideo from '../FtListVideo/FtListVideo.vue'
 
@@ -164,15 +162,12 @@ const props = defineProps({
 
 const emit = defineEmits([
   'dragstart',
-  'move-dragged-video',
   'move-video-down',
   'move-video-up',
   'move-video-to-the-top',
   'move-video-to-the-bottom',
   'pause-player',
   'remove-from-playlist',
-  'drag-video',
-  'drag-video-end'
 ])
 
 const visible = ref(props.initialVisibleState)
@@ -181,23 +176,6 @@ const video = useTemplateRef('video')
 const inUserPlaylist = props.playlistType === 'user'
 const canBecomeDraggable = computed(() => inUserPlaylist && props.isSortOrderCustom && (props.canMoveVideoUp || props.canMoveVideoDown))
 const rowDraggable = computed(() => canBecomeDraggable.value || props.wholeRowDraggable)
-const { dragVideo, moveDraggedVideo, afterDrag } = handleDragAndDrop(emit)
-const emptyDragEventHandlers = {}
-const wholeRowDragEventHandlers = {
-  dragstart: onRowDragStart
-}
-const draggableEventHandlers = {
-  dragstart: onDragVideo,
-  dragover: event => event.preventDefault(),
-  dragenter: () => {
-    if (props.isVideoDragging) {
-      moveDraggedVideo(videoData, props.draggedVideo)
-    }
-  },
-  dragend: afterDrag,
-  drop: event => event.preventDefault(),
-}
-
 let stopWatchingInitialVisibleState = null
 
 if (!props.initialVisibleState) {
@@ -263,21 +241,6 @@ function moveVideoToTheTop(videoId, playlistItemId) {
  */
 function moveVideoToTheBottom(videoId, playlistItemId) {
   emit('move-video-to-the-bottom', videoId, playlistItemId)
-}
-
-function onDragVideo(event) {
-  // Only allow dragging via the drag bar
-  if (!event.target.classList.contains('draggable')) { return }
-
-  dragVideo(event, videoData)
-}
-
-/** @import { VideoData } from '../../helpers/dragAndDrop' */
-
-/** @type {VideoData} */
-const videoData = {
-  videoId: props.data.videoId,
-  playlistItemId: props.playlistItemId,
 }
 
 /**

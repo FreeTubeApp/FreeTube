@@ -1,4 +1,6 @@
-import { onBeforeUnmount, ref, shallowRef } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
+
+import { usePlaylistReorder } from './usePlaylistReorder'
 
 import { translateBounds, boundsOverlap, getVerticalScrollSpeed, hasCrossedVerticalMidpoint } from '../helpers/dragGeometry'
 
@@ -23,13 +25,11 @@ const DRAG_SCROLL = { intervalMs: 25, edgeRatio: 0.2, viewportEdgeSize: 16, slow
  * }}
  */
 export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, canReorder, onMove, onDraggingChange }) {
-  const draggedItem = shallowRef(null)
+  const { draggedItem, draggedIndex, startReorder, previewReorder, finishReorder, cancelReorder } = usePlaylistReorder(items)
   const dragImageReady = ref(false)
   const dragOutside = ref(false)
   let thumbnailPointerOffsets = null
   let rowPointerOffsets = null
-  let orderBeforeDrag = null
-  let draggedIndex = -1
   let dragPointerY = 0
   let dragPointerInViewport = false
   let dragScrollSpeed = 0
@@ -46,13 +46,11 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
     const thumbnail = thumbnailBounds ?? bounds
     thumbnailPointerOffsets = translateBounds(thumbnail, -event.clientX, -event.clientY)
     rowPointerOffsets = translateBounds(bounds, -event.clientX, -event.clientY)
-    orderBeforeDrag = items.value
-    draggedIndex = items.value.indexOf(item)
     event.dataTransfer.effectAllowed = 'move'
     event.dataTransfer.setData('text/plain', item.playlistItemId)
     event.dataTransfer.setDragImage(event.currentTarget, -rowPointerOffsets.left, -rowPointerOffsets.top)
 
-    draggedItem.value = item
+    startReorder(item)
     dragPointerInViewport = true
     onDraggingChange(true)
 
@@ -70,16 +68,13 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
   }
 
   function moveDraggedItem(targetIndex, bounds, pointerY) {
-    const sourceIndex = draggedIndex
+    const sourceIndex = draggedIndex.value
     if (sourceIndex === targetIndex) { return }
 
     const draggedBounds = translateBounds(rowPointerOffsets, 0, pointerY)
     if (!hasCrossedVerticalMidpoint(draggedBounds, bounds, sourceIndex < targetIndex ? 1 : -1)) { return }
 
-    const reordered = items.value.slice()
-    reordered.splice(targetIndex, 0, reordered.splice(sourceIndex, 1)[0])
-    draggedIndex = targetIndex
-    items.value = reordered
+    previewReorder(targetIndex)
   }
 
   function updateDragScroll(event) {
@@ -123,7 +118,7 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
 
     const pointerOutsideHorizontally = event.clientX < bounds.left || event.clientX > bounds.right
     if (pointerOutsideHorizontally && !dragoverInsideList && !dragOutside.value) {
-      const source = list.children[draggedIndex].getBoundingClientRect()
+      const source = list.children[draggedIndex.value].getBoundingClientRect()
       previewAdjacentDrag(Math.sign(draggedBounds.top - source.top))
     }
   }
@@ -144,7 +139,7 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
   }
 
   function previewAdjacentDrag(direction) {
-    const targetIndex = draggedIndex + direction
+    const targetIndex = draggedIndex.value + direction
     if (targetIndex >= 0 && targetIndex < items.value.length) {
       moveDraggedItem(targetIndex, listRef.value.children[targetIndex].getBoundingClientRect(), dragPointerY)
     }
@@ -188,14 +183,12 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
   }
 
   function finishDrag() {
-    const reordered = items.value
-    const changed = orderBeforeDrag[draggedIndex] !== draggedItem.value
     const item = draggedItem.value
-    const position = draggedIndex + 1
-
+    const position = draggedIndex.value + 1
+    const reordered = finishReorder()
     endDrag()
 
-    if (changed) {
+    if (reordered) {
       onMove(reordered, item, position)
     }
   }
@@ -203,7 +196,7 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
   function cancelDrag() {
     if (!draggedItem.value) { return }
 
-    items.value = orderBeforeDrag
+    cancelReorder()
     endDrag()
   }
 
@@ -225,15 +218,13 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
     const panelBounds = getPanelBounds()
     const topGap = { top: Math.max(bounds.top - rowHeight, contentBounds.top), bottom: bounds.top }
     const bottomGap = { top: bounds.bottom, bottom: Math.min(bounds.bottom + rowHeight, panelBounds.bottom) }
-    const pointerInTopGap = draggedIndex === 0 && event.clientY < topGap.bottom && event.clientY >= topGap.top
-    const pointerInBottomGap = draggedIndex === items.value.length - 1 && event.clientY > bottomGap.top && event.clientY <= bottomGap.bottom
+    const pointerInTopGap = draggedIndex.value === 0 && event.clientY < topGap.bottom && event.clientY >= topGap.top
+    const pointerInBottomGap = draggedIndex.value === items.value.length - 1 && event.clientY > bottomGap.top && event.clientY <= bottomGap.bottom
 
     return pointerInTopGap || pointerInBottomGap
   }
 
   function endDrag() {
-    const wasDragging = !!draggedItem.value
-
     document.removeEventListener('drag', updateDragScroll, true)
     document.removeEventListener('dragenter', enterViewport, true)
     document.removeEventListener('dragleave', leaveViewport, true)
@@ -242,15 +233,12 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
     document.removeEventListener('dragend', cancelDrag, true)
     stopDragScroll()
 
-    orderBeforeDrag = null
-    draggedIndex = -1
-    draggedItem.value = null
     dragImageReady.value = false
     dragOutside.value = false
     thumbnailPointerOffsets = null
     rowPointerOffsets = null
 
-    if (wasDragging) { onDraggingChange(false) }
+    onDraggingChange(false)
   }
 
   onBeforeUnmount(cancelDrag)
