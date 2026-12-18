@@ -1396,6 +1396,14 @@ async function responseFilter(type, response, context) {
 
 // #region set quality
 
+function computeResolution(width, height) {
+  const isPortrait = height > width
+  const [primary, secondary] = isPortrait ? [width, height] : [height, width]
+  const aspectRatio = secondary / primary
+  const resolution = aspectRatio > 16 / 9 ? Math.round(secondary * 9 / 16) : primary
+  return resolution
+}
+
 /**
  * @param {number} quality
  * @param {number | undefined} audioBandwidth
@@ -1419,9 +1427,7 @@ function setDashQuality(quality, audioBandwidth, label) {
 
   let matches = variants.filter(variant => {
     const { width, height } = variant
-    const [primary, secondary] = isPortrait ? [width, height] : [height, width]
-    const aspectRatio = secondary / primary
-    const resolution = aspectRatio > 16 / 9 ? Math.round(secondary * 9 / 16) : primary
+    const resolution = computeResolution(width, height)
     return quality === resolution
   })
 
@@ -2838,8 +2844,15 @@ onMounted(async () => {
 
   // subscribe after 'performFirstLoad' to skip the value sets by script
   player?.addEventListener('variantchanged', (event) => {
-    if (event.newTrack?.height) {
-      store.dispatch('updateDefaultQuality', String(event.newTrack.height))
+    if (!event.newTrack) {
+      return
+    }
+
+    const width = event.newTrack.width
+    const height = event.newTrack.height
+    if (width && height) {
+      const resolution = computeResolution(width, height)
+      store.dispatch('updateDefaultQuality', String(resolution))
     }
   })
 })
