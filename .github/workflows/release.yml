@@ -30,8 +30,8 @@ jobs:
           - linux-arm64
           - win-x64
           - win-arm64
-          - osx-x64
-          - osx-arm64
+          # macOS builds share a runner due to GitHub macOS runner capacity constraints
+          - macos
         include:
         - runtime: linux-x64
           os: ubuntu-latest
@@ -41,10 +41,7 @@ jobs:
           os: ubuntu-latest
           appimage-arch: arm64
 
-        - runtime: osx-x64
-          os: macOS-latest
-
-        - runtime: osx-arm64
+        - runtime: macos
           os: macOS-latest
 
         - runtime: win-x64
@@ -353,66 +350,66 @@ jobs:
 
     - name: Upload Mac x64 .dmg Release
       uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 #v1.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-x64')
+      if: matrix.runtime == 'macos'
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         upload_url: https://uploads.github.com/repos/FreeTubeApp/FreeTube/releases/${{ inputs.releaseId }}/assets{?name,label}
         asset_name: freetube-${{ steps.getPackageInfo.outputs.version }}-beta-mac-x64.dmg
-        asset_path: build/freetube-${{ steps.getPackageInfo.outputs.version }}.dmg
+        asset_path: build/x64/freetube-${{ steps.getPackageInfo.outputs.version }}.dmg
         asset_content_type: application/x-apple-diskimage
 
     - name: Upload Mac x64 .zip Release
       uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 #v1.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-x64')
+      if: matrix.runtime == 'macos'
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         upload_url: https://uploads.github.com/repos/FreeTubeApp/FreeTube/releases/${{ inputs.releaseId }}/assets{?name,label}
         asset_name: freetube-${{ steps.getPackageInfo.outputs.version }}-beta-mac-x64.zip
-        asset_path: build/freetube-${{ steps.getPackageInfo.outputs.version }}-mac.zip
+        asset_path: build/x64/freetube-${{ steps.getPackageInfo.outputs.version }}-mac.zip
         asset_content_type: application/zip
 
     - name: Upload Mac x64 .7z Release
       uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 #v1.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-x64')
+      if: matrix.runtime == 'macos'
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         upload_url: https://uploads.github.com/repos/FreeTubeApp/FreeTube/releases/${{ inputs.releaseId }}/assets{?name,label}
         asset_name: freetube-${{ steps.getPackageInfo.outputs.version }}-beta-mac-x64.7z
-        asset_path: build/freetube-${{ steps.getPackageInfo.outputs.version }}-mac.7z
+        asset_path: build/x64/freetube-${{ steps.getPackageInfo.outputs.version }}-mac.7z
         asset_content_type: application/x-7z-compressed
 
     - name: Upload Mac arm64 .dmg Release
       uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 #v1.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-arm64')
+      if: matrix.runtime == 'macos'
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         upload_url: https://uploads.github.com/repos/FreeTubeApp/FreeTube/releases/${{ inputs.releaseId }}/assets{?name,label}
         asset_name: freetube-${{ steps.getPackageInfo.outputs.version }}-beta-mac-arm64.dmg
-        asset_path: build/freetube-${{ steps.getPackageInfo.outputs.version }}-arm64.dmg
+        asset_path: build/arm64/freetube-${{ steps.getPackageInfo.outputs.version }}-arm64.dmg
         asset_content_type: application/x-apple-diskimage
 
     - name: Upload Mac arm64 .zip Release
       uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 #v1.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-arm64')
+      if: matrix.runtime == 'macos'
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         upload_url: https://uploads.github.com/repos/FreeTubeApp/FreeTube/releases/${{ inputs.releaseId }}/assets{?name,label}
         asset_name: freetube-${{ steps.getPackageInfo.outputs.version }}-beta-mac-arm64.zip
-        asset_path: build/freetube-${{ steps.getPackageInfo.outputs.version }}-arm64-mac.zip
+        asset_path: build/arm64/freetube-${{ steps.getPackageInfo.outputs.version }}-arm64-mac.zip
         asset_content_type: application/x-apple-diskimage
 
     - name: Upload Mac arm64 .7z Release
       uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 #v1.0.2
-      if: startsWith(matrix.os, 'macos') && startsWith(matrix.runtime, 'osx-arm64')
+      if: matrix.runtime == 'macos'
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         upload_url: https://uploads.github.com/repos/FreeTubeApp/FreeTube/releases/${{ inputs.releaseId }}/assets{?name,label}
         asset_name: freetube-${{ steps.getPackageInfo.outputs.version }}-beta-mac-arm64.7z
-        asset_path: build/freetube-${{ steps.getPackageInfo.outputs.version }}-arm64-mac.7z
+        asset_path: build/arm64/freetube-${{ steps.getPackageInfo.outputs.version }}-arm64-mac.7z
         asset_content_type: application/x-7z-compressed

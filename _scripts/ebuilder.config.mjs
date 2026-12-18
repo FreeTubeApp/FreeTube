@@ -1,6 +1,6 @@
 import packageDetails from '../package.json' with { type: 'json' }
 
-/** @type {import('electron-builder').Configuration} */
+/** @satisfies {import('electron-builder').Configuration} */
 export default {
   appId: `io.freetubeapp.${packageDetails.name}`,
   copyright: 'Copyleft © 2020-2026',

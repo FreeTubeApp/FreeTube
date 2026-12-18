@@ -7,31 +7,57 @@ const args = process.argv
 let targets
 const platform = process.platform
 
-if (platform === 'darwin') {
-  let arch = Arch.x64
+/** @type {Set<Arch>} */
+const archSet = new Set()
 
-  if (args[2] === 'arm64') {
-    arch = Arch.arm64
+for (let i = 2; i < args.length; i++) {
+  switch (args[i]) {
+    case 'x64':
+      archSet.add(Arch.x64)
+      break
+    case 'arm64':
+      archSet.add(Arch.arm64)
+      break
+    default:
+      console.error(`Unsupported arch "${args[i]}". Supported: "x64", "arm64"`)
+      process.exit(1)
   }
-
-  targets = Platform.MAC.createTarget(['DMG', 'zip', '7z'], arch)
-} else if (platform === 'win32') {
-  let arch = Arch.x64
-
-  if (args[2] === 'arm64') {
-    arch = Arch.arm64
-  }
-
-  targets = Platform.WINDOWS.createTarget(['nsis', 'zip', '7z', 'portable'], arch)
-} else if (platform === 'linux') {
-  let arch = Arch.x64
-
-  if (args[2] === 'arm64') {
-    arch = Arch.arm64
-  }
-
-  targets = Platform.LINUX.createTarget(['deb', 'zip', '7z', 'rpm', 'AppImage', 'pacman'], arch)
 }
 
-const output = await build({ targets, config, publish: 'never' })
-console.log(output)
+if (archSet.size === 0) {
+  console.error('At least one arch needs to be passed. Supported: "x64", "arm64"')
+  process.exit(1)
+}
+
+// technically electron-builder supports passing multiple archs to createTarget
+// but in my testing that was slower in CI than creating multiple targets and calling build twice.
+for (const arch of archSet) {
+  if (platform === 'darwin') {
+    targets = Platform.MAC.createTarget(['DMG', 'zip', '7z'], arch)
+  } else if (platform === 'win32') {
+    targets = Platform.WINDOWS.createTarget(['nsis', 'zip', '7z', 'portable'], arch)
+  } else if (platform === 'linux') {
+    targets = Platform.LINUX.createTarget(['deb', 'zip', '7z', 'rpm', 'AppImage', 'pacman'], arch)
+  }
+
+  const archName = Arch[arch]
+
+  let archSpecificConfig = config
+
+  if (archSet.size > 1) {
+    console.log(`Building arch: ${archName}`)
+
+    // electron-builder modifies the config object so we have to clone it
+    // beforeBuild is a function so cannot be cloned with structuredClone
+
+    const { beforeBuild, ...clonableConfig } = config
+
+    archSpecificConfig = structuredClone(clonableConfig)
+
+    archSpecificConfig.beforeBuild = beforeBuild
+    archSpecificConfig.directories.output = `./build/${archName}/`
+  }
+
+  const output = await build({ targets, config: archSpecificConfig, publish: 'never' })
+  console.log(output)
+}
