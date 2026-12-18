@@ -5,8 +5,8 @@
     :class="{
       hideOutlines: outlinesHidden,
       isLocaleRightToLeft: isLocaleRightToLeft,
-      isSideNavOpen: isSideNavOpen,
-      hideLabelsSideBar: hideLabelsSideBar && !isSideNavOpen
+      isSideNavOpen: expandSideBar,
+      hideLabelsSideBar: hideLabelsSideBar && !expandSideBar
     }"
   >
     <TopNav
@@ -143,7 +143,7 @@ const backendPreference = computed(() => store.getters.getBackendPreference)
 const backendFallback = computed(() => store.getters.getBackendFallback)
 
 /** @type {import('vue').ComputedRef<boolean>} */
-const isSideNavOpen = computed(() => store.getters.getIsSideNavOpen)
+const expandSideBar = computed(() => store.getters.getExpandSideBar)
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideLabelsSideBar = computed(() => store.getters.getHideLabelsSideBar)

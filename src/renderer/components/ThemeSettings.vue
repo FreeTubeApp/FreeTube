@@ -219,11 +219,6 @@ function updateSecColor(value) {
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
-const isSideNavOpen = computed(() => {
-  return store.getters.getIsSideNavOpen
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
 const hideLabelsSideBar = computed(() => {
   return store.getters.getHideLabelsSideBar
 })
