@@ -1234,6 +1234,7 @@ KeyboardShortcutPrompt:
   Refresh: Refresh feed with latest content
   Focus Secondary Search: Focus on the secondary search bar (if one is present)
   Captions: Toggle captions ON/OFF
+  Captions Language: Change captions language
   Stats: Show video statistics
   Fullscreen: Toggle fullscreen
   Picture in Picture: Toggle Picture-in-Picture mode

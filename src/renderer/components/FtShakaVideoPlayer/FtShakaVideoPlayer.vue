@@ -2403,16 +2403,23 @@ function keyboardShortcutHandler(event) {
       changePlayBackRate(videoPlaybackRateInterval.value, true)
       break
     case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.CAPTIONS: {
-      // Toggle caption/subtitles
-
+      // Rotate through available captions/subtitles if SHIFT is pressed and captions are enabled, or
+      // Toggle caption/subtitles otherwise
       const textTracks = player.getTextTracks()
       if (textTracks.length > 0) {
         event.preventDefault()
 
-        if (textTracks.some(track => track.active)) {
-          player.selectTextTrack(null)
+        const activeTrackIndex = textTracks.findIndex(track => track.active)
+        if (event.shiftKey) {
+          if (activeTrackIndex >= 0) {
+            player.selectTextTrack(textTracks[(activeTrackIndex + 1) % textTracks.length])
+          }
         } else {
-          player.selectTextTrack(textTracks[0])
+          if (activeTrackIndex >= 0) {
+            player.selectTextTrack(null)
+          } else {
+            player.selectTextTrack(textTracks[0])
+          }
         }
 
         showOverlayControls()
