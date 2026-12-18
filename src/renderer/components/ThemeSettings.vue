@@ -11,12 +11,6 @@
           @change="updateBarColor"
         />
         <FtToggleSwitch
-          :label="$t('Settings.Theme Settings.Expand Side Bar by Default')"
-          compact
-          :default-value="expandSideBar"
-          @change="handleExpandSideBar"
-        />
-        <FtToggleSwitch
           v-if="usingElectron"
           :label="$t('Settings.Theme Settings.Disable Smooth Scrolling')"
           compact
@@ -222,27 +216,6 @@ const secColor = computed(() => {
  */
 function updateSecColor(value) {
   store.dispatch('updateSecColor', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const expandSideBar = computed(() => {
-  return store.getters.getExpandSideBar
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const isSideNavOpen = computed(() => {
-  return store.getters.getIsSideNavOpen
-})
-
-/**
- * @param {boolean} value
- */
-function handleExpandSideBar(value) {
-  if (isSideNavOpen.value !== value) {
-    store.commit('toggleSideNav')
-  }
-
-  store.dispatch('updateExpandSideBar', value)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */

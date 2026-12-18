@@ -240,7 +240,6 @@ Settings:
   Theme Settings:
     Theme Settings: 'Temainnstillingar'
     Match Top Bar with Main Color: 'Tilpass topplinja slik at den har same farge som hovudfargen'
-    Expand Side Bar by Default: 'Utvid sidefeltet som standard'
     Disable Smooth Scrolling: 'Slå av jamn rulling'
     UI Scale: 'Skalering av brukargrensesnitt'
     Base Theme:

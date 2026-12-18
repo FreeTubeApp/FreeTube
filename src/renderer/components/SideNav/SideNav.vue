@@ -247,7 +247,7 @@ const SUPPORTS_LOCAL_API = process.env.SUPPORTS_LOCAL_API
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const isOpen = computed(() => {
-  return store.getters.getIsSideNavOpen
+  return store.getters.getExpandSideBar
 })
 
 /** @type {import('vue').ComputedRef<boolean>} */

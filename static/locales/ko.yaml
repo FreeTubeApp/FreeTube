@@ -166,7 +166,6 @@ Settings:
   Theme Settings:
     Theme Settings: '테마 설정'
     Match Top Bar with Main Color: '상단바를 메인컬러와 동기화'
-    Expand Side Bar by Default: '기본으로 사이드바 확장'
     Disable Smooth Scrolling: '부드러운 스크롤 사용안하기'
     UI Scale: 'UI 스케일'
     Base Theme:
