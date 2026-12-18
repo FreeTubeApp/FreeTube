@@ -360,6 +360,9 @@ watch(appTitle, (value) => {
 
 function toggleSideNav() {
   store.commit('toggleSideNav')
+
+  const isOpen = store.getters.getIsSideNavOpen
+  store.dispatch('updateExpandSideBar', isOpen)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
