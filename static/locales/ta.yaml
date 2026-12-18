@@ -448,17 +448,6 @@ Settings:
       Dash Formats: 'கோடு வடிவங்கள்'
       Legacy Formats: 'மரபு வடிவங்கள்'
       Audio Formats: 'ஆடியோ வடிவங்கள்'
-    Default Quality:
-      Auto: 'தானி'
-      144p: '144 ப'
-      240p: '240 ப'
-      360p: '360 ப'
-      480p: '480 ப'
-      720p: '720 ஆ'
-      1080p: '1080 ப'
-      1440p: '1440 ப'
-      4k: 'Chc'
-      8k: '8 கே'
     Screenshot:
       Enable: 'ச்கிரீன்சாட்டை இயக்கவும்'
       Format Label: 'திரைக்காட்சி வடிவம்'

@@ -384,17 +384,6 @@ Settings:
       Legacy Formats: 'Staré formáty'
       Audio Formats: 'Zvukové formáty'
       Default Media Format: Predvolený formát médií
-    Default Quality:
-      Auto: 'Automaticky'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
     Next Video Interval: Časovač odpočítavania automatického prehrávania
     Scroll Playback Rate Over Video Player: Meniť rýchlosť prehrávania posúvaním cez prehrávač videa
     Fast-Forward / Rewind Interval: Interval rýchleho posunu dopredu / dozadu

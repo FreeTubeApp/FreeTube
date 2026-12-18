@@ -382,17 +382,6 @@ Settings:
       Legacy Formats: 'Vanhat formaatit'
       Audio Formats: 'Ääniformaatit'
       Default Media Format: Oletusmediamuoto
-    Default Quality:
-      Auto: 'Auto'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4K'
-      8k: '8K'
     Next Video Interval: Automaattitoistossa seuraavan videon väli
     Display Play Button In Video Player: Näytä toista-nappula videotoistimessa
     Scroll Volume Over Video Player: Säädä äänenvoimakkuutta vierittämällä videon päällä

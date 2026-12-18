@@ -384,17 +384,6 @@ Settings:
       Legacy Formats: '傳統格式'
       Audio Formats: '音訊格式'
       Default Media Format: 預設媒體格式
-    Default Quality:
-      Auto: '自動'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
     Next Video Interval: 自動播放倒數計時器
     Scroll Volume Over Video Player: 在影片播放器上捲動以變更音量
     Display Play Button In Video Player: 在影片播放器中顯示播放按鈕

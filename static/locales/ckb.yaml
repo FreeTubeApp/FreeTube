@@ -327,17 +327,6 @@ Settings:
       Dash Formats: ''
       Legacy Formats: ''
       Audio Formats: ''
-    Default Quality:
-      Auto: 'خۆکار'
-      144p: '١٤٤پ'
-      240p: '٢٤٠پ'
-      360p: '٣٦٠پ'
-      480p: '٤٨٠پ'
-      720p: '٧٢٠پ'
-      1080p: '١٠٨٠پ'
-      1440p: '١٤٤٠پ'
-      4k: '٤k'
-      8k: '٨k'
     Screenshot:
       Enable: ''
       Format Label: ''

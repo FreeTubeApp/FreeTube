@@ -234,17 +234,6 @@ Settings:
       Dash Formats: 'DASH 포맷'
       Legacy Formats: '레거시'
       Audio Formats: '오디오'
-    Default Quality:
-      Auto: '자동'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
     Fast-Forward / Rewind Interval: 빨리 감기/되감기 간격
     Next Video Interval: 다음 비디오 재생 간격
     Scroll Volume Over Video Player: 플레이어 위로 스크롤하여 볼륨조정

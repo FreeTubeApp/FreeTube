@@ -384,17 +384,6 @@ Settings:
       Dash Formats: 'Formato dash'
       Legacy Formats: 'Formato antigo (Legacy)'
       Audio Formats: 'Formato de audio'
-    Default Quality:
-      Auto: 'Automática'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
     Next Video Interval: Temporizador de conta atrás de reprodución automática
     Display Play Button In Video Player: Amosar o botón de Reprodución no reprodutor de vídeo
     Scroll Volume Over Video Player: Desprazar o volume do reprodutor de vídeo

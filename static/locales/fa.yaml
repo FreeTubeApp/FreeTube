@@ -362,17 +362,6 @@ Settings:
       Dash Formats: 'فرمت های DASH'
       Legacy Formats: 'فرمت های قدیمی'
       Audio Formats: 'فرمت های صدا'
-    Default Quality:
-      Auto: 'خودکار'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
     Scroll Playback Rate Over Video Player: کنترل سرعت پخش با حرکت اسکرول موس روی پخش کننده ویدیو
     Video Playback Rate Interval: فاصله سرعت پخش ویدیو
     Max Video Playback Rate: حداکثر سرعت پخش ویدیو

@@ -220,17 +220,6 @@ Settings:
       Dash Formats: 'DASH formatai'
       Legacy Formats: 'Senieji formatai'
       Audio Formats: 'Audio formatai'
-    Default Quality:
-      Auto: 'Automatinė'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
     Fast-Forward / Rewind Interval: Greito persukimo pirmyn / atgal intervalas
     Scroll Playback Rate Over Video Player: Slinkties atkūrimo dažnis vaizdo įrašų grotuve
     Screenshot:

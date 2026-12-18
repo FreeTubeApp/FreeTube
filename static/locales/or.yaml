@@ -76,17 +76,6 @@ Settings:
     Autoplay Playlists: 'ଚାଳନାତାଲିକା ସ୍ୱତଃଚାଳନ'
     Default Media Format:
       Audio Formats: 'ଅଡ଼ିଓ ଫର୍ମାଟ୍'
-    Default Quality:
-      Auto: 'ସ୍ୱତଃ'
-      144p: '୧୪୪p'
-      240p: '୨୪୦p'
-      360p: '୩୬୦p'
-      480p: '୪୮୦p'
-      720p: '୭୨୦p'
-      1080p: '୧୦୮୦p'
-      1440p: '୧୪୪୦p'
-      4k: '୪k'
-      8k: '୮k'
   External Player Settings:
     External Player Settings: 'ବାହ୍ୟ ଚାଳକ ସେଟିଂ'
     External Player: 'ବାହ୍ୟ ଚାଳକ'

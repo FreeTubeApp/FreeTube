@@ -391,17 +391,6 @@ Settings:
       Legacy Formats: 'Застарілі формати'
       Audio Formats: 'Аудіо формати'
       Default Media Format: Формат медіа за замовчуванням
-    Default Quality:
-      Auto: 'Автоматично'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
     Next Video Interval: Таймер автозапуску
     Scroll Volume Over Video Player: Змінювати гучність над відеопрогравачем
     Display Play Button In Video Player: Показувати кнопку відтворення у відеопрогравачі
