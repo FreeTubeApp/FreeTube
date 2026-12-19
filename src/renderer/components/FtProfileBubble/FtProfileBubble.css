@@ -31,8 +31,14 @@
 }
 
 .profileName {
+  display: -webkit-box;
   font-size: 14px;
+  line-clamp: 2;
   line-height: 1.5em;
   overflow: hidden;
+  overflow-wrap: break-word;
   text-align: center;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
