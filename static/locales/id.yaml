@@ -389,18 +389,6 @@ Settings:
       Legacy Formats: 'Format Lama'
       Audio Formats: 'Format Audio'
       Default Media Format: Format Media Default
-    Default Quality:
-      Default Quality: 'Kualitas Bawaan'
-      Auto: 'Otomatis'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
     Next Video Interval: Penghitung Waktu Mundur Putar Otomatis
     Display Play Button In Video Player: Tampilkan Tombol Putar di Dalam Pemutar Video
     Scroll Volume Over Video Player: Gulir Volume di Atas Pemutar Video

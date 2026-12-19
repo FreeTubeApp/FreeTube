@@ -382,18 +382,6 @@ Settings:
       Dash Formats: 'תצורות DASH'
       Legacy Formats: 'תצורות מיושנות'
       Audio Formats: 'תצורות שמע'
-    Default Quality:
-      Default Quality: 'איכות ברירת המחדל'
-      Auto: 'אוטומטית'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
     Next Video Interval: מתזמן ספירה לאחור של נגינה אוטומטית
     Display Play Button In Video Player: הצגת כפתור הניגון בתוך נגן הווידאו
     Scroll Volume Over Video Player: גלילה על הסרטון לשינוי עוצמת השמע

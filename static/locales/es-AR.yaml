@@ -301,18 +301,6 @@ Settings:
       Dash Formats: 'Formatos de Transmisión de Video DASH'
       Legacy Formats: 'Formatos antiguos'
       Audio Formats: 'Formatos de audio'
-    Default Quality:
-      Default Quality: 'Calidad de video por defecto'
-      Auto: 'Automática'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
-      1080p: 1080p
     Screenshot:
       Folder Label: Carpeta de capturas de pantalla
       Error:
