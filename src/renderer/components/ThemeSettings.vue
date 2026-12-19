@@ -121,6 +121,7 @@ const BASE_THEME_VALUES = [
   'nordic',
   'hotPink',
   'pastelPink',
+  'valyrian',
   // Third group
   'catppuccinFrappe',
   'catppuccinLatte',
@@ -148,6 +149,7 @@ const baseThemeNames = computed(() => [
   t('Settings.Theme Settings.Base Theme.Nordic'),
   t('Settings.Theme Settings.Base Theme.Hot Pink'),
   t('Settings.Theme Settings.Base Theme.Pastel Pink'),
+  t('Settings.Theme Settings.Base Theme.Valyrian'),
   // Third group
   t('Settings.Theme Settings.Base Theme.Catppuccin Frappe'),
   t('Settings.Theme Settings.Base Theme.Catppuccin Latte'),
