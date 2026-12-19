@@ -374,7 +374,6 @@ Settings:
     Proxy Videos Through Invidious: 'Välitä videot Invidiousin kautta'
     Autoplay Playlists: 'Toista soittolistan videot automaattisesti'
     Enable Theatre Mode by Default: 'Ota teatteritila käyttöön oletusarvoisesti'
-    Default Volume: 'Äänenvoimakkuuden oletusarvo'
     Default Playback Rate: 'Toiston oletusnopeus'
     Default Media Format:
       Dash Formats: 'DASH-formaatit'

@@ -383,7 +383,6 @@ Settings:
     Proxy Videos Through Invidious: 'Puhverda videosid Invidious''e veebiteenuse kaudu'
     Autoplay Playlists: 'Mängi esitusloendi videoid automaatselt'
     Enable Theatre Mode by Default: 'Vaikimisi kasuta teatrivaadet (laia vaadet)'
-    Default Volume: 'Vaikimisi helivaljus'
     Default Playback Rate: 'Vaikimisi videoesituse kiirus'
     Default Media Format:
       Dash Formats: 'DASH-vormingud'

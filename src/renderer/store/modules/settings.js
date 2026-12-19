@@ -319,7 +319,10 @@ const state = {
   // The settings below have side effects
   currentLocale: 'system',
   defaultInvidiousInstance: '',
-  defaultVolume: 1,
+  audioState: {
+    volume: 1,
+    muted: false
+  },
   uiScale: 100,
   userPlaylistsSortBy: 'latest_played_first',
   userHistorySortBy: 'latest_played_first',
@@ -398,10 +401,10 @@ const sideEffectHandlers = {
     }
   },
 
-  defaultVolume: (_, value) => {
-    sessionStorage.setItem('volume', value)
-    value === 0 ? sessionStorage.setItem('muted', 'true') : sessionStorage.setItem('muted', 'false')
-    sessionStorage.setItem('defaultVolume', value)
+  audioState: (_, value) => {
+    const { volume, muted } = value
+    sessionStorage.setItem('volume', volume)
+    sessionStorage.setItem('muted', muted ? 'true' : 'false')
   },
 
   uiScale: (_, value) => {
