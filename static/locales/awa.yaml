@@ -50,10 +50,13 @@ Global:
     Watching Count: '1 जने देखत हैं | {count} जने देखत हैं'
 
 # Search Bar
+  Posts: पोस्ट
 Search / Go to URL: 'हेरा / यूआरएल पै जा'
 Search Bar:
   Clear Input: 'इनपुट साफ़ करा'
   Remove: 'हटावा'
+  Open Search Container: खोज कंटेनर खोलौ
+  Search: खोजौ
 Search character limit: 'सर्च क्वेरी {searchCharacterLimit} करेक्टर सीमा से उप्पर है'
 Search Listing:
   Label:
@@ -71,6 +74,8 @@ Search Filters:
   Search Filters: 'हेरय कै फिलटर'
   Prioritize:
     Most Relevant: 'सबसे ठीक'
+    Prioritize: प्राथमिकता दिया
+    Popularity: लोकप्रियता
   Time:
     Time: 'समय'
     Any Time: 'कबो भी'
@@ -88,6 +93,9 @@ Search Filters:
   Duration:
     Duration: 'मियाद'
     All Durations: 'सब अवधि (मियाद)'
+    '< 3 minutes': < 3 मिनट
+    '3 - 20 minutes': 3 - 20 मिनट
+    '> 20 minutes': '> 20 मिनट'
   Features:
     Features: 'सुबिधा'
     HD: 'एचडी'
@@ -1054,3 +1062,5 @@ KeyboardShortcutPrompt:
   Last Chapter: ''
   Next Chapter: ''
   Skip by Tenths: ''
+Compact side navigation: कॉम्पैक्ट साइड नेविगेशन
+Expand side navigation: साइड नेविगेशन का फइलावा
