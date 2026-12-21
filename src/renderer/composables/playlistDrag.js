@@ -117,16 +117,18 @@ export function getVerticalScrollSpeed(dragged, container, pointerY, viewportHei
   const bottomGap = container.bottom - dragged.bottom
   const height = container.bottom - container.top
   const edgeZone = height * edgeRatio
+  const gap = Math.min(topGap, bottomGap)
 
-  if (Math.min(topGap, bottomGap) >= edgeZone) { return 0 }
+  if (gap >= edgeZone) { return 0 }
 
-  const midpoint = (dragged.top + dragged.bottom) / 2
-  const fastEdgeZone = height * fastEdgeRatio
-  if (topGap < bottomGap) {
-    return midpoint <= container.top + fastEdgeZone || pointerY <= viewportEdgeSize ? -fastSpeed : -slowSpeed
-  }
+  const towardTop = topGap < bottomGap
+  const fastGap = height * fastEdgeRatio - (dragged.bottom - dragged.top) / 2
+  const viewportGap = (towardTop ? pointerY : viewportHeight - pointerY) - viewportEdgeSize
+  const distanceToFast = Math.min(gap - fastGap, viewportGap)
+  const progress = Math.min(1, 1 - distanceToFast / (edgeZone - fastGap))
+  const speed = slowSpeed + progress * (fastSpeed - slowSpeed)
 
-  return midpoint >= container.bottom - fastEdgeZone || pointerY >= viewportHeight - viewportEdgeSize ? fastSpeed : slowSpeed
+  return towardTop ? -speed : speed
 }
 
 /**
@@ -238,7 +240,7 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
 
     setDragScrollSpeed(dragScrollSpeed)
 
-    if (Math.abs(dragScrollSpeed) > DRAG_SCROLL.slowSpeed) { return }
+    if (Math.abs(dragScrollSpeed) === DRAG_SCROLL.fastSpeed) { return }
 
     if (dragoverInsideList && event.target instanceof Element) {
       const targetRow = event.target.closest('.playlistItem')
@@ -264,7 +266,7 @@ export function usePlaylistDrag({ items, listRef, contentRef, getPanelBounds, ca
     }
     list.scrollTop += offset
 
-    if (dragOutside.value || Math.abs(dragScrollSpeed) > DRAG_SCROLL.slowSpeed) { return }
+    if (dragOutside.value || Math.abs(dragScrollSpeed) === DRAG_SCROLL.fastSpeed) { return }
     previewAdjacentDrag(Math.sign(dragScrollSpeed))
   }
 
