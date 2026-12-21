@@ -276,6 +276,7 @@ Settings:
       Everforest Light Medium: Everforest-Hell (normaler Kontrast)
       Everforest Light Low: Everforest-Hell (geringer Kontrast)
       Catppuccin Latte: Catppuccin-Latte
+      Valyrian: Valyrisch
     Main Color Theme:
       Main Color Theme: Hauptfarbe
       Red: Rot
@@ -545,7 +546,7 @@ Settings:
       Channel Page: Kanäle
       General: Allgemein
       Watch Page: Während dem Anschauen
-      Subscriptions Page: Abos
+      Subscriptions Page: Aboseite
     Hide Channel Podcasts: 'Tab „Podcasts“ im Kanal ausblenden'
     Hide Subscriptions Videos: Videos aus Abos ausblenden
     Hide Subscriptions Shorts: Shorts aus Abos ausblenden
