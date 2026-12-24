@@ -1077,7 +1077,6 @@ Close Banner: Stäng banderollen
 Feed:
   Feed Last Updated: 'Flödet ”{feedName}” uppdaterades senast {date}'
   Refresh Feed: Uppdatera {subscriptionName}
-checkmark: ✓
 Display Label: '{label}: {value}'
 Search Listing:
   Label:

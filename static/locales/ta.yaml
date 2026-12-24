@@ -1100,8 +1100,6 @@ Yes, Delete: 'ஆம், நீக்கு'
 Yes, Restart: 'ஆம், மறுதொடக்கம் செய்யுங்கள்'
 Yes, Open Link: 'ஆம், திறந்த இணைப்பு'
 Cancel: 'ரத்துசெய்'
-# symbol used to indicate that an item is correct
-checkmark: '✓'
 # French is the only language that should change this (they have a space before the colon)
 Display Label: '{label}: {value}'
 Description:

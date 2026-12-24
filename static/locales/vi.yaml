@@ -1070,7 +1070,6 @@ Cancel: Hủy bỏ
 Moments Ago: vừa xong
 Yes, Delete: Có, xóa đi
 Display Label: '{label}: {value}'
-checkmark: ✓
 Yes, Restart: Có, khởi đông lại đi
 KeyboardShortcutTemplate: '{label} ({shortcut})'
 shortcutJoinOperator: +

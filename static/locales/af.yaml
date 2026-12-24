@@ -1025,8 +1025,6 @@ Yes, Delete: 'Ja, skrap'
 Yes, Restart: 'Ja, herbegin'
 Yes, Open Link: 'Ja, open skakel'
 Cancel: 'Kanselleer'
-# symbol used to indicate that an item is correct
-checkmark: '✓'
 # French is the only language that should change this (they have a space before the colon)
 Display Label: '{label}: {value}'
 KeyboardShortcutTemplate: '{label} ({shortcut})'

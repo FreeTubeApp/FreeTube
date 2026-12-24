@@ -1069,7 +1069,6 @@ Feed:
   Refresh Feed: Päivitä {subscriptionName}
   Feed Last Updated: 'Syöte {feedName} päivitetty viimeksi: {date}'
 Yes, Delete: Kyllä, poista
-checkmark: ✓
 Cancel: Peruuta
 Yes, Restart: Kyllä, käynnistä uudelleen
 Yes, Open Link: Kyllä, avaa linkki

@@ -1142,7 +1142,6 @@ Trimmed input must be at least N characters long: Η περικομμένη εί
 Autoplay Interruption Timer: Η αυτόματη αναπαραγωγή ακυρώθηκε λόγω {autoplayInterruptionIntervalHours} ωρών αδράνειας
 Tag already exists: Η ετικέτα «{tagName}» υπάρχει ήδη
 Moments Ago: στιγμές πριν
-checkmark: ✓
 Display Label: '{label}: {value}'
 Yes, Restart: Ναι, Επανεκκίνηση
 shortcutLabelSeparator: ｜

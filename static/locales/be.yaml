@@ -1004,7 +1004,6 @@ Feed:
   Feed Last Updated: 'Апошняе абнаўленне стужкі «{feedName}»: {date}'
 Display Label: '{label}: {value}'
 Cancel: Адмена
-checkmark: ✓
 Close Banner: Закрыць банер
 Go to page: Перайсці да {page}
 Moments Ago: толькі што

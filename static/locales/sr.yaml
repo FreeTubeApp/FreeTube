@@ -983,7 +983,6 @@ Age Restricted:
   This channel is age restricted: Овај канал је ограничен према узрасту
   This video is age restricted: Овај видео снимак је ограничен према узрасту
 Display Label: '{label}: {value}'
-checkmark: ✓
 Feed:
   Feed Last Updated: 'Фид {feedName} је последњи пут ажуриран: {date}'
   Refresh Feed: Освежи {subscriptionName}

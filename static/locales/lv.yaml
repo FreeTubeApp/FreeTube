@@ -894,7 +894,6 @@ KeyboardShortcutPrompt:
   End: Pozicionēt uz video beigām
   Skip to Next Video: Pāriet uz nākamo video atskaņošanas sarakstā vai nākamo ieteikto video
   Skip to Previous Video: Pāriet uz iepriekšējo video atskaņošanas sarakstā
-checkmark: ✓
 Cancel: Atcelt
 shortcutJoinOperator: +
 Keys:
