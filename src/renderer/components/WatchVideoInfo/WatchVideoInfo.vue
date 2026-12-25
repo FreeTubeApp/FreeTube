@@ -139,6 +139,16 @@
             theme="secondary"
             @click="reloadPlayer"
           />
+          <FtIconButton
+            v-if="supportsLocalApi"
+            :title="apiSwitchTooltip"
+            :icon="['fas', 'server']"
+            :label="apiSwitchLabel"
+            :size="13"
+            :padding="8"
+            theme="secondary"
+            @click="emit('switch-playback-api')"
+          />
           <FtShareButton
             v-if="!hideSharingActions"
             :id="id"
@@ -259,6 +269,18 @@ const props = defineProps({
     type: Boolean,
     required: true
   },
+  supportsLocalApi: {
+    type: Boolean,
+    default: false
+  },
+  apiSwitchLabel: {
+    type: String,
+    required: true
+  },
+  apiSwitchTooltip: {
+    type: String,
+    required: true
+  },
 })
 
 const emit = defineEmits([
@@ -266,6 +288,7 @@ const emit = defineEmits([
   'pause-player',
   'save-watched-progress',
   'reload-player',
+  'switch-playback-api',
 ])
 
 const USING_ELECTRON = process.env.IS_ELECTRON

@@ -11,6 +11,7 @@
       :class="{
         [theme]: true,
         shadow: useShadow,
+        hasLabel: label !== '',
         pressed: openOnRightOrLongClick && dropdownShown,
         disabled
       }"
@@ -28,6 +29,7 @@
         class="icon"
         :icon="icon"
       />
+      <span v-if="label">{{ label }}</span>
     </button>
     <template
       v-if="dropdownShown"
@@ -130,6 +132,10 @@ const props = defineProps({
   icon: {
     type: Array,
     default: () => ['fas', 'ellipsis-v']
+  },
+  label: {
+    type: String,
+    default: ''
   },
   disabled: {
     type: Boolean,

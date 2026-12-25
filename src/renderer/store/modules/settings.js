@@ -161,7 +161,7 @@ const state = {
   autoplayPlaylists: true,
   autoplayVideos: true,
   backendFallback: false,
-  backendPreference: !process.env.SUPPORTS_LOCAL_API ? 'invidious' : 'local',
+  backendPreference: !process.env.SUPPORTS_LOCAL_API ? 'invidious' : 'hybrid',
   barColor: false,
   checkForUpdates: true,
   baseTheme: 'system',

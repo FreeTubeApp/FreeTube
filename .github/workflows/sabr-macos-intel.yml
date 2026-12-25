@@ -1,4 +1,4 @@
-name: SABR Intel DMG
+name: Hybrid API & Playback Recovery - Intel DMG
 on:
   push:
     branches: [fix/sabr-reload]
@@ -17,6 +17,7 @@ jobs:
       - run: npm install --global pnpm@11.25.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec eslint --config eslint.config.mjs src/renderer/views/Watch/Watch.js
+      - run: pnpm test
       - run: pnpm run pack
       - name: Package Intel DMG
         run: pnpm exec electron-builder --config _scripts/ebuilder.config.mjs --mac dmg --x64 --publish never
@@ -26,11 +27,11 @@ jobs:
         run: |
           test -f build/mac/FreeTube.app/Contents/MacOS/FreeTube
           lipo -archs build/mac/FreeTube.app/Contents/MacOS/FreeTube | grep -w x86_64
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/mac/FreeTube.app/Contents/Info.plist
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/mac/FreeTube.app/Contents/Info.plist)" = "0.26.0-nightly-5"
           shasum -a 256 build/*.dmg > build/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: FreeTube-0.26.0-nightly-4-mac-x64
+          name: FreeTube-0.26.0-nightly-5-mac-x64
           path: |
             build/*.dmg
             build/SHA256SUMS.txt

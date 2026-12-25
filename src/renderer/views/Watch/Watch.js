@@ -43,6 +43,17 @@ import {
 } from '../../helpers/api/invidious'
 import { sortCaptions } from '../../helpers/player/utils'
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser'
+import {
+  getDataBackend,
+  getInitialPlaybackBackend,
+  getManualSwitchTarget,
+  getNextPlaybackBackend,
+  getPlaybackBackend,
+  getPlaybackResumeTime,
+  isHybridBackend,
+  isPlaybackRecoveryFailure,
+  shouldResetPlaybackOverride,
+} from '../../helpers/api/backendRouting.mjs'
 import { useI18n } from 'vue-i18n'
 
 /**
@@ -81,6 +92,7 @@ export default defineComponent({
     'ft-age-restricted': FtAgeRestricted
   },
   beforeRouteLeave: async function (to, from, next) {
+    this.cancelPlaybackOperations()
     this.handleRouteChange()
     window.removeEventListener('beforeunload', this.handleWatchProgressAutoSave)
     document.removeEventListener('keydown', this.resetAutoplayInterruptionTimeout)
@@ -147,6 +159,19 @@ export default defineComponent({
       sabrData: null,
       /** @type {object|null} */
       localVideoInfo: null,
+      localPlaybackSnapshot: null,
+      playbackBackend: null,
+      lastAttemptedPlaybackBackend: null,
+      playbackBackendOverride: null,
+      pendingPlaybackBackend: null,
+      attemptedPlaybackBackends: [],
+      refreshedPlaybackBackends: [],
+      playbackOperationId: 0,
+      playbackAbortController: null,
+      playbackRecoveryInProgress: false,
+      reloadRequestId: 0,
+      reloadTargetVideoId: null,
+      playerDestroyPromise: null,
       sabrRecoveryAttempts: 0,
       sabrRecoveryInProgress: false,
       legacyFormats: [],
@@ -187,6 +212,7 @@ export default defineComponent({
       /** @type {Date|null} */
       streamingDataExpiryDate: null,
       currentPlaybackRate: null,
+      currentPlaybackQuality: null,
 
       isReloadingView: false,
     }
@@ -215,6 +241,27 @@ export default defineComponent({
     },
     backendFallback: function () {
       return this.$store.getters.getBackendFallback
+    },
+    supportsLocalApi() {
+      return !!process.env.SUPPORTS_LOCAL_API
+    },
+    apiSwitchLabel() {
+      if (this.playbackBackend === 'invidious') { return 'API: INV' }
+      if (this.playbackBackend === 'local') { return 'API: LOC' }
+      return 'API: N/A'
+    },
+    apiSwitchTooltip() {
+      const currentBackend = this.playbackBackend ?? this.lastAttemptedPlaybackBackend ??
+        getInitialPlaybackBackend(this.backendPreference)
+      const stateDescription = this.playbackBackend
+        ? this.playbackBackend === 'local'
+          ? this.t('Settings.General Settings.Switch Playback API.Active Local')
+          : this.t('Settings.General Settings.Switch Playback API.Active Invidious')
+        : this.t('Settings.General Settings.Switch Playback API.No Active API')
+      const switchAction = currentBackend === 'invidious'
+        ? this.t('Settings.General Settings.Switch Playback API.Switch to Local API')
+        : this.t('Settings.General Settings.Switch Playback API.Switch to Invidious API')
+      return `${stateDescription} ${switchAction}`
     },
     currentInvidiousInstanceUrl: function () {
       return this.$store.getters.getCurrentInvidiousInstanceUrl
@@ -365,20 +412,250 @@ export default defineComponent({
     this.onMountedDependOnLocalStateLoading()
   },
   methods: {
+    beginPlaybackOperation() {
+      this.playbackAbortController?.abort()
+      this.playbackOperationId++
+      this.playbackAbortController = new AbortController()
+      this.sabrRecoveryInProgress = false
+      this.pendingPlaybackBackend = null
+      return this.playbackOperationId
+    },
+
+    cancelPlaybackOperations() {
+      this.playbackAbortController?.abort()
+      this.playbackAbortController = null
+      this.playbackOperationId++
+      this.sabrRecoveryInProgress = false
+      this.playbackRecoveryInProgress = false
+      this.pendingPlaybackBackend = null
+    },
+
+    isPlaybackOperationCurrent(operationId) {
+      return operationId === this.playbackOperationId
+    },
+
+    async loadVideoForConfiguredBackend(operationId) {
+      const preference = this.backendPreference
+      const dataBackend = getDataBackend(preference)
+      const currentVideoPlaybackBackend = isHybridBackend(preference) ? this.playbackBackend : null
+      const playbackBackend = getPlaybackBackend(
+        preference,
+        this.playbackBackendOverride ?? currentVideoPlaybackBackend
+      )
+
+      if (dataBackend === 'local' || playbackBackend === 'local') {
+        await this.getVideoInformationLocal(operationId)
+      } else {
+        this.lastAttemptedPlaybackBackend = 'invidious'
+        this.attemptedPlaybackBackends = ['invidious']
+        this.getVideoInformationInvidious(operationId)
+      }
+    },
+
+    captureLocalPlaybackSnapshot() {
+      this.localPlaybackSnapshot = {
+        manifestSrc: this.manifestSrc,
+        manifestMimeType: this.manifestMimeType,
+        sabrData: this.sabrData,
+        legacyFormats: this.legacyFormats,
+        hlsAudioMetadata: this.hlsAudioMetadata,
+        streamingDataExpiryDate: this.streamingDataExpiryDate,
+        activeFormat: this.activeFormat,
+      }
+    },
+
+    applyPlaybackSnapshot(snapshot, backend) {
+      this.manifestSrc = snapshot.manifestSrc
+      this.manifestMimeType = snapshot.manifestMimeType
+      this.sabrData = snapshot.sabrData
+      this.legacyFormats = snapshot.legacyFormats
+      this.hlsAudioMetadata = snapshot.hlsAudioMetadata
+      this.streamingDataExpiryDate = snapshot.streamingDataExpiryDate
+      this.activeFormat = snapshot.activeFormat
+      this.playbackBackend = backend
+      this.lastAttemptedPlaybackBackend = backend
+      if (!this.attemptedPlaybackBackends.includes(backend)) {
+        this.attemptedPlaybackBackends.push(backend)
+      }
+    },
+
+    async getInvidiousPlaybackSnapshot(operationId) {
+      const videoId = this.videoId
+      const result = await invidiousGetVideoInformation(videoId, {
+        signal: this.playbackAbortController?.signal
+      })
+      if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return null }
+      if (result.error) { throw new Error(result.error) }
+
+      const firstFormat = result.adaptiveFormats[0]
+      if (!firstFormat?.url) { throw new Error('Invidious returned no usable streaming URL.') }
+
+      let manifestSrc
+      let manifestMimeType
+      let legacyFormats
+      const hlsAudioMetadata = []
+      let activeFormat = this.activeFormat
+      const streamingDataExpiryDate = this.extractExpiryDateFromStreamingUrl(firstFormat.url)
+
+      if (this.isLive || this.isPostLiveDvr) {
+        if (!result.hlsUrl) { throw new Error('Invidious returned no HLS streaming URL.') }
+        manifestSrc = result.hlsUrl
+        if (this.proxyVideos) {
+          const url = new URL(manifestSrc)
+          url.searchParams.set('local', 'true')
+          manifestSrc = url.toString()
+        }
+        manifestMimeType = MANIFEST_TYPE_HLS
+        legacyFormats = []
+        if (activeFormat === 'legacy' || activeFormat === 'audio') { activeFormat = 'dash' }
+      } else {
+        manifestSrc = await this.createInvidiousDashManifest(result)
+        if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return null }
+        manifestMimeType = MANIFEST_TYPE_DASH
+        legacyFormats = result.formatStreams.map(mapInvidiousLegacyFormat)
+        if (!process.env.SUPPORTS_LOCAL_API || this.proxyVideos) {
+          legacyFormats.forEach(format => {
+            format.url = getProxyUrl(format.url)
+          })
+        }
+        if (activeFormat === 'legacy' && legacyFormats.length === 0) { activeFormat = 'dash' }
+      }
+
+      return {
+        manifestSrc,
+        manifestMimeType,
+        sabrData: null,
+        legacyFormats,
+        hlsAudioMetadata,
+        streamingDataExpiryDate,
+        activeFormat,
+      }
+    },
+
+    async onManualPlaybackApiSwitch() {
+      if (this.pendingPlaybackBackend) {
+        this.cancelPlaybackOperations()
+        this.playbackBackendOverride = this.playbackBackend
+        return
+      }
+
+      const targetBackend = getManualSwitchTarget(
+        this.playbackBackend,
+        this.lastAttemptedPlaybackBackend,
+        this.backendPreference
+      )
+      this.playbackBackendOverride = targetBackend
+      const localStreamExpired = this.localPlaybackSnapshot?.streamingDataExpiryDate &&
+        new Date() > this.localPlaybackSnapshot.streamingDataExpiryDate
+      await this.switchPlaybackBackend(targetBackend, true, null, {
+        refreshLocal: targetBackend === 'local' &&
+          (localStreamExpired || this.refreshedPlaybackBackends.includes('local'))
+      })
+    },
+
+    async switchPlaybackBackend(targetBackend, manual = false, operationId = null, { refreshLocal = false } = {}) {
+      const videoId = this.videoId
+      const currentOperationId = operationId ?? this.beginPlaybackOperation()
+      const timestamp = getPlaybackResumeTime(this.getTimestamp(), this.oneTimeTimestamp || 0)
+      const previousBackend = this.playbackBackend
+      this.currentPlaybackQuality = this.$refs.player?.getPlaybackQuality?.() ?? this.currentPlaybackQuality
+      this.pendingPlaybackBackend = targetBackend
+      this.lastAttemptedPlaybackBackend = targetBackend
+      if (!this.attemptedPlaybackBackends.includes(targetBackend)) {
+        this.attemptedPlaybackBackends.push(targetBackend)
+      }
+      let snapshot
+
+      try {
+        if (targetBackend === 'local') {
+          snapshot = refreshLocal ? null : this.localPlaybackSnapshot
+          if (!snapshot) {
+            await this.destroyPlayerIfPresent()
+            this.playbackBackend = null
+            this.isLoading = true
+            this.oneTimeTimestamp = timestamp
+            await this.$nextTick()
+            await this.getVideoInformationLocal(currentOperationId, { forceLocal: true })
+            if (this.isPlaybackOperationCurrent(currentOperationId)) {
+              this.pendingPlaybackBackend = null
+            }
+            return this.playbackBackend === 'local' && !this.errorMessage
+          }
+        } else {
+          this.lastAttemptedPlaybackBackend = 'invidious'
+          if (!this.attemptedPlaybackBackends.includes('invidious')) {
+            this.attemptedPlaybackBackends.push('invidious')
+          }
+          snapshot = await this.getInvidiousPlaybackSnapshot(currentOperationId)
+          if (!snapshot) { return }
+        }
+
+        if (!this.isPlaybackOperationCurrent(currentOperationId) || this.videoId !== videoId) { return }
+        await this.destroyPlayerIfPresent()
+        if (!this.isPlaybackOperationCurrent(currentOperationId) || this.videoId !== videoId) { return }
+        this.isLoading = true
+        await this.$nextTick()
+        if (!this.isPlaybackOperationCurrent(currentOperationId) || this.videoId !== videoId) { return }
+
+        this.applyPlaybackSnapshot(snapshot, targetBackend)
+        this.oneTimeTimestamp = timestamp
+        this.errorMessage = null
+        this.customErrorIcon = null
+        this.videoPlayerLoaded = false
+        this.isLoading = false
+        this.pendingPlaybackBackend = null
+        return true
+      } catch (error) {
+        if (!this.isPlaybackOperationCurrent(currentOperationId) || this.videoId !== videoId || error.name === 'AbortError') { return }
+        console.error(`Failed to switch playback to ${targetBackend} API`, error)
+        this.errorMessage = previousBackend
+          ? null
+          : `Unable to switch to ${targetBackend === 'local' ? 'Local' : 'Invidious'} playback: ${error.message || error}${manual ? '' : '. Use the API switch button to retry the other backend.'}`
+        if (previousBackend) {
+          showToast(`Unable to switch to ${targetBackend === 'local' ? 'Local' : 'Invidious'} playback: ${error.message || error}`)
+        }
+        this.isLoading = false
+        this.pendingPlaybackBackend = null
+        return false
+      }
+    },
+
+    async destroyPlayerIfPresent() {
+      if (this.$refs.player) {
+        await this.destroyPlayer()
+      }
+    },
+
     async reloadView() {
-      if (this.isReloadingView) { return }
+      const targetVideoId = this.$route.params.id
+      if (this.isReloadingView && this.reloadTargetVideoId === targetVideoId) { return }
+      const reloadRequestId = ++this.reloadRequestId
+      this.reloadTargetVideoId = targetVideoId
 
       try {
         this.isReloadingView = true
+        const previousVideoId = this.videoId
+        const operationId = this.beginPlaybackOperation()
 
         await this.handleRouteChange()
+        if (!this.isPlaybackOperationCurrent(operationId) || reloadRequestId !== this.reloadRequestId) { return }
 
         if (this.$refs.player) {
           await this.destroyPlayer()
         }
+        if (!this.isPlaybackOperationCurrent(operationId) || reloadRequestId !== this.reloadRequestId) { return }
 
         // react to route changes...
-        this.videoId = this.$route.params.id
+        this.videoId = targetVideoId
+        if (shouldResetPlaybackOverride(previousVideoId, this.videoId)) {
+          this.playbackBackendOverride = null
+          this.localPlaybackSnapshot = null
+          this.currentPlaybackQuality = null
+          this.attemptedPlaybackBackends = []
+          this.refreshedPlaybackBackends = []
+          this.lastAttemptedPlaybackBackend = null
+          this.playbackBackend = null
+        }
         this.resetVideoState()
 
         this.firstLoad = true
@@ -389,16 +666,12 @@ export default defineComponent({
         this.checkIfPlaylist()
         this.setViewingModeOnRouteChange()
 
-        switch (this.backendPreference) {
-          case 'local':
-            await this.getVideoInformationLocal()
-            break
-          case 'invidious':
-            this.getVideoInformationInvidious()
-            break
-        }
+        await this.loadVideoForConfiguredBackend(operationId)
       } finally {
-        this.isReloadingView = false
+        if (reloadRequestId === this.reloadRequestId) {
+          this.isReloadingView = false
+          this.reloadTargetVideoId = null
+        }
       }
     },
 
@@ -463,11 +736,8 @@ export default defineComponent({
       // this has to be below checkIfPlaylist() as theatrePossible needs to know if there is a playlist or not
       this.setViewingModeOnFirstLoad()
 
-      if (!process.env.SUPPORTS_LOCAL_API || this.backendPreference === 'invidious') {
-        this.getVideoInformationInvidious()
-      } else {
-        this.getVideoInformationLocal()
-      }
+      const operationId = this.beginPlaybackOperation()
+      this.loadVideoForConfiguredBackend(operationId)
 
       document.removeEventListener('keydown', this.resetAutoplayInterruptionTimeout)
       document.removeEventListener('click', this.resetAutoplayInterruptionTimeout)
@@ -515,13 +785,17 @@ export default defineComponent({
       }
     },
 
-    getVideoInformationLocal: async function () {
+    getVideoInformationLocal: async function (operationId = this.playbackOperationId, options = {}) {
       if (this.firstLoad) {
         this.isLoading = true
       }
 
       try {
-        const videoInfo = await getLocalVideoInfo(this.videoId)
+        const videoId = this.videoId
+        const videoInfo = await getLocalVideoInfo(videoId, {
+          signal: this.playbackAbortController?.signal
+        })
+        if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return }
         this.localVideoInfo = videoInfo
         const { info: result, poToken, clientInfo, adEndTimeUnixMs, contentDisclosures } = videoInfo
 
@@ -938,6 +1212,7 @@ export default defineComponent({
               result.streaming_data.adaptive_formats[0]?.cipher
             ) {
               this.manifestSrc = await this.createLocalDashManifest(result)
+              if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return }
               this.manifestMimeType = MANIFEST_TYPE_DASH
             } else {
               this.manifestSrc = null
@@ -955,11 +1230,45 @@ export default defineComponent({
           this.handleActiveFormatUnavailable()
         }
 
+        this.captureLocalPlaybackSnapshot()
+        const requestedPlaybackBackend = options.forceLocal
+          ? 'local'
+          : this.playbackBackendOverride ??
+            (isHybridBackend(this.backendPreference) ? this.playbackBackend : null) ??
+            getInitialPlaybackBackend(this.backendPreference)
+        if (requestedPlaybackBackend === 'invidious') {
+          this.lastAttemptedPlaybackBackend = 'invidious'
+          if (!this.attemptedPlaybackBackends.includes('invidious')) {
+            this.attemptedPlaybackBackends.push('invidious')
+          }
+          try {
+            const invidiousSnapshot = await this.getInvidiousPlaybackSnapshot(operationId)
+            if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return }
+            if (invidiousSnapshot) {
+              this.applyPlaybackSnapshot(invidiousSnapshot, 'invidious')
+            }
+          } catch (error) {
+            if (error.name === 'AbortError' || !this.isPlaybackOperationCurrent(operationId)) { return }
+            console.error('Invidious-first playback failed; retaining Local playback.', error)
+            this.applyPlaybackSnapshot(this.localPlaybackSnapshot, 'local')
+            if (!this.attemptedPlaybackBackends.includes('local')) {
+              this.attemptedPlaybackBackends.push('local')
+            }
+          }
+        } else {
+          this.playbackBackend = 'local'
+          this.lastAttemptedPlaybackBackend = 'local'
+          if (!this.attemptedPlaybackBackends.includes('local')) {
+            this.attemptedPlaybackBackends.push('local')
+          }
+        }
+
         this.isLoading = false
         this.updateTitle()
       } catch (err) {
+        if (!this.isPlaybackOperationCurrent(operationId) || err.name === 'AbortError') { return }
         console.error(err)
-        if (this.backendPreference === 'local' && this.backendFallback && !err.toString().includes('private') && !err.toString().includes('unavailable')) {
+        if (!options.forceLocal && this.backendPreference === 'local' && this.backendFallback && !err.toString().includes('private') && !err.toString().includes('unavailable')) {
           const errorMessage = this.t('Local API Error (Click to copy)')
           showToast(`${errorMessage}: ${err}`, 10000, () => {
             copyToClipboard(err)
@@ -978,13 +1287,17 @@ export default defineComponent({
       }
     },
 
-    getVideoInformationInvidious: function () {
+    getVideoInformationInvidious: function (operationId = this.playbackOperationId) {
       if (this.firstLoad) {
         this.isLoading = true
       }
 
-      invidiousGetVideoInformation(this.videoId)
+      const videoId = this.videoId
+      invidiousGetVideoInformation(videoId, {
+        signal: this.playbackAbortController?.signal
+      })
         .then(async result => {
+          if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return }
           if (result.error) {
             throw new Error(result.error)
           }
@@ -1144,14 +1457,21 @@ export default defineComponent({
               ?.projectionType ?? null
 
             this.manifestSrc = await this.createInvidiousDashManifest(result)
+            if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return }
             this.manifestMimeType = MANIFEST_TYPE_DASH
           }
 
           this.updateTitle()
 
+          this.playbackBackend = 'invidious'
+          this.lastAttemptedPlaybackBackend = 'invidious'
+          if (!this.attemptedPlaybackBackends.includes('invidious')) {
+            this.attemptedPlaybackBackends.push('invidious')
+          }
           this.isLoading = false
         })
         .catch(err => {
+          if (!this.isPlaybackOperationCurrent(operationId) || err.name === 'AbortError') { return }
           console.error(err)
           if (process.env.SUPPORTS_LOCAL_API && this.backendPreference === 'invidious' && this.backendFallback) {
             const errorMessage = this.t('Invidious API Error (Click to copy)')
@@ -1159,7 +1479,7 @@ export default defineComponent({
               copyToClipboard(err)
             })
             showToast(this.t('Falling back to Local API'))
-            this.getVideoInformationLocal()
+            this.getVideoInformationLocal(operationId, { forceLocal: true })
           } else {
             this.isLoading = false
 
@@ -1587,6 +1907,17 @@ export default defineComponent({
 
       const { Code } = shaka.util.Error
 
+      if (isPlaybackRecoveryFailure(
+        error,
+        Code.HTTP_ERROR,
+        Code.BAD_HTTP_STATUS,
+        Code.VIDEO_ERROR,
+        shaka.util.Error.Severity.CRITICAL
+      )) {
+        this.recoverPlaybackAfterError(error)
+        return
+      }
+
       if (error.code === Code.HTTP_ERROR) {
         if (error.data[1]?.message === 'Failed to fetch' && !navigator.onLine) {
           // Internet connection was lost, do nothing on our side as
@@ -1601,34 +1932,65 @@ export default defineComponent({
             this.errorMessage = '[BAD_HTTP_STATUS: 429] Ratelimited'
             return
           case 403:
-            this.handleWatchProgressAutoSaveWhenProgressEnabled()
-
-            if (new Date() > this.streamingDataExpiryDate) {
-              this.errorMessage = '[BAD_HTTP_STATUS: 403] YouTube watch session expired. Please reopen this video.'
-              this.customErrorIcon = ['fas', 'clock']
-              return
-            }
-
-            if (this.videoGenreIsMusic) {
-              this.errorMessage = '[BAD_HTTP_STATUS: 403] Potential causes: IP block, streaming URL deciphering failed or music video geo-block'
-            } else {
-              this.errorMessage = '[BAD_HTTP_STATUS: 403] Potential causes: IP block or streaming URL deciphering failed'
-            }
             return
-        }
-      } else if (error.code === Code.VIDEO_ERROR) {
-        if (this.activeFormat === 'legacy') {
-          if (new Date() > this.streamingDataExpiryDate) {
-            this.handleWatchProgressAutoSaveWhenProgressEnabled()
-
-            this.errorMessage = '[VIDEO_ERROR] YouTube watch session expired. Please reopen this video.'
-            this.customErrorIcon = ['fas', 'clock']
-            return
-          }
         }
       }
 
       this.handleActiveFormatUnavailable()
+    },
+
+    async recoverPlaybackAfterError(error) {
+      if (this.playbackRecoveryInProgress || !this.playbackBackend) { return }
+      this.playbackRecoveryInProgress = true
+      this.handleWatchProgressAutoSaveWhenProgressEnabled()
+      const failedBackend = this.playbackBackend
+      const videoId = this.videoId
+      const timestamp = this.getTimestamp()
+      this.oneTimeTimestamp = timestamp
+      const operationId = this.beginPlaybackOperation()
+      this.playbackRecoveryInProgress = true
+      const { Code } = shaka.util.Error
+
+      try {
+        if (!this.refreshedPlaybackBackends.includes(failedBackend)) {
+          this.refreshedPlaybackBackends.push(failedBackend)
+          const refreshed = await this.switchPlaybackBackend(
+            failedBackend,
+            false,
+            operationId,
+            { refreshLocal: failedBackend === 'local' }
+          )
+          if (refreshed || !this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return }
+        }
+
+        const fallbackBackend = this.supportsLocalApi
+          ? getNextPlaybackBackend(failedBackend, this.attemptedPlaybackBackends)
+          : null
+        if (fallbackBackend) {
+          this.attemptedPlaybackBackends.push(fallbackBackend)
+          const recovered = await this.switchPlaybackBackend(fallbackBackend, false, operationId)
+          if (recovered || !this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return }
+        }
+
+        await this.destroyPlayerIfPresent()
+        if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return }
+        this.playbackBackend = null
+        this.isLoading = false
+        const detail = error.code === Code.BAD_HTTP_STATUS
+          ? 'HTTP 403 or an expired/undecipherable streaming URL'
+          : 'a fatal playback error'
+        this.errorMessage = `Playback recovery failed on both APIs after ${detail}. Use the API switch button to retry manually.`
+      } catch (recoveryError) {
+        if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId || recoveryError.name === 'AbortError') { return }
+        console.error('Playback recovery failed', recoveryError)
+        this.playbackBackend = null
+        this.isLoading = false
+        this.errorMessage = `Playback recovery failed: ${recoveryError.message || recoveryError}. Use the API switch button to retry manually.`
+      } finally {
+        if (this.isPlaybackOperationCurrent(operationId)) {
+          this.playbackRecoveryInProgress = false
+        }
+      }
     },
 
     handleActiveFormatUnavailable: function() {
@@ -1977,10 +2339,23 @@ export default defineComponent({
     },
 
     destroyPlayer: async function() {
-      const uiState = await this.$refs.player.destroyPlayer()
-      this.startNextVideoInFullscreen = uiState.startNextVideoInFullscreen
-      this.startNextVideoInFullwindow = uiState.startNextVideoInFullwindow
-      this.startNextVideoInPip = uiState.startNextVideoInPip
+      if (this.playerDestroyPromise) {
+        await this.playerDestroyPromise
+        return
+      }
+
+      const player = this.$refs.player
+      if (!player) { return }
+
+      this.playerDestroyPromise = player.destroyPlayer()
+      try {
+        const uiState = await this.playerDestroyPromise
+        this.startNextVideoInFullscreen = uiState.startNextVideoInFullscreen
+        this.startNextVideoInFullwindow = uiState.startNextVideoInFullwindow
+        this.startNextVideoInPip = uiState.startNextVideoInPip
+      } finally {
+        this.playerDestroyPromise = null
+      }
     },
 
     async saveWatchProgressForReload() {
@@ -2011,6 +2386,7 @@ export default defineComponent({
       if (this.sabrRecoveryInProgress || this.isReloadingView) { return }
       this.sabrRecoveryInProgress = true
       const videoId = this.videoId
+      const operationId = this.playbackOperationId
 
       try {
         if (this.sabrRecoveryAttempts > 0) {
@@ -2020,14 +2396,14 @@ export default defineComponent({
 
           // Build the replacement before tearing down the old player.
           const manifest = await this.createLocalDashManifest(this.localVideoInfo.info)
-          if (this.videoId !== videoId) { return }
+          if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return }
           const timestamp = this.getTimestamp()
 
           // Changing dash to dash does not trigger the child's format watcher.
           // Finish asynchronous teardown before unmounting, then mount a fresh
           // player with the new transport and the previous playback position.
           if (this.$refs.player) { await this.destroyPlayer() }
-          if (this.videoId !== videoId) { return }
+          if (!this.isPlaybackOperationCurrent(operationId) || this.videoId !== videoId) { return }
           this.isLoading = true
           await this.$nextTick()
           this.manifestSrc = manifest
@@ -2044,14 +2420,16 @@ export default defineComponent({
         this.sabrRecoveryAttempts += 1
         showToast('Refreshing SABR playback once')
         await this.saveWatchProgressForReload()
-        if (this.videoId === videoId) { await this.reloadView() }
+        if (this.isPlaybackOperationCurrent(operationId) && this.videoId === videoId) { await this.reloadView() }
       } catch (error) {
-        if (this.videoId === videoId) {
+        if (this.isPlaybackOperationCurrent(operationId) && this.videoId === videoId) {
           this.isLoading = false
           this.errorMessage = `Playback recovery failed: ${error.message || error}`
         }
       } finally {
-        this.sabrRecoveryInProgress = false
+        if (this.isPlaybackOperationCurrent(operationId)) {
+          this.sabrRecoveryInProgress = false
+        }
       }
     },
 

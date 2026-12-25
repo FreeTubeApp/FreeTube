@@ -276,6 +276,10 @@ const props = defineProps({
     type: Number,
     default: 1
   },
+  currentPlaybackQuality: {
+    type: Object,
+    default: null
+  },
   delayLoadUntilUnix: {
     type: Number,
     default: 0
@@ -2867,8 +2871,22 @@ async function performFirstLoad() {
       await player.load(props.manifestSrc, props.startTime, props.manifestMimeType)
 
       if (defaultQuality.value !== 'auto') {
+        const selectedQuality = props.currentPlaybackQuality?.quality ?? defaultQuality.value
         if (props.format === 'dash') {
-          setDashQuality(defaultQuality.value)
+          const variants = player.getVariantTracks()
+          const hasCompatibleQuality = variants.some(variant => {
+            const resolution = variant.height > variant.width ? variant.width : variant.height
+            return resolution <= selectedQuality
+          })
+          if (hasCompatibleQuality) {
+            setDashQuality(
+              selectedQuality,
+              props.currentPlaybackQuality?.audioBandwidth,
+              props.currentPlaybackQuality?.label
+            )
+          } else if (props.currentPlaybackQuality === null) {
+            setDashQuality(defaultQuality.value)
+          }
         } else {
           let variants = player.getVariantTracks()
 
@@ -2887,7 +2905,7 @@ async function performFirstLoad() {
       handleError(error, 'loading dash/audio manifest and setting default quality in mounted')
     }
   } else {
-    await setLegacyQuality(props.startTime)
+    await setLegacyQuality(props.startTime, props.currentPlaybackQuality?.quality)
   }
 }
 
@@ -3275,6 +3293,22 @@ defineExpose({
   isPaused: () => video.value.paused,
   pause: () => video.value.pause(),
   getCurrentTime: () => video.value.currentTime,
+  getPlaybackQuality: () => {
+    if (props.format === 'legacy') {
+      return activeLegacyFormat.value
+        ? { quality: activeLegacyFormat.value.height }
+        : null
+    }
+
+    const activeTrack = player?.getVariantTracks().find(track => track.active)
+    if (!activeTrack) { return null }
+
+    return {
+      quality: activeTrack.height > activeTrack.width ? activeTrack.width : activeTrack.height,
+      audioBandwidth: activeTrack.audioBandwidth,
+      label: activeTrack.label,
+    }
+  },
   /**
    * @param {number} time
    */

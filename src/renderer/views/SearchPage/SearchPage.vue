@@ -70,6 +70,7 @@ import {
 } from '../../helpers/api/local'
 import { getInvidiousSearchResults } from '../../helpers/api/invidious'
 import { SEARCH_CHAR_LIMIT } from '../../../constants'
+import { canReuseApiResults, getDataBackend } from '../../helpers/api/backendRouting.mjs'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -92,7 +93,7 @@ const processedQuery = computed(() => query.value.trim())
 /** @type {import('vue').ComputedRef<any[]>} */
 const sessionSearchHistory = computed(() => store.getters.getSessionSearchHistory)
 
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
+/** @type {import('vue').ComputedRef<'local' | 'invidious' | 'hybrid'>} */
 const backendPreference = computed(() => store.getters.getBackendPreference)
 
 /** @type {import('vue').ComputedRef<boolean>} */
@@ -182,7 +183,9 @@ function checkSearchCache(payload) {
   }
 
   const sameSearch = sessionSearchHistory.value.filter((search) => {
-    return search.query === payload.query && searchFiltersMatch(payload.searchSettings, search.searchSettings)
+    return search.query === payload.query &&
+      searchFiltersMatch(payload.searchSettings, search.searchSettings) &&
+      canReuseApiResults(backendPreference.value, search.apiUsed, backendFallback.value)
   })
 
   if (sameSearch.length > 0) {
@@ -193,7 +196,7 @@ function checkSearchCache(payload) {
     isLoading.value = true
     searchSettings.value = payload.searchSettings
 
-    switch (backendPreference.value) {
+    switch (getDataBackend(backendPreference.value)) {
       case 'local':
         performSearchLocal(payload)
         break

@@ -37,24 +37,25 @@ export function getProxyUrl(uri) {
 /**
  * @param {string | URL} url
  */
-export function invidiousFetch(url) {
+export function invidiousFetch(url, signal) {
   const authorization = store.getters.getCurrentInvidiousInstanceAuthorization
 
   if (authorization) {
     return fetch(url, {
       headers: {
         Authorization: authorization
-      }
+      },
+      signal
     })
   } else {
-    return fetch(url)
+    return fetch(url, { signal })
   }
 }
 
-function invidiousAPICall({ resource, id = '', params = {}, doLogError = true, subResource = '' }) {
+function invidiousAPICall({ resource, id = '', params = {}, doLogError = true, subResource = '', signal }) {
   return new Promise((resolve, reject) => {
     const requestUrl = getCurrentInstanceUrl() + '/api/v1/' + resource + '/' + id + (!isNullOrEmpty(subResource) ? `/${subResource}` : '') + '?' + new URLSearchParams(params).toString()
-    invidiousFetch(requestUrl)
+    invidiousFetch(requestUrl, signal)
       .then((response) => response.json())
       .then((json) => {
         if (json.error !== undefined) {
@@ -69,7 +70,7 @@ function invidiousAPICall({ resource, id = '', params = {}, doLogError = true, s
         resolve(json)
       })
       .catch((error) => {
-        if (doLogError) {
+        if (doLogError && error.name !== 'AbortError') {
           console.error('Invidious API error', requestUrl, error)
         }
         reject(error)
@@ -491,10 +492,11 @@ export async function fetchAllInvidiousPlaylistVideos(playlistId, index = 0) {
  *  recommendedVideos: InvidiousVideoType[]
  * }>}
  */
-export async function invidiousGetVideoInformation(videoId) {
+export async function invidiousGetVideoInformation(videoId, { signal } = {}) {
   return await invidiousAPICall({
     resource: 'videos',
     id: videoId,
+    signal,
   })
 }
 

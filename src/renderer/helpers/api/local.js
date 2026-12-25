@@ -620,7 +620,7 @@ function createWatchNextRequestBody(videoId) {
  *   adEndTimeUnixMs: number
  * }>}
  */
-export async function getLocalVideoInfo(id) {
+export async function getLocalVideoInfo(id, { signal } = {}) {
   let responseTime
   let totalAdTimeMilliseconds = 0
 
@@ -629,7 +629,7 @@ export async function getLocalVideoInfo(id) {
       return fetch(input, init)
     }
 
-    const response = await fetch(input, init)
+    const response = await fetch(input, { ...init, signal: init?.signal ?? signal })
     const responseText = await response.text()
 
     responseTime = Date.now()
@@ -651,7 +651,7 @@ export async function getLocalVideoInfo(id) {
 
   const player = await Player.create(
     process.env.IS_ELECTRON ? new PlayerCache() : new UniversalCache(false),
-    (input, init) => fetch(input, init),
+    (input, init) => fetch(input, { ...init, signal: init?.signal ?? signal }),
     undefined,
     // If we found the player ID in the HTML we can pass it in to save one request inside Player.create()
     htmlExtracts.playerId

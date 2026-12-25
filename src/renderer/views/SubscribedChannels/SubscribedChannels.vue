@@ -187,7 +187,7 @@ function thumbnailURL(originalURL) {
       newURL = youtubeImageUrlToInvidious(newURL, currentInvidiousInstanceUrl.value)
     }
   } else {
-    if (backendPreference.value === 'local') { // IV to YT
+    if (backendPreference.value !== 'invidious') { // IV to YT
       newURL = newURL.replace(re.ivToYt, `${ytBaseURL}/$1`)
     } else { // IV to IV
       newURL = invidiousImageUrlToInvidious(newURL, currentInvidiousInstanceUrl.value)
@@ -199,7 +199,7 @@ function thumbnailURL(originalURL) {
 
 function updateThumbnail(channel) {
   errorCount += 1
-  if (backendPreference.value === 'local') {
+  if (backendPreference.value !== 'invidious') {
     // avoid too many concurrent requests
     setTimeout(() => {
       getLocalChannel(channel.id).then(response => {

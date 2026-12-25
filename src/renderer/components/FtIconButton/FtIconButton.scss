@@ -17,6 +17,14 @@
   line-height: 1em;
   transition: background 0.15s ease-out;
 
+  &.hasLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
   &.shadow {
     box-shadow: 0 1px 2px rgb(0 0 0 / 50%);
   }

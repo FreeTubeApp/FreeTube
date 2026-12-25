@@ -266,14 +266,15 @@ function updateOpenDeepLinksInNewWindow(value) {
 }
 
 const BACKEND_VALUES = process.env.SUPPORTS_LOCAL_API
-  ? ['invidious', 'local']
+  ? ['hybrid', 'local', 'invidious']
   : ['invidious']
 
 const backendNames = computed(() => {
   if (process.env.SUPPORTS_LOCAL_API) {
     return [
+      t('Settings.General Settings.Preferred API Backend.Hybrid API'),
+      t('Settings.General Settings.Preferred API Backend.Local API'),
       t('Settings.General Settings.Preferred API Backend.Invidious API'),
-      t('Settings.General Settings.Preferred API Backend.Local API')
     ]
   } else {
     return [
@@ -282,11 +283,11 @@ const backendNames = computed(() => {
   }
 })
 
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
+/** @type {import('vue').ComputedRef<'local' | 'invidious' | 'hybrid'>} */
 const backendPreference = computed(() => store.getters.getBackendPreference)
 
 /**
- * @param {'local' | 'invidious'} value
+ * @param {'local' | 'invidious' | 'hybrid'} value
  */
 function updateBackendPreference(value) {
   store.dispatch('updateBackendPreference', value)

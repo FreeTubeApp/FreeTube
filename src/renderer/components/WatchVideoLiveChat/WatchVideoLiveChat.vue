@@ -335,6 +335,7 @@ if (!process.env.SUPPORTS_LOCAL_API) {
   isLoading.value = false
 } else {
   switch (backendPreference.value) {
+    case 'hybrid':
     case 'local':
       if (props.liveChat) {
         liveChatInstance = props.liveChat
