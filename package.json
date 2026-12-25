@@ -65,7 +65,7 @@
     "shaka-player": "^5.3.8",
     "swiper": "^14.5.0",
     "vue": "^3.5.47",
-    "vue-i18n": "^11.5.2",
+    "vue-i18n": "^11.5.3",
     "vue-observe-visibility": "^2.0.0-alpha.1",
     "vue-router": "^5.7.6",
     "vuex": "^4.1.0",
