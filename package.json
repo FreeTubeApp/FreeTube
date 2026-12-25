@@ -60,7 +60,7 @@
     "dompurify": "^3.5.2",
     "electron-context-menu": "^5.1.0",
     "googlevideo": "^5.2.0",
-    "marked": "^18.4.2",
+    "marked": "^18.4.4",
     "process": "^0.11.10",
     "shaka-player": "^5.3.8",
     "swiper": "^14.5.0",
