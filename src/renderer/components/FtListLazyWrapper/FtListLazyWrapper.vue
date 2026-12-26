@@ -11,7 +11,6 @@
       draggedVideo: isVideoDragging && draggedVideo.videoId === data.videoId && draggedVideo.playlistItemId === data.playlistItemId,
     }"
     :draggable="isDraggable"
-    v-on="isDraggable ? draggableEventHandlers : {}"
   >
     <template
       v-if="visible"
@@ -67,8 +66,6 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { ObserveVisibility as vObserveVisibility } from 'vue-observe-visibility'
-
-import { handleDragAndDrop } from '../../helpers/dragAndDrop'
 
 import FtListVideo from '../FtListVideo/FtListVideo.vue'
 import FtListChannel from '../FtListChannel/FtListChannel.vue'
@@ -167,32 +164,16 @@ const props = defineProps({
 })
 
 const emit = defineEmits([
-  'move-dragged-video',
   'move-video-down',
   'move-video-up',
   'move-video-to-the-top',
   'move-video-to-the-bottom',
-  'remove-from-playlist',
-  'drag-video',
-  'drag-video-end'
+  'remove-from-playlist'
 ])
 
 const inUserPlaylist = props.playlistType === 'user'
 const showGrabBar = computed(() => inUserPlaylist && props.videoDraggingPossible)
 const isDraggable = computed(() => showGrabBar.value && (props.canMoveVideoUp || props.canMoveVideoDown))
-const { dragVideo, moveDraggedVideo, afterDrag } = handleDragAndDrop(emit)
-const draggableEventHandlers = {
-  dragstart: onDragVideo,
-  dragover: event => event.preventDefault(),
-  dragenter: () => {
-    if (props.isVideoDragging) {
-      moveDraggedVideo(videoData, props.draggedVideo)
-    }
-  },
-  dragend: afterDrag,
-  drop: event => event.preventDefault(),
-}
-
 /** @type {import('vue').ComputedRef<'video' | 'shortVideo' | 'channel' | 'playlist' | 'community'>} */
 const finalDataType = computed(() => {
   return props.data.type ?? props.dataType
@@ -363,21 +344,6 @@ function moveVideoToTheBottom(videoId, playlistItemId) {
  */
 function removeFromPlaylist(videoId, playlistItemId) {
   emit('remove-from-playlist', videoId, playlistItemId)
-}
-
-function onDragVideo(event) {
-  // Only allow dragging via the drag bar
-  if (!event.target.classList.contains('draggable')) { return }
-
-  dragVideo(event, videoData)
-}
-
-/** @import { VideoData } from '../../helpers/dragAndDrop' */
-
-/** @type {VideoData} */
-const videoData = {
-  videoId: props.data.videoId,
-  playlistItemId: props.playlistItemId,
 }
 
 </script>

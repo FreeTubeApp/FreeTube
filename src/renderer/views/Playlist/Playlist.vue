@@ -3,6 +3,7 @@
     :class="{
       [listType]: true,
       playlistInEditMode,
+      draggingPlaylist: isVideoDragging,
       hasNoPlaylistDescription: !playlistDescription,
       oneOrFewer: shownVideoCount < 2
     }"
@@ -88,10 +89,12 @@
             :icon="sortOrderIcon"
             @change="updateUserPlaylistSortOrder"
           />
-          <AutoScrollWrapper
+          <div
             v-if="visiblePlaylistItems.length > 0"
-            :hot-zone-enabled="isSortOrderCustom && isVideoDragging"
-            :is-grid-mode="listType === 'grid'"
+            @dragstart="startPlaylistDrag"
+            @dragenter="previewPlaylistDrag"
+            @dragover="acceptPlaylistDrag"
+            @drop="dropPlaylistDrag"
           >
             <FtElementList
               v-if="listType === 'grid'"
@@ -112,9 +115,6 @@
               :dragged-video="draggedVideo"
               :is-video-dragging="isVideoDragging"
               :video-dragging-possible="videoDraggingPossible"
-              @drag-video="setDraggedVideo"
-              @drag-video-end="onDragVideoEnd"
-              @move-dragged-video="moveDraggedVideoTemporarilyThrottled"
               @move-video-up="moveVideoUp"
               @move-video-down="moveVideoDown"
               @move-video-to-the-top="moveVideoToTheTop"
@@ -132,6 +132,7 @@
                 :key="`${item.videoId}-${item.playlistItemId || index}`"
                 class="playlistItem"
                 :data="item"
+                :data-playlist-drag-index="index"
                 :playlist-id="playlistId"
                 :playlist-type="infoSource"
                 :playlist-index="playlistInVideoSearchMode ? shownPlaylistItems.findIndex(i => i === item) : index"
@@ -147,9 +148,6 @@
                 :dragged-video="draggedVideo"
                 :is-sort-order-custom="isSortOrderCustom"
                 :is-video-dragging="isVideoDragging"
-                @drag-video="setDraggedVideo"
-                @drag-video-end="onDragVideoEnd"
-                @move-dragged-video="moveDraggedVideoTemporarilyThrottled"
                 @move-video-up="moveVideoUp"
                 @move-video-down="moveVideoDown"
                 @move-video-to-the-top="moveVideoToTheTop"
@@ -176,7 +174,7 @@
             >
               <FtLoader />
             </div>
-          </AutoScrollWrapper>
+          </div>
           <FtFlexBox
             v-else
           >
@@ -218,9 +216,9 @@ import FtButton from '../../components/FtButton/FtButton.vue'
 import FtElementList from '../../components/FtElementList/FtElementList.vue'
 import FtSelect from '../../components/FtSelect/FtSelect.vue'
 import FtAutoLoadNextPageWrapper from '../../components/FtAutoLoadNextPageWrapper.vue'
-import AutoScrollWrapper from '../../components/AutoScrollWrapper/AutoScrollWrapper.vue'
 
 import store from '../../store/index'
+import { DRAG_SCROLL, getVerticalScrollSpeed, useDragScroll, usePlaylistReorder } from '../../composables/playlistDrag'
 
 import {
   extractLocalCacheablePlaylistContinuation,
@@ -261,12 +259,14 @@ const infoSource = ref('local')
 const showUnavailableVideosAlert = ref(false)
 const isUnviewable = ref(false)
 const playlistItems = ref([])
-/** @type {import('vue').ComputedRef<any[] | null>} */
-const tempShownPlaylistItems = ref(null)
-/** @import { VideoData } from '../../helpers/dragAndDrop' */
-/** @import { Ref } from 'vue' */
-/** @type {Ref<VideoData>} draggedVideo */
-const draggedVideo = ref({ videoId: null, playlistItemId: null })
+/** @type {import('vue').Ref<any[] | null>} */
+const tempShownPlaylistItems = shallowRef(null)
+const dragOrder = computed({
+  get: () => tempShownPlaylistItems.value ?? playlistItems.value,
+  set: order => { tempShownPlaylistItems.value = order }
+})
+const { draggedItem: draggedVideo, draggedIndex, startReorder, previewReorder, finishReorder } = usePlaylistReorder(dragOrder)
+const isVideoDragging = computed(() => draggedVideo.value !== null)
 const userPlaylistVisibleLimit = ref(100)
 /** @type {import('vue').ShallowRef<import('youtubei.js').YT.Playlist | null>} */
 const continuationData = shallowRef(null)
@@ -458,10 +458,7 @@ const isDurationApproximate = computed(() => {
 const noPlaylistItemsPendingDeletion = computed(() => toBeDeletedPlaylistItemIds.value.length === 0)
 
 const shownPlaylistItems = computed(() => {
-  if (tempShownPlaylistItems.value != null) { return tempShownPlaylistItems.value }
-  if (noPlaylistItemsPendingDeletion.value) {
-    return playlistItems.value
-  }
+  if (tempShownPlaylistItems.value != null || noPlaylistItemsPendingDeletion.value) { return dragOrder.value }
 
   const toBeDeletedPlaylistItemIds_ = toBeDeletedPlaylistItemIds.value
   return playlistItems.value.filter((v) => !toBeDeletedPlaylistItemIds_.includes(v.playlistItemId))
@@ -833,21 +830,7 @@ function moveVideoUp(videoId, playlistItemId) {
 
   [playlistItems_[index], playlistItems_[index - 1]] = [playlistItems_[index - 1], playlistItems_[index]]
 
-  const playlist = {
-    playlistName: playlistTitle.value,
-    protected: selectedUserPlaylist.value.protected,
-    description: playlistDescription.value,
-    videos: deepCopy(playlistItems_),
-    _id: playlistId.value
-  }
-
-  try {
-    store.dispatch('updatePlaylist', playlist)
-    playlistItems.value = playlistItems_
-  } catch (e) {
-    showToast(t('User Playlists.SinglePlaylistView.Toast["There was an issue with updating this playlist."]'))
-    console.error(e)
-  }
+  savePlaylistOrder(playlistItems_)
 }
 
 /**
@@ -872,21 +855,7 @@ function moveVideoDown(videoId, playlistItemId) {
 
   [playlistItems_[index], playlistItems_[index + 1]] = [playlistItems_[index + 1], playlistItems_[index]]
 
-  const playlist = {
-    playlistName: playlistTitle.value,
-    protected: selectedUserPlaylist.value.protected,
-    description: playlistDescription.value,
-    videos: deepCopy(playlistItems_),
-    _id: playlistId.value
-  }
-
-  try {
-    store.dispatch('updatePlaylist', playlist)
-    playlistItems.value = playlistItems_
-  } catch (e) {
-    showToast(t('User Playlists.SinglePlaylistView.Toast["There was an issue with updating this playlist."]'))
-    console.error(e)
-  }
+  savePlaylistOrder(playlistItems_)
 }
 
 /**
@@ -913,21 +882,7 @@ function moveVideoToTheTop(videoId, playlistItemId) {
   playlistItems_.splice(index, 1)
   playlistItems_.unshift(videoObject)
 
-  const playlist = {
-    playlistName: playlistTitle.value,
-    protected: selectedUserPlaylist.value.protected,
-    description: playlistDescription.value,
-    videos: deepCopy(playlistItems_),
-    _id: playlistId.value
-  }
-
-  try {
-    store.dispatch('updatePlaylist', playlist)
-    playlistItems.value = playlistItems_
-  } catch (e) {
-    showToast(t('User Playlists.SinglePlaylistView.Toast["There was an issue with updating this playlist."]'))
-    console.error(e)
-  }
+  savePlaylistOrder(playlistItems_)
 }
 
 /**
@@ -954,89 +909,116 @@ function moveVideoToTheBottom(videoId, playlistItemId) {
   playlistItems_.splice(index, 1)
   playlistItems_.push(videoObject)
 
+  savePlaylistOrder(playlistItems_)
+}
+
+function savePlaylistOrder(items) {
   const playlist = {
     playlistName: playlistTitle.value,
     protected: selectedUserPlaylist.value.protected,
     description: playlistDescription.value,
-    videos: deepCopy(playlistItems_),
+    videos: deepCopy(items),
     _id: playlistId.value
   }
 
   try {
     store.dispatch('updatePlaylist', playlist)
-    playlistItems.value = playlistItems_
+    playlistItems.value = items
   } catch (e) {
     showToast(t('User Playlists.SinglePlaylistView.Toast["There was an issue with updating this playlist."]'))
     console.error(e)
   }
 }
 
-/**
- * @param {VideoData} video
- */
-function setDraggedVideo(video) {
-  draggedVideo.value = video
+const draggablePlaylistRow = '.draggable[data-playlist-drag-index]'
+const pageDragScroll = { ...DRAG_SCROLL, fastEdgeRatio: DRAG_SCROLL.edgeRatio / 2, viewportEdgeSize: 0 }
+const setPageScrollSpeed = useDragScroll(offset => window.scrollBy(0, offset))
+let headerBottom = 0
+let isFastScrolling = false
+let reorderOnDrop = false
+
+function startPlaylistDrag(event) {
+  if (!event.target.matches(draggablePlaylistRow)) { return }
+
+  event.dataTransfer.effectAllowed = 'move'
+  event.dataTransfer.setData('text/plain', '_')
+  startReorder(visiblePlaylistItems.value[Number(event.target.dataset.playlistDragIndex)])
+  headerBottom = document.querySelector('.topNav')?.getBoundingClientRect().bottom ?? 0
+  document.addEventListener('dragenter', updatePageDragScroll, true)
+  document.addEventListener('dragover', updatePageDragScroll, true)
+  document.addEventListener('dragleave', pausePageDragScroll, true)
+  document.addEventListener('dragend', finishPlaylistDrag)
 }
 
-function onDragVideoEnd() {
-  if (tempShownPlaylistItems.value != null) {
-    // Save on drag end ONLY
-    const playlist = {
-      playlistName: playlistTitle.value,
-      protected: selectedUserPlaylist.value.protected,
-      description: playlistDescription.value,
-      // Save whatever is shown
-      videos: deepCopy(tempShownPlaylistItems.value),
-      _id: playlistId.value
-    }
+function updatePageDragScroll(event) {
+  const pointerY = event.clientY
+  const viewportHeight = window.innerHeight
+  const speed = getVerticalScrollSpeed(
+    { top: pointerY, bottom: pointerY },
+    { top: headerBottom, bottom: viewportHeight },
+    pointerY,
+    viewportHeight,
+    pageDragScroll
+  )
+  isFastScrolling = Math.abs(speed) === DRAG_SCROLL.fastSpeed
+  reorderOnDrop ||= isFastScrolling
+  setPageScrollSpeed(speed)
+}
 
-    try {
-      store.dispatch('updatePlaylist', playlist)
-      playlistItems.value = tempShownPlaylistItems.value
-    } catch (e) {
-      showToast(t('User Playlists.SinglePlaylistView.Toast["There was an issue with updating this playlist."]'))
-      console.error(e)
-    }
+function pausePageDragScroll(event) {
+  if (event.relatedTarget) { return }
+
+  isFastScrolling = false
+  setPageScrollSpeed(0)
+}
+
+function stopPageDragScroll() {
+  isFastScrolling = false
+  reorderOnDrop = false
+  setPageScrollSpeed(0)
+  document.removeEventListener('dragenter', updatePageDragScroll, true)
+  document.removeEventListener('dragover', updatePageDragScroll, true)
+  document.removeEventListener('dragleave', pausePageDragScroll, true)
+  document.removeEventListener('dragend', finishPlaylistDrag)
+}
+
+const previewPlaylistReorder = throttle(index => {
+  previewReorder(index)
+  reorderOnDrop = false
+}, 100)
+
+function previewPlaylistDrag(event) {
+  if (!isVideoDragging.value || isFastScrolling) { return }
+
+  const row = event.target.closest(draggablePlaylistRow)
+  if (!row) { return }
+
+  const index = Number(row.dataset.playlistDragIndex)
+  if (index !== draggedIndex.value) { previewPlaylistReorder(index) }
+}
+
+function acceptPlaylistDrag(event) {
+  if (event.target.closest(draggablePlaylistRow)) { event.preventDefault() }
+}
+
+function dropPlaylistDrag(event) {
+  const row = event.target.closest(draggablePlaylistRow)
+  if (!row) { return }
+
+  event.preventDefault()
+
+  if (isVideoDragging.value && reorderOnDrop) {
+    const index = Number(row.dataset.playlistDragIndex)
+    if (index !== draggedIndex.value) { previewReorder(index) }
   }
+}
 
-  // Cleanup
+function finishPlaylistDrag() {
+  stopPageDragScroll()
+  const order = finishReorder(true)
+  if (order) { savePlaylistOrder(order) }
   tempShownPlaylistItems.value = null
-
-  // Unset dragged video
-  setDraggedVideo({
-    videoId: null,
-    playlistItemId: null,
-  })
 }
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const isVideoDragging = computed(() => {
-  const { videoId, playlistItemId } = draggedVideo.value
-
-  return videoId != null && playlistItemId != null
-})
-
-function moveDraggedVideoTemporarily({ videoId, playlistItemId }, { videoId: droppedVideoId, playlistItemId: droppedPlaylistItemId }) {
-  // To ensure we can drag an item back to its original position in a single drag (i.e. no change), the temp items should be used
-  const playlistItems_ = tempShownPlaylistItems.value != null ? tempShownPlaylistItems.value.slice() : playlistItems.value.slice()
-
-  const draggedOverIndex = playlistItems_.findIndex((video) => {
-    return video.videoId === videoId && video.playlistItemId === playlistItemId
-  })
-
-  const droppedVideoOriginalIndex = playlistItems_.findIndex((video) => {
-    return video.videoId === droppedVideoId && video.playlistItemId === droppedPlaylistItemId
-  })
-
-  const playlistItemToBeMoved = playlistItems_.splice(droppedVideoOriginalIndex, 1)[0]
-  playlistItems_.splice(draggedOverIndex, 0, playlistItemToBeMoved)
-
-  tempShownPlaylistItems.value = playlistItems_
-}
-
-// Only fire once per 100ms to prevent items moving up and down repeatedly during transition
-// 100ms is manually tested value (50ms won't work)
-const moveDraggedVideoTemporarilyThrottled = throttle(moveDraggedVideoTemporarily, 100)
 
 /**
  * @param {string} videoId
@@ -1173,6 +1155,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  stopPageDragScroll()
   window.removeEventListener('resize', handleResize)
 })
 
