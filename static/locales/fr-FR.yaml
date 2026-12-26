@@ -1081,7 +1081,6 @@ Age Restricted:
 Close Banner: Fermer la bannière
 # French is the only language that should change this (they have a space before the colon)
 Display Label: '{label} : {value}'
-checkmark: ✓
 Feed:
   Feed Last Updated: 'Dernière mise à jour du flux {feedName} : {date}'
   Refresh Feed: Rafraîchir {subscriptionName}

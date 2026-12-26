@@ -1127,7 +1127,6 @@ Yes, Delete: Jes, forigi
 Yes, Restart: Jes, restartigi
 Yes, Open Link: Jes, malfermi ligilon
 Cancel: Nuligi
-checkmark: ✓
 Display Label: '{label}: {value}'
 KeyboardShortcutTemplate: '{label} ({shortcut})'
 shortcutJoinOperator: +

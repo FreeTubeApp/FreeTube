@@ -1199,8 +1199,6 @@ Yes, Delete: Yes, Delete
 Yes, Restart: Yes, Restart
 Yes, Open Link: Yes, Open Link
 Cancel: Cancel
-# symbol used to indicate that an item is correct
-checkmark: ✓
 # French is the only language that should change this (they have a space before the colon)
 Display Label: '{label}: {value}'
 KeyboardShortcutTemplate: '{label} ({shortcut})'

@@ -1008,7 +1008,6 @@ Age Restricted:
   This channel is age restricted: Dit kanaal heeft een leeftijds­beperking
   This video is age restricted: Deze video heeft een leeftijds­beperking
 Trimmed input must be at least N characters long: Bij­gesneden invoer moet minimaal 1 teken lang zijn | Bij­gesneden invoer moet minimaal {length} tekens lang zijn
-checkmark: ✓
 Display Label: '{label}: {value}'
 Yes, Delete: Ja, verwĳderen
 Yes, Restart: Ja, herstarten

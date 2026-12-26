@@ -1044,7 +1044,6 @@ Age Restricted:
   This video is age restricted: Ovaj je dobno ograničeni video
 Close Banner: Zatvori natpis
 Display Label: '{label}: {value}'
-checkmark: ✓
 Feed:
   Feed Last Updated: 'Zadnje aktualiziranje feeda {feedName}: {date}'
   Refresh Feed: Aktualiziraj {subscriptionName}

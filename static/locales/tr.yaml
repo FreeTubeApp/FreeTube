@@ -1083,7 +1083,6 @@ Age Restricted:
   This video is age restricted: Bu videoda yaş sınırlaması var
   This channel is age restricted: Bu kanalda yaş sınırlaması var
 Display Label: '{label}: {value}'
-checkmark: ✓
 Feed:
   Refresh Feed: '{subscriptionName} yenile'
   Feed Last Updated: '{feedName} akışı son güncelenme: {date}'

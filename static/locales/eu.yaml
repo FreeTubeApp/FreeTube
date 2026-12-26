@@ -1083,7 +1083,6 @@ Hashtag:
 Ok: Ados
 Channel Hidden: '{channel} gehitu da kanalaren iragazkian'
 Display Label: '{label}: {value}'
-checkmark: ✓
 Search character limit: Bilaketa-kontsultak {searchCharacterLimit} karaktereen muga gainditzen du
 Feed:
   Feed Last Updated: '{feedName} jarioaren azken eguneraketa: {date}'

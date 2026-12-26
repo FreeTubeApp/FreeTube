@@ -1103,7 +1103,6 @@ Keys:
   shift: Shift
   enter: Enter
   plus: Плюс
-checkmark: ✓
 KeyboardShortcutTemplate: '{label} ({shortcut})'
 Age Restricted:
   This channel is age restricted: Цей канал має вікові обмеження

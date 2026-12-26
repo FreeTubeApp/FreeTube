@@ -1086,7 +1086,6 @@ Age Restricted:
   This channel is age restricted: Ez a csatorna korhatáros
   This video is age restricted: Ez a videó korhatáros
 Display Label: '{label}: {value}'
-checkmark: ✓
 Feed:
   Feed Last Updated: '{feedName} frissítve: {date}'
   Refresh Feed: '{subscriptionName} frissítése'

@@ -1138,8 +1138,6 @@ Yes, Delete: 'Ya, Dilemel'
 Yes, Restart: 'Ya, Adloc''hañ'
 Yes, Open Link: 'Ya, digeriñ al liamm'
 Cancel: 'Nullañ'
-# symbol used to indicate that an item is correct
-checkmark: '✓'
 # French is the only language that should change this (they have a space before the colon)
 Display Label: '{label} : {value}'
 KeyboardShortcutPrompt:

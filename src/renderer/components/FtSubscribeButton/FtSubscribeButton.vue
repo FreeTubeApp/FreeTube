@@ -74,7 +74,15 @@
               class="initial"
               dir="auto"
             >
-              {{ isProfileSubscribed(profile) ? $t('checkmark') : profileInitials[profile._id] }}
+              <FontAwesomeIcon
+                v-if="isProfileSubscribed(profile)"
+                :icon="['fas', 'check']"
+              />
+              <template
+                v-else
+              >
+                {{ profileInitials[profile._id] }}
+              </template>
             </div>
           </div>
           <p

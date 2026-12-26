@@ -984,7 +984,6 @@ Yes, Restart: بله شروع دوباره
 Cancel: لغو
 Trimmed input must be at least N characters long: ورودی بریده شده باید حداقل 1 کاراکتر طول داشته باشد | ورودی بریده شده باید حداقل {length} کاراکتر باشد
 Tag already exists: برچسب "{tagName}" از قبل وجود دارد
-checkmark: ✓
 Channel Unhidden: '{channel} از فیلتر کانال حذف شد'
 Channel Hidden: '{channel} به فیلتر کانال اضافه شد'
 Yes, Open Link: بله بازکردن پیوند
