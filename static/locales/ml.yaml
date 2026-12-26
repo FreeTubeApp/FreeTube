@@ -1,10 +1,10 @@
 # Put the name of your locale in the same language
-Locale Name: ''
+Locale Name: 'ലോക്കൽ വിവരം'
 
 # Webkit Menu Bar
-File: ''
-New Window: ''
-Preferences: ''
+File: 'ഫയൽ'
+New Window: 'പുതിയ വിന്ഡോ'
+Preferences: 'മുൻഗണനകൾ'
 Quit: ''
 Edit: ''
 Undo: ''
