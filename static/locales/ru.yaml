@@ -375,7 +375,6 @@ Settings:
     Proxy Videos Through Invidious: 'Смотреть видео через прокси Invidious'
     Autoplay Playlists: 'Автовоспроизведение видео из плейлиста'
     Enable Theatre Mode by Default: 'Включать режим широкого экрана'
-    Default Volume: 'Громкость по умолчанию'
     Default Playback Rate: 'Скорость воспроизведения по умолчанию'
     Default Media Format:
       Dash Formats: 'DASH форматы'

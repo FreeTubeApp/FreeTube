@@ -385,7 +385,6 @@ Settings:
     Proxy Videos Through Invidious: 'Videók közvetítése az Invidiouson keresztül'
     Autoplay Playlists: 'Lejátszási lista videóinak automatikus lejátszása'
     Enable Theatre Mode by Default: 'A mozimód bekapcsolása alapértelmezetten'
-    Default Volume: 'Alapértelmezett hangerő'
     Default Playback Rate: 'Alapértelmezett lejátszási sebesség'
     Default Media Format:
       Dash Formats: 'DASH-formátumok'

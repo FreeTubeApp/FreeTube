@@ -383,7 +383,6 @@ Settings:
     Proxy Videos Through Invidious: 'Hämta videor via Invidious'
     Autoplay Playlists: 'Spela upp videor i spellistor automatiskt'
     Enable Theatre Mode by Default: 'Aktivera Bioläge som standard'
-    Default Volume: 'Förvald volym'
     Default Playback Rate: 'Förvald uppspelningshastighet'
     Default Media Format:
       Dash Formats: 'DASH-format'

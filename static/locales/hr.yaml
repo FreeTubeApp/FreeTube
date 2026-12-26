@@ -377,7 +377,6 @@ Settings:
     Proxy Videos Through Invidious: 'Koristi Invidious kao proxy videa'
     Autoplay Playlists: 'Automatski reproduciraj videa zbirki'
     Enable Theatre Mode by Default: 'Standardno aktiviraj kazališni modus'
-    Default Volume: 'Standardna glasnoća'
     Default Playback Rate: 'Standardna brzina reprodukcije'
     Default Media Format:
       Dash Formats: 'DASH formati'

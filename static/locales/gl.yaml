@@ -377,7 +377,6 @@ Settings:
     Proxy Videos Through Invidious: 'Utilizar Invidious como intermediario'
     Autoplay Playlists: 'Reproducir automaticamente vídeos da lista de reprodución'
     Enable Theatre Mode by Default: 'Activar modo cinema por defecto'
-    Default Volume: 'Volume predeterminado'
     Default Playback Rate: 'Velocidade de reprodución predeterminada'
     Default Media Format:
       Dash Formats: 'Formato dash'

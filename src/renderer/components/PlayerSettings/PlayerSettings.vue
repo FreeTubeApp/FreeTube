@@ -140,15 +140,6 @@
         @change="updateDefaultSkipInterval"
       />
       <FtSlider
-        :label="t('Settings.Player Settings.Default Volume')"
-        :default-value="defaultVolume"
-        :min-value="0"
-        :max-value="100"
-        :step="1"
-        value-extension="%"
-        @change="updateDefaultVolume"
-      />
-      <FtSlider
         :label="t('Settings.Player Settings.Default Playback Rate')"
         :default-value="defaultPlayback"
         :min-value="videoPlaybackRateInterval"
@@ -554,16 +545,6 @@ const defaultSkipInterval = computed(() => store.getters.getDefaultSkipInterval)
  */
 function updateDefaultSkipInterval(value) {
   store.dispatch('updateDefaultSkipInterval', value)
-}
-
-/** @type {import('vue').ComputedRef<number>} */
-const defaultVolume = computed(() => Math.round(store.getters.getDefaultVolume * 100))
-
-/**
- * @param {number} value
- */
-function updateDefaultVolume(value) {
-  store.dispatch('updateDefaultVolume', value / 100)
 }
 
 /** @type {import('vue').ComputedRef<number>} */
