@@ -335,18 +335,6 @@ Settings:
       Dash Formats: 'DASH formāti'
       Legacy Formats: 'Mantojuma formāti'
       Audio Formats: 'Audio formāti'
-    Default Quality:
-      Default Quality: 'Noklusējuma kvalitāte'
-      Auto: 'Automātiski atlasīt'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p (SD)'
-      720p: '720p (HD)'
-      1080p: '1080p (Full HD)'
-      1440p: '1440p (2.5K)'
-      4k: '2160p (4K)'
-      8k: '4320p (8K)'
     Screenshot:
       Enable: 'Iespējot ekrānšāviņu'
       Format Label: 'Ekrānšāviņa formāti'

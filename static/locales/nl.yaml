@@ -379,18 +379,6 @@ Settings:
       Dash Formats: 'DASH-formaten'
       Legacy Formats: 'Legacy formaten'
       Audio Formats: 'Audioformaten'
-    Default Quality:
-      Default Quality: 'Standaard­kwaliteit'
-      Auto: 'Automatisch'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '2160p (4K)'
-      8k: '4320p (8K)'
     Next Video Interval: Pauze voor volgende video
     Display Play Button In Video Player: Afspeelknop in videospeler weergeven
     Scroll Volume Over Video Player: Volume aanpassen door op de video te scrollen

@@ -72,8 +72,6 @@ Settings:
   Theme Settings: {}
   Player Settings:
     Screenshot: {}
-    Default Quality:
-      4k: 4K
   SponsorBlock Settings: {}
 Video:
   External Player: {}

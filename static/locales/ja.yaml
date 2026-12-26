@@ -384,18 +384,6 @@ Settings:
       Legacy Formats: '旧形式'
       Audio Formats: '音声形式'
       Default Media Format: 既定のメディア形式
-    Default Quality:
-      Default Quality: '動画品質の設定'
-      Auto: '自動'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4K'
-      8k: '8K'
     Next Video Interval: 次の動画までの間隔
     Fast-Forward / Rewind Interval: 早送り/巻き戻し間隔
     Display Play Button In Video Player: 動画プレーヤーに再生ボタンを表示する

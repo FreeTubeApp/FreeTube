@@ -391,18 +391,6 @@ Settings:
       Dash Formats: 'DASH formats'
       Legacy Formats: 'Legacy formats'
       Audio Formats: 'Audio formats'
-    Default Quality:
-      Default Quality: 'Default quality'
-      Auto: 'Auto'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4k'
-      8k: '8k'
     Next Video Interval: Autoplay Countdown Timer
     Display Play Button In Video Player: Display play button in video player
     Enter Fullscreen on Display Rotate: Enter fullscreen on display rotate

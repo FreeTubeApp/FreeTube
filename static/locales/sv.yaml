@@ -390,18 +390,6 @@ Settings:
       Legacy Formats: 'Äldre format'
       Audio Formats: 'Ljudformat'
       Default Media Format: Förvalt medieformat
-    Default Quality:
-      Default Quality: 'Förvald kvalitet'
-      Auto: 'Automatisk'
-      144p: '144p'
-      240p: '240p'
-      360p: '360p'
-      480p: '480p'
-      720p: '720p'
-      1080p: '1080p'
-      1440p: '1440p'
-      4k: '4K'
-      8k: '8K'
     Next Video Interval: Nedräkning till nästa video
     Display Play Button In Video Player: Visa uppspelningsknappen i videospelaren
     Scroll Volume Over Video Player: Justera volymen med mushjulet över videospelaren
