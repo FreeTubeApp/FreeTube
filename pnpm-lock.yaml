@@ -89,8 +89,8 @@ importers:
         specifier: 1.2.3
         version: 1.2.3
       '@stylistic/eslint-plugin':
-        specifier: ^6.1.0
-        version: 6.1.0(eslint@10.17.0)
+        specifier: ^6.1.1
+        version: 6.1.1(eslint@10.17.0)
       css-loader:
         specifier: ^7.1.5
         version: 7.1.5(webpack@5.113.0)
@@ -110,8 +110,8 @@ importers:
         specifier: ^4.20.4
         version: 4.20.4(@typescript-eslint/utils@8.74.0)(eslint@10.17.0)(supports-color@8.1.1)
       eslint-plugin-jsdoc:
-        specifier: ^65.9.2
-        version: 65.9.2(eslint@10.17.0)(supports-color@8.1.1)(typescript@6.0.3)
+        specifier: ^65.9.3
+        version: 65.9.3(eslint@10.17.0)(supports-color@8.1.1)(typescript@6.0.3)
       eslint-plugin-jsonc:
         specifier: ^3.4.2
         version: 3.4.2(eslint@10.17.0)
@@ -126,7 +126,7 @@ importers:
         version: 81.0.2(eslint@10.17.0)(typescript@6.0.3)
       eslint-plugin-vue:
         specifier: ^10.14.0
-        version: 10.14.0(@stylistic/eslint-plugin@6.1.0)(eslint@10.17.0)(vue-eslint-parser@10.5.1)
+        version: 10.14.0(@stylistic/eslint-plugin@6.1.1)(eslint@10.17.0)(vue-eslint-parser@10.5.1)
       eslint-plugin-vuejs-accessibility:
         specifier: ^2.6.3
         version: 2.6.3(eslint@10.17.0)(globals@17.15.1)(supports-color@8.1.1)
@@ -836,8 +836,8 @@ packages:
     resolution: {integrity: sha512-t09vSN3MdfsyCHoFcTRCH/iUtG7OJ0CsjzB8cjAmKc/va/kIgeDI/TxsigdncE/4be734m0cvIYwNaV4i2XqAw==}
     engines: {node: '>=10'}
 
-  '@stylistic/eslint-plugin@6.1.0':
-    resolution: {integrity: sha512-U6X+5shXSFpniAR4Pi4O+ccDxscyky6obXKd+O5P8pGPkGwo4vTdsXynA0ldCi4lwpEPdDLtZbAsci+AnpMvXw==}
+  '@stylistic/eslint-plugin@6.1.1':
+    resolution: {integrity: sha512-PAMvigVKqKJyZs1swJiQzp4dQ9AmsUTdx79VnQ3MSymN6fuyVEeV1nCTy0pvCW5TZJ/5YZdmnrHxT5y/Wvba2A==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
@@ -2009,8 +2009,8 @@ packages:
       eslint-import-resolver-node:
         optional: true
 
-  eslint-plugin-jsdoc@65.9.2:
-    resolution: {integrity: sha512-XxpVsOjVZotJg31XS1ro6PW5shprmpTucZxlVicMVh7B9JnLk01XRsfYfYZ92Z0SXavAdle3kQWCmCK0g1i22A==}
+  eslint-plugin-jsdoc@65.9.3:
+    resolution: {integrity: sha512-br1XG/bkFVwsuSr7IrF60aB/srSp4pMZ0tAQbGXTrp2CjxYlZLCxjR9XkRIYX/eJl37Cxy9aVmsZU7Mp/MGjPA==}
     engines: {node: ^22.22.2 || >=24.15.0}
     peerDependencies:
       eslint: ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0
@@ -4907,9 +4907,8 @@ snapshots:
 
   '@sindresorhus/is@4.6.0': {}
 
-  '@stylistic/eslint-plugin@6.1.0(eslint@10.17.0)':
+  '@stylistic/eslint-plugin@6.1.1(eslint@10.17.0)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0)
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/visitor-keys': 8.74.0
       espree: 11.2.0
@@ -6195,7 +6194,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-jsdoc@65.9.2(eslint@10.17.0)(supports-color@8.1.1)(typescript@6.0.3):
+  eslint-plugin-jsdoc@65.9.3(eslint@10.17.0)(supports-color@8.1.1)(typescript@6.0.3):
     dependencies:
       '@es-joy/escodegen': 5.0.1
       '@es-joy/jsdoccomment': 1.2.14
@@ -6285,7 +6284,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.0)(eslint@10.17.0)(vue-eslint-parser@10.5.1):
+  eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.1)(eslint@10.17.0)(vue-eslint-parser@10.5.1):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -6296,7 +6295,7 @@ snapshots:
       vue-eslint-parser: 10.5.1(eslint@10.17.0)(supports-color@8.1.1)
       xml-name-validator: 5.0.0
     optionalDependencies:
-      '@stylistic/eslint-plugin': 6.1.0(eslint@10.17.0)
+      '@stylistic/eslint-plugin': 6.1.1(eslint@10.17.0)
 
   eslint-plugin-vuejs-accessibility@2.6.3(eslint@10.17.0)(globals@17.15.1)(supports-color@8.1.1):
     dependencies:
