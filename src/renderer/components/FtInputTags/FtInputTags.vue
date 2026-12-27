@@ -210,10 +210,67 @@ async function updateTags(text) {
   }
 }
 
+function extractChannelIds(text) {
+  const ids = []
+  const seen = new Set()
+  const matches = text.match(/(?<![\w-])UC[\w-]{22}(?![\w-])/g)
+
+  if (matches) {
+    for (const id of matches) {
+      if (!seen.has(id)) {
+        seen.add(id)
+        ids.push(id)
+      }
+    }
+  }
+
+  return ids
+}
+
 /**
  * @param {string} text
  */
 async function updateChannelTags(text) {
+  const channelIds = extractChannelIds(text)
+  const isBulkInput = text.includes('\n') || text.includes('//') || channelIds.length > 1
+
+  if (isBulkInput) {
+    if (channelIds.length === 0) {
+      emit('invalid-name')
+      return
+    }
+
+    const existingNames = new Set(props.tagList.map((tag) => tag.name))
+    const newTags = []
+
+    for (const id of channelIds) {
+      if (existingNames.has(id)) {
+        continue
+      }
+
+      if (!props.validateTagName(id)) {
+        continue
+      }
+
+      existingNames.add(id)
+      const { preferredName, icon, iconHref, err } = await props.findTagInfo(id)
+      if (err) {
+        newTags.push({ name: id, preferredName: '', icon: '', iconHref: '' })
+      } else {
+        newTags.push({ name: id, preferredName, icon, iconHref })
+      }
+    }
+
+    if (newTags.length > 0) {
+      emit('change', [...props.tagList, ...newTags])
+    } else {
+      emit('already-exists')
+    }
+
+    tagNameInput.value.clear()
+    return
+  }
+
   // get text without spaces after last '/' in url, if any
   const name = text.split('/').at(-1).trim()
 
