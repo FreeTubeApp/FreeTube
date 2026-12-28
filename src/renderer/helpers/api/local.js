@@ -1653,12 +1653,20 @@ function handleSearchResponse(response) {
 
   const resultsWithValidTypes = response.results
     .filter((item) => {
-      return item.type === 'Video' || item.type === 'Channel' || item.type === 'Playlist' || item.type === 'HashtagTile' || item.type === 'Movie' || item.type === 'LockupView'
+      return item.type === 'Video' || item.type === 'Channel' || item.type === 'Playlist' || item.type === 'HashtagTile' || item.type === 'Movie' || item.type === 'LockupView' || item.type === 'GridShelfView'
     })
+
   const validResultsCount = resultsWithValidTypes.length
+
   const results = resultsWithValidTypes
-    .map((item) => parseListItem(item))
-    .filter((item) => item)
+    .flatMap((item) => {
+      if (item.type === 'GridShelfView') {
+        return item.contents.map((content) => parseListItem(content))
+      } else {
+        return parseListItem(item)
+      }
+    })
+    .filter(Boolean)
 
   return {
     results,
