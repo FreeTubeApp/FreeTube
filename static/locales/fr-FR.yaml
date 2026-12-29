@@ -193,6 +193,7 @@ User Playlists:
   Move Video to the Top: Déplacer la vidéo au début
   Move Video to the Bottom: Déplacer la vidéo à la fin
   This playlist is private or does not exist.: Cette playlist est privée ou n’existe pas.
+  Video Moved: '{title} a été déplacé à la position {position} sur {total}.'
 History:
   # On History Page
   History: 'Historique'
