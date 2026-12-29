@@ -7,6 +7,7 @@
       :key="`${dataType || result.type}-${result.videoId || result.playlistId || result.postId || result.id || result._id || result.authorId || result.title}-${result.playlistItemId || index}-${result.lastUpdatedAt || 0}`"
       appearance="result"
       :data="result"
+      :data-playlist-drag-index="videoDraggingPossible ? index : undefined"
       :data-type="dataType || result.type"
       :first-screen="!renderAllItemsLazily && index < 16"
       :layout="displayValue"
@@ -26,9 +27,6 @@
       :dragged-video="draggedVideo"
       :is-video-dragging="isVideoDragging"
       :video-dragging-possible="videoDraggingPossible"
-      @drag-video="dragVideo"
-      @move-dragged-video="moveDraggedVideo"
-      @drag-video-end="afterDrag"
       @move-video-up="moveVideoUp"
       @move-video-down="moveVideoDown"
       @move-video-to-the-top="moveVideoToTheTop"
@@ -132,14 +130,11 @@ const props = defineProps({
 })
 
 const emit = defineEmits([
-  'move-dragged-video',
   'move-video-down',
   'move-video-up',
   'move-video-to-the-top',
   'move-video-to-the-bottom',
-  'remove-from-playlist',
-  'drag-video',
-  'drag-video-end'
+  'remove-from-playlist'
 ])
 
 /** @type {import('vue').ComputedRef<'grid' | 'list'>} */
@@ -192,27 +187,4 @@ function removeFromPlaylist(videoId, playlistItemId) {
   emit('remove-from-playlist', videoId, playlistItemId)
 }
 
-/** @import { VideoData } from '../../helpers/dragAndDrop' */
-
-/**
- * @param {VideoData} video
- */
-function dragVideo(video) {
-  emit('drag-video', video)
-}
-
-/**
- * @param {VideoData} video
- * @param {VideoData} draggedVideo
- */
-function moveDraggedVideo(video, draggedVideo) {
-  emit('move-dragged-video', video, draggedVideo)
-}
-
-function afterDrag() {
-  emit('drag-video-end')
-}
-
 </script>
-
-<style scoped src="./FtElementList.css" />

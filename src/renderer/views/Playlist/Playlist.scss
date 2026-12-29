@@ -189,3 +189,9 @@
 .message {
   color: var(--tertiary-text-color);
 }
+
+/* override default Chromium drag autoscroll behavior */
+:global(html:has(.playlistPage.draggingPlaylist)) {
+  overflow-block: hidden;
+  scrollbar-gutter: stable;
+}
