@@ -191,6 +191,7 @@ User Playlists:
   Export list of URLs: URL-lərin siyahısını ixrac et
   TotalTimePlaylist: 'Ümumi vaxt: {duration}'
   This playlist is private or does not exist.: Bu pleylist ya şəxsidir, ya da mövcud deyil.
+  Video Moved: '{title} {total}-dan {position} mövqeyinə köçürüldü.'
 History:
   # On History Page
   History: 'Tarixçə'
