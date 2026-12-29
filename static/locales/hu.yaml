@@ -201,6 +201,7 @@ User Playlists:
   Move Video to the Top: Videó áthelyezése az elejére
   Move Video to the Bottom: Videó áthelyezése a végére
   This playlist is private or does not exist.: Ez a lejátszási lista privát vagy nem létezik.
+  Video Moved: A(z) {title} áthelyezve a(z) {position} közül a(z) {total}. helyre.
 History:
   # On History Page
   History: 'Előzmények'
