@@ -193,6 +193,7 @@ User Playlists:
   Move Video to the Top: 移动视频到顶部
   Move Video to the Bottom: 移动视频到底部
   This playlist is private or does not exist.: 此播放列表私密或不存在。
+  Video Moved: 已将 {title} 移动到 {total} 项中的第 {position} 项。
 History:
   # On History Page
   History: '历史记录'
