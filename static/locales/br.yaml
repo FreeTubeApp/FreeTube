@@ -114,6 +114,7 @@ Search Filters:
   There are no more results for this search: 'N''eus ket mui netra da ziskouez evit ar c''hlask-mañ'
 # Sidebar
   Clear Filters: Skarzhañ ar siloù
+  No results found: N'eus bet kavet disoc'h ebet. Klaskit gant gerioù all pe cheñchit ar siloù
 Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Koumanantoù'
@@ -346,6 +347,7 @@ Settings:
       Everforest Light Medium: Everforest Sklaer Krenn
       Everforest Light Low: Everforest Sklaer Bihan
       Catppuccin Latte: Catppuccin Latte
+      Valyrian: Valyrian
     Main Color Theme:
       Main Color Theme: 'Liv pennañ an tem'
       Red: 'Ruz'
@@ -593,6 +595,7 @@ Settings:
     Add: Ouzhpennañ
     Remove: Skarzhañ
     Hide Channel Shows: Kuzhat ivinell "Abadennoù" ar chadenn
+    More Items Count: +{count} ouzhpenn…
   Data Settings:
     Data Settings: 'Roadennoù'
     Select Export Type: 'Choaz doare ezporzhiañ'
@@ -705,6 +708,9 @@ Settings:
     Set Password To Prevent Access: 'Lakaat ur ger-tremen evit gwareziñ an arventennoù'
     Set Password: 'Termeniñ ur ger-termen'
     Remove Password: 'Dilemel ar ger-tremen'
+  Search Settings: Arventennoù Klask
+  Settings found: 1 arventenn kavet | {count} arventenn kavet
+  No Matching Settings: N'eus arventenn ebet a glotfe gant ho klask.
 About:
   #On About page
   About: 'A-zivout'
