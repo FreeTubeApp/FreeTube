@@ -257,6 +257,7 @@ User Playlists:
   Move Video to the Top: Kas ar Video en Nec’h
   Move Video to the Bottom: Kas ar Video en Traoñ
   This playlist is private or does not exist.: Prevez eo ar roll-videoioù-mañ pe n'eus ket anezhañ.
+  Video Moved: "{title} kaset d'ar plas {position} diwar {total}."
 History:
   # On History Page
   History: 'Roll istor'
