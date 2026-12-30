@@ -653,6 +653,7 @@ Settings:
     Unknown setting key: "Alc'hwez kefluniañ dianav : {key}"
     Non-transferable setting key: "Alc'hwez kefluniañ dibosupl da dreuzkas : {key}"
     Settings Tooltip: N'haller ket ezporzhiañ pe enporzhiañ arventennoù a denn d'an OS/implijer pe d'ar re arnodel (da sk., proksi, lenner diavaez, teuliad tapadennoù-skramm...)
+    Playlists have been successfully imported: 1/{total} roll-videoioù a zo bet enporzhiet gant berzh | {count}/{total} roll-videoioù a zo bet enporzhiet gant berzh
   Proxy Settings:
     Proxy Settings: 'Proksi'
     Enable Tor / Proxy: 'Gweredekaat Tor / Proksi'
@@ -1060,6 +1061,7 @@ Comments:
   Hide Replies: Kuzhat ar respont | Kuzhat ar respontoù
   Loading replies: O kargañ ar respontoù...
   Comments are turned off: Lazhet eo an evezhiadennoù
+  Show Replies: Diskouez ar respontoù
 Up Next: 'Da-heul'
 
 #Tooltips
