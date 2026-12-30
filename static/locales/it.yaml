@@ -196,6 +196,7 @@ User Playlists:
   Move Video to the Top: Sposta il video in alto
   Move Video to the Bottom: Sposta il video in basso
   This playlist is private or does not exist.: Questa playlist è privata o non esiste.
+  Video Moved: '{title} spostato in posizione {position} di {total}.'
 History:
   # On History Page
   History: 'Cronologia'
