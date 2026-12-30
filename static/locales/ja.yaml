@@ -193,6 +193,7 @@ User Playlists:
   Move Video to the Top: 動画を一番上に移動
   Move Video to the Bottom: 動画を一番下に移動
   This playlist is private or does not exist.: このプレイリストは非公開であるか、存在しません。
+  Video Moved: '{title} を {position} / {total} 番目の位置に移動しました。'
 History:
   # On History Page
   History: '履歴'
