@@ -200,6 +200,7 @@ User Playlists:
   Move Video to the Top: Færa myndskeið efst
   Move Video to the Bottom: Færa myndskeið neðst
   This playlist is private or does not exist.: Þessi spilunarlisti er lokaður eða ekki tiltækur.
+  Video Moved: Færði {title} á staðinn {position} af {total}.
 History:
   # On History Page
   History: 'Áhorf'
@@ -285,6 +286,7 @@ Settings:
       Everforest Light Hard: Everforest Ljóst-skarpt
       Everforest Light Medium: Everforest Ljóst-miðlungs
       Catppuccin Latte: Catppuccin Latte
+      Valyrian: Valyrían
     Main Color Theme:
       Main Color Theme: 'Aðallitur þema'
       Red: 'Rautt'
@@ -570,6 +572,7 @@ Settings:
     All settings have been successfully imported: Tókst að flytja inn allar stillingar
     All settings have been successfully exported: Tókst að flytja út allar stillingar
     Setting object has insufficient data, skipping item: Grunnstillingaatriðið er ekki með næg gögn, sleppi því
+    Playlists have been successfully imported: 1/{total} spilunarlista hefur tekist að flytja inn | {count}/{total} spilunarlista hefur tekist að flytja inn
   Proxy Settings:
     Proxy Settings: 'Milliþjónn (proxy)'
     Enable Tor / Proxy: 'Virkja Tor / milliþjón'
