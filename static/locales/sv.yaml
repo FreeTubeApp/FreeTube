@@ -199,6 +199,7 @@ User Playlists:
   Move Video to the Top: Flytta videon högst upp
   Move Video to the Bottom: Flytta videon längst ned
   This playlist is private or does not exist.: Den här spellistan är privat eller finns inte.
+  Video Moved: Flytad {title} till position {position} av {total}.
 History:
   # On History Page
   History: 'Historik'
