@@ -138,6 +138,8 @@ const localizedShortcutNameToShortcutsMappings = computed(() => {
     [t('KeyboardShortcutPrompt.Focus Secondary Search'), ['FOCUS_SECONDARY_SEARCH']],
 
     [t('KeyboardShortcutPrompt.Captions'), ['CAPTIONS']],
+    [t('KeyboardShortcutPrompt.Captions Increase Size'), ['CAPTIONS_INCREASE_SIZE']],
+    [t('KeyboardShortcutPrompt.Captions Decrease Size'), ['CAPTIONS_DECREASE_SIZE']],
     [t('KeyboardShortcutPrompt.Theatre Mode'), ['THEATRE_MODE']],
     [t('KeyboardShortcutPrompt.Fullscreen'), ['FULLSCREEN']],
     [t('KeyboardShortcutPrompt.Full Window'), ['FULLWINDOW']],
