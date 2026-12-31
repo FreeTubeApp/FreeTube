@@ -2440,14 +2440,18 @@ function keyboardShortcutHandler(event) {
       break
     }
     case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.CAPTIONS_INCREASE_SIZE:
-      // Increase caption size
-      event.preventDefault()
-      changeCaptionSize(0.25)
+      if (!event.ctrlKey && !event.metaKey) {
+        // Increase caption size
+        event.preventDefault()
+        changeCaptionSize(0.25)
+      }
       break
     case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.CAPTIONS_DECREASE_SIZE:
-      // Decrease caption size
-      event.preventDefault()
-      changeCaptionSize(-0.25)
+      if (!event.ctrlKey && !event.metaKey) {
+        // Decrease caption size
+        event.preventDefault()
+        changeCaptionSize(-0.25)
+      }
       break
     case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.VOLUME_UP:
       // Increase volume
