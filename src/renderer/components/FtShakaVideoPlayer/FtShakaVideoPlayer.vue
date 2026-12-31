@@ -26,14 +26,11 @@
       @leavepictureinpicture="handleLeavePictureInPicture"
     />
     <!--
-      VR playback is only possible for VR videos with "EQUIRECTANGULAR" projection
-      This intentionally doesn't use the "useVrMode" computed prop,
-      as that changes depending on the active format,
-      but as we initialize the shaka-player UI once per watch page,
+      As we initialize the shaka-player UI once per watch page,
       the canvas has to exist even in audio-only mode, because the user may switch to DASH later.
     -->
     <canvas
-      v-if="vrProjection === 'EQUIRECTANGULAR'"
+      v-if="vrPossible"
       ref="vrCanvas"
       class="vrCanvas"
     />
@@ -779,8 +776,11 @@ function getPlayerConfig(format, useAutoQuality = false) {
 
 // #region UI config
 
-const useVrMode = computed(() => {
-  return props.format === 'dash' && props.vrProjection === 'EQUIRECTANGULAR'
+const vrPossible = computed(() => {
+  // shaka-player currently supports these YouTube VR formats
+  // it auto-detects the format in the media using the MP4 boxes specified here:
+  // https://github.com/google/spatial-media/blob/master/docs/spherical-video-v2-rfc.md
+  return props.vrProjection === 'EQUIRECTANGULAR' || props.vrProjection === 'EQUIRECTANGULAR_THREED_TOP_BOTTOM'
 })
 
 const uiConfig = computed(() => {
@@ -804,7 +804,6 @@ const uiConfig = computed(() => {
     // Only set it to label if we added the captions ourselves,
     // some live streams come with subtitles in the DASH manifest, but without labels
     textTrackLabelFormat: props.captions.length > 0 ? TrackLabelFormat.LABEL : TrackLabelFormat.LANGUAGE,
-    displayInVrMode: useVrMode.value
   }
 
   /** @type {string[]} */
@@ -822,7 +821,6 @@ const uiConfig = computed(() => {
       'ft_screenshot',
       'picture_in_picture',
       'ft_full_window',
-      'recenter_vr',
       'toggle_stereoscopic',
     ]
 
@@ -847,7 +845,6 @@ const uiConfig = computed(() => {
       props.format === 'legacy' ? 'ft_legacy_quality' : 'quality',
       'chapter',
       'loop',
-      'recenter_vr',
       'toggle_stereoscopic',
     )
 
@@ -874,8 +871,7 @@ const uiConfig = computed(() => {
     removeFromArrayIfExists(uiConfig.overflowMenuButtons, 'loop')
   }
 
-  if (!useVrMode.value) {
-    removeFromArrayIfExists(uiConfig.overflowMenuButtons, 'recenter_vr')
+  if (!vrPossible.value) {
     removeFromArrayIfExists(uiConfig.overflowMenuButtons, 'toggle_stereoscopic')
   }
 
@@ -979,7 +975,8 @@ function handleControlsContainerWheel(event) {
   /** @type {DOMTokenList} */
   const classList = event.target.classList
 
-  if (classList.contains('shaka-scrim-container') ||
+  if (!ui?.getControls()?.isPlayingVR() ||
+    classList.contains('shaka-scrim-container') ||
     classList.contains('shaka-fast-forward-container') ||
     classList.contains('shaka-rewind-container') ||
     classList.contains('shaka-play-button-container') ||
@@ -1006,7 +1003,7 @@ function handleControlsContainerWheel(event) {
  * @param {MouseEvent} event
  */
 function handleControlsContainerClick(event) {
-  if (event.ctrlKey || event.metaKey) {
+  if ((event.ctrlKey || event.metaKey) && !ui?.getControls()?.isPlayingVR()) {
     // stop shaka-player's click handler firing
     event.stopPropagation()
 
@@ -1023,14 +1020,12 @@ function addUICustomizations() {
   controlsContainer.removeEventListener('wheel', handleControlsContainerWheel)
   controlsContainer.removeEventListener('click', handleControlsContainerClick, true)
 
-  if (!useVrMode.value) {
-    if (videoVolumeMouseScroll.value || videoSkipMouseScroll.value || videoPlaybackRateMouseScroll.value) {
-      controlsContainer.addEventListener('wheel', handleControlsContainerWheel)
-    }
+  if (videoVolumeMouseScroll.value || videoSkipMouseScroll.value || videoPlaybackRateMouseScroll.value) {
+    controlsContainer.addEventListener('wheel', handleControlsContainerWheel)
+  }
 
-    if (videoPlaybackRateMouseScroll.value && canSeek()) {
-      controlsContainer.addEventListener('click', handleControlsContainerClick, true)
-    }
+  if (videoPlaybackRateMouseScroll.value && canSeek()) {
+    controlsContainer.addEventListener('click', handleControlsContainerClick, true)
   }
 
   // title overlay when the video is fullscreened
