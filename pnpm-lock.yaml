@@ -4163,8 +4163,8 @@ packages:
     resolution: {integrity: sha512-dYwyZredl67GyLLIHJnRM3h2PcOmN5SkcgC7eM5DPDEOEl6dLFqVrMg3F1Ea32usj4VSVZtd2H4MtKTNOf6nPg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -8304,7 +8304,7 @@ snapshots:
       schema-utils: 4.8.7(webpack@5.113.0)
     optionalDependencies:
       webpack: 5.113.0(clean-css@5.3.3)(cssnano@10.1.1)(csso@5.0.5)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.3)
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -8330,7 +8330,7 @@ snapshots:
       serve-index: 1.9.2(supports-color@8.1.1)
       watchpack: 2.8.0
       webpack-dev-middleware: 8.8.0(webpack@5.113.0)
-      ws: 8.23.1
+      ws: 8.23.4
     optionalDependencies:
       webpack: 5.113.0(clean-css@5.3.3)(cssnano@10.1.1)(csso@5.0.5)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.3)
       webpack-cli: 7.3.3(js-yaml@5.6.2)(json5@2.2.3)(webpack-dev-server@6.3.0)(webpack@5.113.0)
@@ -8431,7 +8431,7 @@ snapshots:
     dependencies:
       signal-exit: 4.1.0
 
-  ws@8.23.1: {}
+  ws@8.23.4: {}
 
   wsl-utils@1.0.1:
     dependencies:
