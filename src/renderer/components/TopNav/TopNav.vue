@@ -524,6 +524,18 @@ function goToSearch(queryText, { event }) {
   })
 }
 
+const searchSubmitCount = computed(() => store.getters.getSearchSubmitCount)
+
+watch(searchSubmitCount, () => {
+  const queryText = searchInput.value?.getText() ?? ''
+
+  if (queryText.length === 0) {
+    return
+  }
+
+  goToSearch(queryText, {})
+})
+
 function clearLastSuggestionQuery() {
   lastSuggestionQuery.value = ''
 }

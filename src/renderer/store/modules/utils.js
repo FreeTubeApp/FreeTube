@@ -25,6 +25,7 @@ const state = {
   isKeyboardShortcutPromptShown: false,
   showSearchFilters: false,
   searchFilterValueChanged: false,
+  searchSubmitCount: 0,
   progressBarPercentage: 0,
   toBeAddedToPlaylistVideoList: [],
   newPlaylistDefaultProperties: {},
@@ -88,6 +89,10 @@ const getters = {
 
   getSearchFilterValueChanged(state) {
     return state.searchFilterValueChanged
+  },
+
+  getSearchSubmitCount(state) {
+    return state.searchSubmitCount
   },
 
   getIsKeyboardShortcutPromptShown(state) {
@@ -298,6 +303,10 @@ const actions = {
 
   hideSearchFilters ({ commit }) {
     commit('setShowSearchFilters', false)
+  },
+
+  triggerSearchSubmit ({ commit }) {
+    commit('incrementSearchSubmitCount')
   },
 
   updateShowProgressBar ({ commit }, value) {
@@ -747,6 +756,10 @@ const mutations = {
 
   setSearchFilterValueChanged (state, value) {
     state.searchFilterValueChanged = value
+  },
+
+  incrementSearchSubmitCount (state) {
+    state.searchSubmitCount++
   },
 
   setSearchPrioritize (state, value) {

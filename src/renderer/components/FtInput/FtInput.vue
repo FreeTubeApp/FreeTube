@@ -523,6 +523,11 @@ defineExpose({
     inputData.value = text
   },
 
+  /**
+   * @returns {string}
+   */
+  getText: () => inputData.value,
+
   clear: () => {
     handleClearTextClick()
   }

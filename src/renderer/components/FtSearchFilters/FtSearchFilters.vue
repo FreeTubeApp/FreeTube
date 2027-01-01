@@ -69,6 +69,12 @@
         text-color="null"
         @click="hideSearchFilters"
       />
+      <FtButton
+        :label="$t('Search Bar.Search')"
+        background-color="null"
+        text-color="null"
+        @click="handleSearchButtonClick"
+      />
     </div>
   </FtPrompt>
 </template>
@@ -257,6 +263,11 @@ watch(searchFilterValueChanged, (value) => {
 
 function hideSearchFilters() {
   store.dispatch('hideSearchFilters')
+}
+
+function handleSearchButtonClick() {
+  hideSearchFilters()
+  store.dispatch('triggerSearchSubmit')
 }
 
 /**
