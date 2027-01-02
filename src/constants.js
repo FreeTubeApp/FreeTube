@@ -172,6 +172,8 @@ const KeyboardShortcuts = {
   VIDEO_PLAYER: {
     GENERAL: {
       CAPTIONS: 'c',
+      CAPTIONS_INCREASE_SIZE: '+',
+      CAPTIONS_DECREASE_SIZE: '-',
       THEATRE_MODE: 't',
       FULLSCREEN: 'f',
       FULLWINDOW: 's',

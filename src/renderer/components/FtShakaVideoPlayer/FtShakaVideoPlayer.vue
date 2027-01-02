@@ -2055,6 +2055,18 @@ function changePlayBackRate(delta, snapToClosestInterval = false) {
   }
 }
 
+/**
+ * @param {number} step
+ */
+function changeCaptionSize(step) {
+  const min = 0.5
+  const max = 2
+  const oldValue = player.getConfiguration().textDisplayer.fontScaleFactor
+  const newValue = parseFloat((oldValue + step).toPrecision(10))
+  const clamped = Math.max(min, Math.min(max, newValue))
+  player.configure({ textDisplayer: { fontScaleFactor: clamped } })
+}
+
 function canSeek() {
   if (!player || !hasLoaded.value) {
     return false
@@ -2427,6 +2439,20 @@ function keyboardShortcutHandler(event) {
       }
       break
     }
+    case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.CAPTIONS_INCREASE_SIZE:
+      if (!event.ctrlKey && !event.metaKey) {
+        // Increase caption size
+        event.preventDefault()
+        changeCaptionSize(0.25)
+      }
+      break
+    case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.CAPTIONS_DECREASE_SIZE:
+      if (!event.ctrlKey && !event.metaKey) {
+        // Decrease caption size
+        event.preventDefault()
+        changeCaptionSize(-0.25)
+      }
+      break
     case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.VOLUME_UP:
       // Increase volume
       event.preventDefault()
