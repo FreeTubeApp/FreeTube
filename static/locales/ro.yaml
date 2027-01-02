@@ -198,6 +198,7 @@ User Playlists:
   Move Video to the Bottom: Mută videoclipul la sfârșitul listei
   Export list of URLs: Exportă lista de URL-uri
   This playlist is private or does not exist.: Această listă de redare este privată sau nu există.
+  Video Moved: '{title} mutat pe poziția {position} din {total}.'
 History:
   # On History Page
   History: 'Istoric'
